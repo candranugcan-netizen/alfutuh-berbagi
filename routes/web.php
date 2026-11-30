@@ -127,6 +127,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         // Verifikasi Donasi
         Route::get('/donasi', [AdminDonationController::class, 'index'])->name('donasi.index');
+        Route::get('/donasi/notifications/poll', [AdminDonationController::class, 'pollNotifications'])->name('donasi.notifications.poll');
         Route::post('/donasi/{id}/verify', [AdminDonationController::class, 'verify'])->name('donasi.verify');
         Route::post('/donasi/{id}/reject', [AdminDonationController::class, 'reject'])->name('donasi.reject');
 

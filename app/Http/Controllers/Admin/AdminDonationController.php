@@ -7,6 +7,7 @@ use App\Models\Donation;
 use App\Models\Program;
 use App\Models\KategoriKeuangan;
 use App\Models\Keuangan;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -172,5 +173,80 @@ class AdminDonationController extends Controller
 
         return redirect()->route('admin.donasi.index', ['status' => 'verified'])
             ->with('success', 'Donasi manual berhasil dicatat dan dana program telah diperbarui!');
+    }
+
+    /**
+     * Endpoint polling real-time notifikasi donasi baru untuk admin
+     */
+    public function pollNotifications(Request $request)
+    {
+        $sinceId = (int) $request->query('since_id', 0);
+        $sinceUpdatedAtRaw = $request->query('since_updated_at');
+        $sinceUpdatedAt = null;
+
+        if ($sinceUpdatedAtRaw) {
+            try {
+                $sinceUpdatedAt = Carbon::parse($sinceUpdatedAtRaw);
+            } catch (\Throwable $e) {
+                $sinceUpdatedAt = null;
+            }
+        }
+
+        $latestId = (int) (Donation::where('is_manual', false)->max('id') ?? 0);
+        $pendingVerificationCount = Donation::where('status', 'pending_verification')->count();
+        $pendingPaymentCount = Donation::where('status', 'pending_payment')->count();
+
+        $notifications = [];
+
+        if ($sinceId > 0 || $sinceUpdatedAt !== null) {
+            $query = Donation::with('program')
+                ->where('is_manual', false)
+                ->where(function ($q) use ($sinceId, $sinceUpdatedAt) {
+                    if ($sinceId > 0) {
+                        $q->where('id', '>', $sinceId);
+                    }
+                    if ($sinceUpdatedAt !== null) {
+                        $q->orWhere(function ($sub) use ($sinceUpdatedAt) {
+                            $sub->where('status', 'pending_verification')
+                                ->where('updated_at', '>', $sinceUpdatedAt);
+                        });
+                    }
+                })
+                ->orderByDesc('updated_at')
+                ->limit(5)
+                ->get();
+
+            $notifications = $query->map(function (Donation $donation) use ($sinceId) {
+                $isProofUploaded = $donation->status === 'pending_verification' && $sinceId > 0 && $donation->id <= $sinceId;
+                $targetStatus = $donation->status === 'pending_verification' ? 'pending_verification' : 'pending_payment';
+
+                return [
+                    'id' => $donation->id,
+                    'kode_donasi' => $donation->kode_donasi,
+                    'nama_donatur' => $donation->display_name,
+                    'program_nama' => $donation->program?->nama ?? 'Program Donasi',
+                    'nominal' => $donation->nominal,
+                    'nominal_formatted' => 'Rp ' . number_format($donation->nominal, 0, ',', '.'),
+                    'status' => $donation->status,
+                    'status_label' => $donation->status_label,
+                    'bank_tujuan' => $donation->bank_tujuan,
+                    'event_type' => $isProofUploaded ? 'proof_uploaded' : 'new_donation',
+                    'created_at_human' => $donation->created_at?->diffForHumans() ?? 'Baru saja',
+                    'updated_at' => $donation->updated_at?->toIso8601String(),
+                    'url' => route('admin.donasi.index', [
+                        'status' => $targetStatus,
+                        'q' => $donation->kode_donasi,
+                    ]),
+                ];
+            })->values();
+        }
+
+        return response()->json([
+            'latest_id' => $latestId,
+            'server_time' => now()->toIso8601String(),
+            'pending_verification_count' => $pendingVerificationCount,
+            'pending_payment_count' => $pendingPaymentCount,
+            'notifications' => $notifications,
+        ]);
     }
 }

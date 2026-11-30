@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alfutuh-donasi-pwa-v2';
+const CACHE_NAME = 'alfutuh-donasi-pwa-v3';
 const urlsToCache = [
     '/',
     '/programs',
@@ -63,5 +63,29 @@ self.addEventListener('fetch', (event) => {
                     return cachedResponse || caches.match('/');
                 });
             })
+    );
+});
+
+// Handle click on mobile/desktop floating notifications
+self.addEventListener('notificationclick', (event) => {
+    event.notification.close();
+    const targetUrl = (event.notification.data && event.notification.data.url)
+        ? event.notification.data.url
+        : '/admin/donasi?status=pending_verification';
+
+    event.waitUntil(
+        clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+            for (const client of clientList) {
+                if ('focus' in client) {
+                    if ('navigate' in client) {
+                        client.navigate(targetUrl);
+                    }
+                    return client.focus();
+                }
+            }
+            if (clients.openWindow) {
+                return clients.openWindow(targetUrl);
+            }
+        })
     );
 });

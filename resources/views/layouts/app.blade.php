@@ -105,6 +105,11 @@
             <x-whatsapp-floating />
         @endif
 
+        <!-- Floating Notification Donasi Baru Khusus Admin (Mobile & Desktop) -->
+        @if(auth()->check() && auth()->user()->isAdmin())
+            <x-admin-donation-floating-notification :is-admin-page="$isAdminPage" />
+        @endif
+
         <!-- SweetAlert2 Configuration & Global Handlers -->
         <script>
             // Toast Notification Preset
