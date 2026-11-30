@@ -4,6 +4,10 @@
 
 @php
     $pollUrl = route('admin.donasi.notifications.poll');
+    $vapidKeyUrl = route('admin.donasi.notifications.vapid-key');
+    $subscribeUrl = route('admin.donasi.notifications.subscribe');
+    $testPushUrl = route('admin.donasi.notifications.test-push');
+    $appIconUrl = asset('images/icon-192.png');
     $donasiIndexUrl = route('admin.donasi.index', ['status' => 'pending_verification']);
     $controlPositionClass = $isAdminPage
         ? 'bottom-20 right-3.5 sm:right-5 md:bottom-7 md:right-7'
@@ -24,10 +28,8 @@
             <!-- Header Row -->
             <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <div id="admin-notif-icon-wrap" class="w-10 h-10 rounded-2xl bg-[#EAF5EE] text-[#155E4B] flex items-center justify-center shrink-0 relative">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+                    <div id="admin-notif-icon-wrap" class="w-10 h-10 rounded-2xl bg-white border border-slate-100 flex items-center justify-center shrink-0 relative shadow-xs">
+                        <img src="{{ $appIconUrl }}" alt="Al Futuh" class="w-10 h-10 rounded-2xl object-cover">
                         <span class="absolute -top-0.5 -right-0.5 flex h-3 w-3">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border border-white"></span>
@@ -168,6 +170,10 @@
 <script>
     (function () {
         const POLL_URL = @json($pollUrl);
+        const VAPID_KEY_URL = @json($vapidKeyUrl);
+        const SUBSCRIBE_URL = @json($subscribeUrl);
+        const TEST_PUSH_URL = @json($testPushUrl);
+        const APP_ICON_URL = @json($appIconUrl);
         const DONASI_INDEX_URL = @json($donasiIndexUrl);
         const POLL_INTERVAL_MS = 12000;
         const AUTO_HIDE_MS = 20000;
@@ -321,8 +327,7 @@
             const body = item.nama_donatur + ' • ' + item.program_nama + ' (' + item.kode_donasi + ')';
             const options = {
                 body: body,
-                icon: '/images/icon-192.png',
-                badge: '/images/icon-192.png',
+                icon: APP_ICON_URL,
                 vibrate: [200, 100, 200],
                 tag: 'alfutuh-donation-' + item.id + '-' + item.event_type,
                 renotify: true,
@@ -372,8 +377,8 @@
 
             if (iconWrapEl) {
                 iconWrapEl.className = isProof
-                    ? 'w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 relative'
-                    : 'w-10 h-10 rounded-2xl bg-[#EAF5EE] text-[#155E4B] flex items-center justify-center shrink-0 relative';
+                    ? 'w-10 h-10 rounded-2xl bg-white border border-amber-200 flex items-center justify-center shrink-0 relative shadow-xs'
+                    : 'w-10 h-10 rounded-2xl bg-white border border-emerald-200 flex items-center justify-center shrink-0 relative shadow-xs';
             }
 
             if (timeEl) timeEl.textContent = item.created_at_human || 'Baru saja';
@@ -528,6 +533,67 @@
             });
         }
 
+        function urlBase64ToUint8Array(base64String) {
+            const padding = '='.repeat((4 - base64String.length % 4) % 4);
+            const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+            const rawData = window.atob(base64);
+            const outputArray = new Uint8Array(rawData.length);
+            for (let i = 0; i < rawData.length; ++i) {
+                outputArray[i] = rawData.charCodeAt(i);
+            }
+            return outputArray;
+        }
+
+        function getCsrfToken() {
+            const meta = document.querySelector('meta[name="csrf-token"]');
+            return meta ? meta.getAttribute('content') : '';
+        }
+
+        async function ensurePushSubscription() {
+            if (!('serviceWorker' in navigator) || !('PushManager' in window)) return false;
+            if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+
+            try {
+                const registration = await navigator.serviceWorker.ready;
+                let subscription = await registration.pushManager.getSubscription();
+
+                if (!subscription) {
+                    const keyRes = await fetch(VAPID_KEY_URL, {
+                        headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                        credentials: 'same-origin'
+                    });
+                    if (!keyRes.ok) return false;
+                    const keyData = await keyRes.json();
+                    if (!keyData.public_key) return false;
+
+                    subscription = await registration.pushManager.subscribe({
+                        userVisibleOnly: true,
+                        applicationServerKey: urlBase64ToUint8Array(keyData.public_key)
+                    });
+                }
+
+                const subJson = subscription.toJSON();
+                await fetch(SUBSCRIBE_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': getCsrfToken(),
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({
+                        endpoint: subJson.endpoint,
+                        keys: subJson.keys,
+                        content_encoding: 'aes128gcm'
+                    })
+                });
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
         if (enableBtn) {
             enableBtn.addEventListener('click', async () => {
                 if (!('Notification' in window)) return;
@@ -535,6 +601,7 @@
                     const result = await Notification.requestPermission();
                     syncPermissionUI();
                     if (result === 'granted') {
+                        await ensurePushSubscription();
                         playChimeAndVibrate();
                     }
                 } catch (e) {}
@@ -553,8 +620,20 @@
         }
 
         if (testBtn) {
-            testBtn.addEventListener('click', () => {
+            testBtn.addEventListener('click', async () => {
                 if (panel) panel.classList.add('hidden');
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    await ensurePushSubscription();
+                    fetch(TEST_PUSH_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': getCsrfToken(),
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        credentials: 'same-origin'
+                    }).catch(() => {});
+                }
                 enqueueNotifications([{
                     id: Date.now(),
                     kode_donasi: 'ALF-TES-001',
@@ -579,6 +658,7 @@
         // Init
         syncSoundUI();
         syncPermissionUI();
+        ensurePushSubscription();
         startPolling();
     })();
 </script>

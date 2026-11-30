@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Program;
 use App\Models\Donation;
 use App\Models\BankAccount;
+use App\Services\WebPushService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -78,6 +79,18 @@ class DonationController extends Controller
             'metode_pembayaran' => 'transfer_bank',
         ]);
 
+        // Kirim Web Push ke HP Admin (berjalan meski browser/PWA ditutup)
+        app(WebPushService::class)->sendToAllAdmins([
+            'title' => 'Donasi Baru! Rp ' . number_format($donation->nominal, 0, ',', '.'),
+            'body' => $donation->display_name . ' • ' . $program->nama . ' (' . $donation->kode_donasi . ')',
+            'icon' => asset('images/icon-192.png'),
+            'tag' => 'alfutuh-donation-' . $donation->id . '-new',
+            'url' => route('admin.donasi.index', [
+                'status' => 'pending_payment',
+                'q' => $donation->kode_donasi,
+            ]),
+        ]);
+
         return redirect()->route('donations.payment', $donation->kode_donasi)
             ->with('success', 'Bismillah, niat donasi Anda telah tercatat. Silakan lakukan transfer sesuai nominal.');
     }
@@ -139,6 +152,18 @@ class DonationController extends Controller
             $donation->update([
                 'bukti_transfer' => $path,
                 'status' => 'pending_verification',
+            ]);
+
+            $donation->loadMissing('program');
+            app(WebPushService::class)->sendToAllAdmins([
+                'title' => 'Bukti Transfer Masuk! Rp ' . number_format($donation->nominal, 0, ',', '.'),
+                'body' => $donation->display_name . ' • ' . ($donation->program?->nama ?? 'Program Donasi') . ' (' . $donation->kode_donasi . ')',
+                'icon' => asset('images/icon-192.png'),
+                'tag' => 'alfutuh-donation-' . $donation->id . '-proof',
+                'url' => route('admin.donasi.index', [
+                    'status' => 'pending_verification',
+                    'q' => $donation->kode_donasi,
+                ]),
             ]);
         }
 

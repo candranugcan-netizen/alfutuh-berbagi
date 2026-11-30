@@ -128,6 +128,10 @@ Route::middleware('auth')->group(function () {
         // Verifikasi Donasi
         Route::get('/donasi', [AdminDonationController::class, 'index'])->name('donasi.index');
         Route::get('/donasi/notifications/poll', [AdminDonationController::class, 'pollNotifications'])->name('donasi.notifications.poll');
+        Route::get('/donasi/notifications/vapid-key', [AdminDonationController::class, 'vapidPublicKey'])->name('donasi.notifications.vapid-key');
+        Route::post('/donasi/notifications/subscribe', [AdminDonationController::class, 'subscribePush'])->name('donasi.notifications.subscribe');
+        Route::post('/donasi/notifications/unsubscribe', [AdminDonationController::class, 'unsubscribePush'])->name('donasi.notifications.unsubscribe');
+        Route::post('/donasi/notifications/test-push', [AdminDonationController::class, 'testPush'])->name('donasi.notifications.test-push');
         Route::post('/donasi/{id}/verify', [AdminDonationController::class, 'verify'])->name('donasi.verify');
         Route::post('/donasi/{id}/reject', [AdminDonationController::class, 'reject'])->name('donasi.reject');
 

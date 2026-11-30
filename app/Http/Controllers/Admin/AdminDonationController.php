@@ -7,9 +7,13 @@ use App\Models\Donation;
 use App\Models\Program;
 use App\Models\KategoriKeuangan;
 use App\Models\Keuangan;
+use App\Models\PushSubscription;
+use App\Services\WebPushService;
 use Carbon\Carbon;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class AdminDonationController extends Controller
@@ -247,6 +251,93 @@ class AdminDonationController extends Controller
             'pending_verification_count' => $pendingVerificationCount,
             'pending_payment_count' => $pendingPaymentCount,
             'notifications' => $notifications,
+        ]);
+    }
+
+    /**
+     * Ambil VAPID public key untuk langganan Web Push browser/PWA HP
+     */
+    public function vapidPublicKey(WebPushService $webPush)
+    {
+        return response()->json([
+            'public_key' => $webPush->getPublicKey(),
+        ]);
+    }
+
+    /**
+     * Simpan/perbarui langganan Web Push perangkat admin
+     */
+    public function subscribePush(Request $request)
+    {
+        $validated = $request->validate([
+            'endpoint' => 'required|url|max:1500',
+            'keys.p256dh' => 'required|string|max:500',
+            'keys.auth' => 'required|string|max:500',
+            'content_encoding' => 'nullable|string|max:32',
+        ]);
+
+        if (!Schema::hasTable('push_subscriptions')) {
+            Schema::create('push_subscriptions', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+                $table->text('endpoint');
+                $table->string('endpoint_hash', 64)->unique();
+                $table->string('public_key')->nullable();
+                $table->string('auth_token')->nullable();
+                $table->string('content_encoding', 32)->default('aes128gcm');
+                $table->string('user_agent', 255)->nullable();
+                $table->timestamps();
+            });
+        }
+
+        $endpointHash = hash('sha256', $validated['endpoint']);
+
+        PushSubscription::updateOrCreate(
+            ['endpoint_hash' => $endpointHash],
+            [
+                'user_id' => Auth::id(),
+                'endpoint' => $validated['endpoint'],
+                'public_key' => $validated['keys']['p256dh'],
+                'auth_token' => $validated['keys']['auth'],
+                'content_encoding' => $validated['content_encoding'] ?? 'aes128gcm',
+                'user_agent' => Str::limit((string) $request->userAgent(), 250, ''),
+            ]
+        );
+
+        return response()->json(['status' => 'subscribed']);
+    }
+
+    /**
+     * Hapus langganan Web Push perangkat admin
+     */
+    public function unsubscribePush(Request $request)
+    {
+        $request->validate([
+            'endpoint' => 'required|string|max:1500',
+        ]);
+
+        if (Schema::hasTable('push_subscriptions')) {
+            PushSubscription::where('endpoint_hash', hash('sha256', $request->endpoint))->delete();
+        }
+
+        return response()->json(['status' => 'unsubscribed']);
+    }
+
+    /**
+     * Kirim Web Push percobaan ke seluruh perangkat admin terdaftar
+     */
+    public function testPush(WebPushService $webPush)
+    {
+        $sent = $webPush->sendToAllAdmins([
+            'title' => 'Tes Notifikasi Donasi - Al Futuh',
+            'body' => 'Alhamdulillah! Notifikasi HP aktif dan siap menerima info donasi baru meskipun browser ditutup.',
+            'icon' => asset('images/icon-192.png'),
+            'tag' => 'alfutuh-test-push-' . time(),
+            'url' => route('admin.donasi.index', ['status' => 'pending_verification']),
+        ]);
+
+        return response()->json([
+            'sent' => $sent,
         ]);
     }
 }

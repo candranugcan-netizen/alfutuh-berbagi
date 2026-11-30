@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alfutuh-donasi-pwa-v3';
+const CACHE_NAME = 'alfutuh-donasi-pwa-v4';
 const urlsToCache = [
     '/',
     '/programs',
@@ -64,6 +64,34 @@ self.addEventListener('fetch', (event) => {
                 });
             })
     );
+});
+
+// Handle Web Push saat browser/PWA ditutup atau di background
+self.addEventListener('push', (event) => {
+    let data = {};
+    if (event.data) {
+        try {
+            data = event.data.json();
+        } catch (e) {
+            data = { title: 'Donasi Baru Masuk - Al Futuh', body: event.data.text() };
+        }
+    }
+
+    const origin = self.location.origin;
+    const title = data.title || 'Donasi Baru Masuk - Al Futuh';
+    const options = {
+        body: data.body || 'Ada donasi baru yang masuk. Ketuk untuk memeriksa.',
+        icon: data.icon || `${origin}/images/icon-192.png`,
+        vibrate: [200, 100, 200, 100, 200],
+        tag: data.tag || 'alfutuh-donation-push',
+        renotify: true,
+        requireInteraction: true,
+        data: {
+            url: data.url || '/admin/donasi?status=pending_verification',
+        },
+    };
+
+    event.waitUntil(self.registration.showNotification(title, options));
 });
 
 // Handle click on mobile/desktop floating notifications
