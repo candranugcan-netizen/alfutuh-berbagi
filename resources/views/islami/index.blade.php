@@ -219,10 +219,11 @@
                 <!-- 3. Doa-Doa Shahih -->
                 <button type="button" @click="selectedFeature = 'Doa-Doa Shahih'; comingSoonModal = true"
                         class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                    <div class="w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#F0F6FA] group-hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition p-3 sm:p-4">
+                    <div class="relative w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#F0F6FA] group-hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition p-3 sm:p-4">
                         <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/>
                         </svg>
+                        <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full leading-none">Segera</span>
                     </div>
                     <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Doa Shahih</span>
                 </button>
