@@ -1,5 +1,5 @@
 @props([
-    'phone' => '6285799954005',
+    'phone' => '6285726864078',
     'message' => "Assalamu'alaikum Admin Al Futuh, saya butuh bantuan terkait program donasi..."
 ])
 

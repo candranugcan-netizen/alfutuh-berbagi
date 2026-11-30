@@ -16,11 +16,11 @@
 
 <!-- 1. Floating Heads-Up Notification Banner (Mobile & Desktop) -->
 <div id="admin-floating-donation-banner"
-     class="fixed top-[4.5rem] left-3 right-3 sm:left-auto sm:right-5 sm:w-[24.5rem] z-50 pointer-events-none opacity-0 -translate-y-4 transition-all duration-300 ease-out"
+     class="fixed top-[4.5rem] left-3 right-3 sm:left-auto sm:right-5 sm:w-[24.5rem] z-50 invisible pointer-events-none opacity-0 -translate-y-4 transition-all duration-300 ease-out"
      role="status"
      aria-live="polite"
      aria-hidden="true">
-    <div class="pointer-events-auto bg-white/95 backdrop-blur-md border border-emerald-200/90 rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.18)] overflow-hidden">
+    <div class="bg-white/95 backdrop-blur-md border border-emerald-200/90 rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.18)] overflow-hidden">
         <!-- Top Accent Bar -->
         <div id="admin-notif-accent" class="h-1.5 w-full bg-gradient-to-r from-[#155E4B] via-emerald-500 to-amber-400"></div>
 
@@ -405,8 +405,8 @@
             }
 
             banner.setAttribute('aria-hidden', 'false');
-            banner.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
-            banner.classList.add('opacity-100', 'translate-y-0');
+            banner.classList.remove('invisible', 'opacity-0', '-translate-y-4', 'pointer-events-none');
+            banner.classList.add('visible', 'opacity-100', 'translate-y-0', 'pointer-events-auto');
 
             clearTimeout(hideTimer);
             hideTimer = setTimeout(() => {
@@ -423,8 +423,8 @@
             }
             if (!banner) return;
             banner.setAttribute('aria-hidden', 'true');
-            banner.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
-            banner.classList.remove('opacity-100', 'translate-y-0');
+            banner.classList.add('invisible', 'opacity-0', '-translate-y-4', 'pointer-events-none');
+            banner.classList.remove('visible', 'opacity-100', 'translate-y-0', 'pointer-events-auto');
         }
 
         function enqueueNotifications(items) {

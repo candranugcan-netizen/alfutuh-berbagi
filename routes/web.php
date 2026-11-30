@@ -291,11 +291,21 @@ Route::get('/diagnosa-program-12345', function () {
 
 Route::get('/migrasi-aman-12345', function () {
     try {
-        Artisan::call('migrate', ['--force' => true]);
-        $output = "=== MIGRASI DATABASE SUKSES ===\n" . Artisan::output();
+        $migrationFiles = glob(database_path('migrations/*.php')) ?: [];
+        sort($migrationFiles);
+        $latestMigration = end($migrationFiles);
 
-        Artisan::call('db:seed', ['--class' => 'AlFutuhSeeder', '--force' => true]);
-        $output .= "\n=== SEEDER AL FUTUH SUKSES ===\n" . Artisan::output();
+        if (!$latestMigration) {
+            return '<pre style="background:#0f172a; color:#f59e0b; padding:20px; font-family:monospace; border-radius:12px;">Tidak ada file migrasi ditemukan di database/migrations.</pre>';
+        }
+
+        $relativePath = 'database/migrations/' . basename($latestMigration);
+
+        Artisan::call('migrate', [
+            '--path' => $relativePath,
+        ]);
+
+        $output = "=== MIGRASI TERAKHIR ({$relativePath}) ===\n" . Artisan::output();
 
         // Buat storage link jika belum ada
         if (!file_exists(public_path('storage'))) {
@@ -303,9 +313,9 @@ Route::get('/migrasi-aman-12345', function () {
             $output .= "\n=== STORAGE LINK SUKSES ===\n" . Artisan::output();
         }
 
-        return '<pre style="background:#0f172a; color:#10b981; padding:20px; font-family:monospace; border-radius:12px;">' . $output . '<br><a href="/" style="color:#f59e0b; font-weight:bold; text-decoration:underline;">← Kembali ke Beranda Donasi Al Futuh</a></pre>';
+        return '<pre style="background:#0f172a; color:#10b981; padding:20px; font-family:monospace; border-radius:12px;">' . e($output) . '<br><a href="/" style="color:#f59e0b; font-weight:bold; text-decoration:underline;">← Kembali ke Beranda Donasi Al Futuh</a></pre>';
     } catch (\Exception $e) {
-        return '<pre style="background:#0f172a; color:#ef4444; padding:20px; font-family:monospace; border-radius:12px;">ERROR: ' . $e->getMessage() . '</pre>';
+        return '<pre style="background:#0f172a; color:#ef4444; padding:20px; font-family:monospace; border-radius:12px;">ERROR: ' . e($e->getMessage()) . '</pre>';
     }
 });
 
