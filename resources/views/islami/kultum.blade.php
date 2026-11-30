@@ -52,6 +52,18 @@
 
     <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
 
+        <!-- Tab Switcher Khutbah & Kultum -->
+        <div class="grid grid-cols-2 gap-2 bg-white p-1.5 rounded-2xl border border-[#E2EEF6] no-print">
+            <a href="{{ route('islami.khutbah.index') }}"
+               class="text-center text-xs font-bold py-2.5 px-3 rounded-xl text-slate-600 hover:bg-[#F0F6FA] hover:text-[#2B5B84] transition">
+                Khutbah Jumat
+            </a>
+            <a href="{{ route('islami.kultum.index') }}"
+               class="text-center text-xs font-extrabold py-2.5 px-3 rounded-xl bg-[#2B5B84] text-white shadow-xs">
+                Kultum &amp; Ceramah
+            </a>
+        </div>
+
         <!-- Hero & Manhaj Notice -->
         <div class="bg-[#2B5B84] rounded-3xl p-5 sm:p-6 text-white border border-[#1E4363] space-y-2.5 no-print">
             <span class="inline-flex items-center gap-1.5 bg-white/15 text-sky-50 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">

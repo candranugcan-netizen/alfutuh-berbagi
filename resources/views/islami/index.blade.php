@@ -24,6 +24,7 @@
 <body class="font-sans antialiased bg-[#F7FAFC] text-slate-800 pb-24 md:pb-12 min-h-screen"
       x-data="{
           comingSoonModal: false,
+          dakwahModal: false,
           selectedFeature: ''
       }">
 
@@ -238,27 +239,53 @@
                     <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Kalkulator Zakat</span>
                 </a>
 
-                <!-- 5. Generator Khutbah Jumat AI -->
-                <a href="{{ route('islami.khutbah.index') }}"
-                   class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+                <!-- 5. Generator Khutbah & Kultum AI (Gabungan 1 Menu) -->
+                <button type="button" @click="dakwahModal = true"
+                        class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
                     <div class="w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#F0F6FA] group-hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition p-3 sm:p-4">
                         <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
                         </svg>
                     </div>
-                    <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Khutbah AI</span>
-                </a>
+                    <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Khutbah &amp; Kultum</span>
+                </button>
 
-                <!-- 6. Generator Kultum & Ceramah AI -->
-                <a href="{{ route('islami.kultum.index') }}"
-                   class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                    <div class="w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#F0F6FA] group-hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition p-3 sm:p-4">
+                <!-- 6. Kajian (Dalam Pengembangan) -->
+                <button type="button" @click="selectedFeature = 'Kajian'; comingSoonModal = true"
+                        class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+                    <div class="relative w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#F0F6FA] group-hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition p-3 sm:p-4">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="14" rx="2.5" stroke-width="1.8"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 9.5l5 2.5-5 2.5v-5z"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full leading-none">Segera</span>
+                    </div>
+                    <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Kajian</span>
+                </button>
+
+                <!-- 7. Nasehat (Dalam Pengembangan) -->
+                <button type="button" @click="selectedFeature = 'Nasehat'; comingSoonModal = true"
+                        class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+                    <div class="relative w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#F0F6FA] group-hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition p-3 sm:p-4">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full leading-none">Segera</span>
+                    </div>
+                    <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Nasehat</span>
+                </button>
+
+                <!-- 8. Tanya Ustadz (Dalam Pengembangan) -->
+                <button type="button" @click="selectedFeature = 'Tanya Ustadz'; comingSoonModal = true"
+                        class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+                    <div class="relative w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#F0F6FA] group-hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition p-3 sm:p-4">
                         <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                         </svg>
+                        <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full leading-none">Segera</span>
                     </div>
-                    <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Kultum AI</span>
-                </a>
+                    <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Tanya Ustadz</span>
+                </button>
             </div>
         </div>
 
@@ -390,18 +417,74 @@
 
     </main>
 
+    <!-- MODAL PILIHAN KHUTBAH & KULTUM AI -->
+    <div x-show="dakwahModal" x-cloak
+         @keydown.escape.window="dakwahModal = false"
+         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+         style="display: none;">
+        <div @click.away="dakwahModal = false"
+             class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 space-y-4 shadow-xl border border-[#E2EEF6]">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#2B5B84] bg-[#F0F6FA] px-2.5 py-0.5 rounded-full border border-[#D6E6F2]">
+                        Generatif Dakwah AI
+                    </span>
+                    <h4 class="font-extrabold text-base text-slate-800 mt-1">Pilih Jenis Naskah</h4>
+                </div>
+                <button type="button" @click="dakwahModal = false"
+                        class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition"
+                        aria-label="Tutup">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="space-y-2.5">
+                <a href="{{ route('islami.khutbah.index') }}"
+                   class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F7FAFC] hover:bg-[#F0F6FA] border border-[#E2EEF6] hover:border-[#93C5FD] transition group">
+                    <div class="w-11 h-11 rounded-2xl bg-[#2B5B84] text-white flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="font-extrabold text-sm text-slate-800 group-hover:text-[#2B5B84]">Khutbah Jumat AI</p>
+                        <p class="text-[11px] text-slate-500">Naskah Khutbah Pertama &amp; Kedua</p>
+                    </div>
+                    <span class="text-slate-400 group-hover:text-[#2B5B84] font-bold">→</span>
+                </a>
+
+                <a href="{{ route('islami.kultum.index') }}"
+                   class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F7FAFC] hover:bg-[#F0F6FA] border border-[#E2EEF6] hover:border-[#93C5FD] transition group">
+                    <div class="w-11 h-11 rounded-2xl bg-[#155E4B] text-white flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="font-extrabold text-sm text-slate-800 group-hover:text-[#155E4B]">Kultum &amp; Ceramah AI</p>
+                        <p class="text-[11px] text-slate-500">Materi kultum, pengajian &amp; tausiyah</p>
+                    </div>
+                    <span class="text-slate-400 group-hover:text-[#155E4B] font-bold">→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL INFO PENGEMBANGAN BERTAHAP -->
     <div x-show="comingSoonModal" x-cloak
          class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
          style="display: none;">
         <div @click.away="comingSoonModal = false"
              class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-xl border border-[#E2EEF6]">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-[#F0F6FA] text-[#2B5B84] border border-[#D6E6F2] flex items-center justify-center">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
                 </svg>
             </div>
             <div class="space-y-1.5">
+                <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">
+                    Dalam Tahap Pengembangan
+                </span>
                 <h4 class="font-extrabold text-base text-slate-800" x-text="selectedFeature"></h4>
                 <p class="text-xs text-slate-500 leading-relaxed">
                     Fitur ini sedang dalam tahap pengembangan bertahap untuk memberikan pengalaman ibadah terbaik bagi Anda.
