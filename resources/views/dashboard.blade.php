@@ -194,6 +194,95 @@
             </div>
         </div>
 
+        <!-- Menu Kelola Fitur Islami (Admin) -->
+        <div x-data="{ devModal: false, devTitle: '', devDesc: '' }" class="space-y-2.5">
+            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider px-1">Menu Kelola Fitur Islami</h3>
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-x-2 gap-y-4 bg-white p-3.5 sm:p-4 rounded-3xl border border-slate-100 shadow-xs">
+                <!-- 1. Kelola Kajian -->
+                <a href="{{ route('admin.kajian.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+                    <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#155E4B] group-hover:bg-[#0E4436] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="14" rx="2.5" stroke-width="1.8"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 9.5l5 2.5-5 2.5v-5z"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-emerald-100 text-[#155E4B] border border-emerald-200 px-1.5 py-0.5 rounded-full leading-none">Aktif</span>
+                    </div>
+                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Kajian</span>
+                </a>
+
+                <!-- 2. Kelola Nasehat (Segera) -->
+                <button type="button"
+                        @click="devTitle = 'Kelola Nasehat'; devDesc = 'Fitur pengelolaan artikel & kutipan nasehat Islami untuk jamaah sedang dalam tahap pengembangan.'; devModal = true"
+                        class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+                    <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#2B5B84] group-hover:bg-[#1E4363] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full leading-none">Segera</span>
+                    </div>
+                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Nasehat</span>
+                </button>
+
+                <!-- 3. Kelola Tanya Ustadz (Segera) -->
+                <button type="button"
+                        @click="devTitle = 'Kelola Tanya Ustadz'; devDesc = 'Fitur pengelolaan pertanyaan jamaah dan jawaban asatidz sedang dalam tahap pengembangan.'; devModal = true"
+                        class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+                    <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#2B5B84] group-hover:bg-[#1E4363] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full leading-none">Segera</span>
+                    </div>
+                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Tanya Ustadz</span>
+                </button>
+
+                <!-- 4. Kelola Doa (Segera) -->
+                <button type="button"
+                        @click="devTitle = 'Kelola Doa Shahih'; devDesc = 'Fitur pengelolaan kumpulan doa-doa shahih (Arab, latin, terjemah & sumber hadits) sedang dalam tahap pengembangan.'; devModal = true"
+                        class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+                    <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#2B5B84] group-hover:bg-[#1E4363] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full leading-none">Segera</span>
+                    </div>
+                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Doa</span>
+                </button>
+
+                <!-- 5. Kelola Khutbah & Kultum (Segera) -->
+                <button type="button"
+                        @click="devTitle = 'Kelola Khutbah & Kultum'; devDesc = 'Fitur ini sedang dalam tahap pengembangan. Ke depan admin dapat mengelola generatif AI serta mengunggah file naskah khutbah/kultum agar dapat diunduh jamaah.'; devModal = true"
+                        class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+                    <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#2B5B84] group-hover:bg-[#1E4363] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full leading-none">Segera</span>
+                    </div>
+                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Khutbah &amp; Kultum</span>
+                </button>
+            </div>
+
+            <!-- Modal Info Pengembangan Menu Admin Islami -->
+            <div x-show="devModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50" style="display: none;">
+                <div @click.away="devModal = false" class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-xl border border-slate-100">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
+                        </svg>
+                    </div>
+                    <div class="space-y-1.5">
+                        <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Segera Hadir</span>
+                        <h4 class="font-extrabold text-base text-slate-800" x-text="devTitle"></h4>
+                        <p class="text-xs text-slate-500 leading-relaxed" x-text="devDesc"></p>
+                    </div>
+                    <button type="button" @click="devModal = false" class="w-full bg-[#2B5B84] hover:bg-[#1E4363] text-white font-bold text-xs py-2.5 rounded-full transition active:scale-95">
+                        Mengerti
+                    </button>
+                </div>
+            </div>
+        </div>
+
         <!-- Tabel Donasi Perlu Verifikasi Cepat -->
         <div class="bg-white rounded-3xl border border-slate-100 p-5 sm:p-6 shadow-sm space-y-3.5">
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">

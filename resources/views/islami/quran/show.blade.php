@@ -586,5 +586,7 @@
             };
         }
     </script>
+
+    <x-islami-bottom-nav />
 </body>
 </html>

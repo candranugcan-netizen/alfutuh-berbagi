@@ -11,12 +11,14 @@ use App\Http\Controllers\HadithController;
 use App\Http\Controllers\ZakatController;
 use App\Http\Controllers\KhutbahController;
 use App\Http\Controllers\KultumController;
+use App\Http\Controllers\KajianController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\Admin\AdminDonationController;
 use App\Http\Controllers\Admin\AdminPenyaluranController;
 use App\Http\Controllers\Admin\AdminProgramController;
 use App\Http\Controllers\Admin\AdminKabarController;
 use App\Http\Controllers\Admin\AdminBankController;
+use App\Http\Controllers\Admin\AdminKajianController;
 use App\Http\Controllers\Admin\LaporanInternalController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Models\Keuangan;
@@ -72,6 +74,7 @@ Route::get('/islami/khutbah', [KhutbahController::class, 'index'])->name('islami
 Route::post('/islami/khutbah/generate', [KhutbahController::class, 'generate'])->middleware('throttle:10,1')->name('islami.khutbah.generate');
 Route::get('/islami/kultum', [KultumController::class, 'index'])->name('islami.kultum.index');
 Route::post('/islami/kultum/generate', [KultumController::class, 'generate'])->middleware('throttle:10,1')->name('islami.kultum.generate');
+Route::get('/islami/kajian', [KajianController::class, 'index'])->name('islami.kajian.index');
 
 
 /*
@@ -157,6 +160,12 @@ Route::middleware('auth')->group(function () {
 
         // Kelola Pengguna, Klasemen Donatur, Riwayat Donasi & Edit/Hapus
         Route::resource('users', AdminUserController::class)->except(['create', 'store']);
+
+        // Kelola Kajian (Jadwal, Rekaman, & Rangkuman Kajian)
+        Route::get('/kajian', [AdminKajianController::class, 'index'])->name('kajian.index');
+        Route::post('/kajian', [AdminKajianController::class, 'store'])->name('kajian.store');
+        Route::put('/kajian/{id}', [AdminKajianController::class, 'update'])->name('kajian.update');
+        Route::delete('/kajian/{id}', [AdminKajianController::class, 'destroy'])->name('kajian.destroy');
 
         // Laporan Keuangan Internal Yayasan (BBHQ, TPA, Kajian, dsb. dari Donasi Operasional)
         Route::get('/laporan-internal', [LaporanInternalController::class, 'index'])->name('laporan-internal.index');

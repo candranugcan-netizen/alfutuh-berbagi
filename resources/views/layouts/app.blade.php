@@ -105,8 +105,8 @@
             <x-whatsapp-floating />
         @endif
 
-        <!-- Floating Notification Donasi Baru Khusus Admin (Mobile & Desktop) -->
-        @if(auth()->check() && auth()->user()->isAdmin())
+        <!-- Floating Notification Donasi Baru Khusus Admin (Hanya di Halaman Admin) -->
+        @if($isAdminPage && auth()->check() && auth()->user()->isAdmin())
             <x-admin-donation-floating-notification :is-admin-page="$isAdminPage" />
         @endif
 
