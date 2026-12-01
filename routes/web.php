@@ -316,14 +316,27 @@ Route::get('/migrasi-aman-12345', function () {
 
         $output = "=== MIGRASI TERAKHIR ({$relativePath}) ===\n" . Artisan::output();
 
-        // Buat storage link jika belum ada
+        // Buat storage link jika belum ada (aman untuk shared hosting tanpa exec())
         if (!file_exists(public_path('storage'))) {
-            Artisan::call('storage:link');
-            $output .= "\n=== STORAGE LINK SUKSES ===\n" . Artisan::output();
+            try {
+                if (function_exists('symlink')) {
+                    @symlink(storage_path('app/public'), public_path('storage'));
+                    if (file_exists(public_path('storage'))) {
+                        $output .= "\n=== STORAGE LINK SUKSES ===\n";
+                    }
+                } elseif (function_exists('exec')) {
+                    Artisan::call('storage:link');
+                    $output .= "\n=== STORAGE LINK SUKSES ===\n" . Artisan::output();
+                } else {
+                    $output .= "\n[INFO] Storage link dilewati (fungsi exec/symlink dinonaktifkan di server).\n";
+                }
+            } catch (\Throwable $linkError) {
+                $output .= "\n[INFO] Storage link dilewati: " . $linkError->getMessage() . "\n";
+            }
         }
 
         return '<pre style="background:#0f172a; color:#10b981; padding:20px; font-family:monospace; border-radius:12px;">' . e($output) . '<br><a href="/" style="color:#f59e0b; font-weight:bold; text-decoration:underline;">← Kembali ke Beranda Donasi Al Futuh</a></pre>';
-    } catch (\Exception $e) {
+    } catch (\Throwable $e) {
         return '<pre style="background:#0f172a; color:#ef4444; padding:20px; font-family:monospace; border-radius:12px;">ERROR: ' . e($e->getMessage()) . '</pre>';
     }
 });
