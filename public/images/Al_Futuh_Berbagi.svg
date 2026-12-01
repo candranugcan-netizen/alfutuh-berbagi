@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 800" width="1024" height="800">
+  <title>Al Futuh Berbagi - Editable Vector Logo</title>
+  <defs>
+    
+    <linearGradient id="grad-hati-kiri" x1="25%" y1="10%" x2="75%" y2="90%">
+      <stop offset="0%" stop-color="#FFB300" />
+      <stop offset="55%" stop-color="#FF7A00" />
+      <stop offset="100%" stop-color="#E65100" />
+    </linearGradient>
+    <linearGradient id="grad-hati-kanan" x1="75%" y1="10%" x2="25%" y2="90%">
+      <stop offset="0%" stop-color="#FFC107" />
+      <stop offset="50%" stop-color="#FF8F00" />
+      <stop offset="100%" stop-color="#E65100" />
+    </linearGradient>
+    <linearGradient id="grad-hati-dalam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6D00" />
+      <stop offset="100%" stop-color="#DD2C00" />
+    </linearGradient>
+
+    
+    <linearGradient id="grad-kubah" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#43A047" />
+      <stop offset="60%" stop-color="#1B5E20" />
+      <stop offset="100%" stop-color="#0D3B14" />
+    </linearGradient>
+
+    
+    <linearGradient id="grad-tangan-kiri" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#4CAF50" />
+      <stop offset="45%" stop-color="#1B7A2B" />
+      <stop offset="100%" stop-color="#0A4718" />
+    </linearGradient>
+    <linearGradient id="grad-tangan-kanan" x1="85%" y1="15%" x2="15%" y2="85%">
+      <stop offset="0%" stop-color="#4CAF50" />
+      <stop offset="45%" stop-color="#1B7A2B" />
+      <stop offset="100%" stop-color="#0A4718" />
+    </linearGradient>
+
+    
+    <linearGradient id="grad-lengkungan-atas" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#FF8F00" />
+      <stop offset="50%" stop-color="#FFB300" />
+      <stop offset="100%" stop-color="#FF6F00" />
+    </linearGradient>
+    <linearGradient id="grad-lengkungan-bawah" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#EF6C00" />
+      <stop offset="50%" stop-color="#FF6D00" />
+      <stop offset="100%" stop-color="#E65100" />
+    </linearGradient>
+
+    
+    <linearGradient id="grad-daun" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#66BB6A" />
+      <stop offset="50%" stop-color="#2E7D32" />
+      <stop offset="100%" stop-color="#0B4619" />
+    </linearGradient>
+  </defs>
+
+  
+  <g id="layer-hati">
+    
+    <path id="hati-kiri-luar" fill="url(#grad-hati-kiri)" d="M 510 198
+         C 462 128, 355 104, 282 152
+         C 212 198, 208 292, 266 358
+         C 295 391, 336 416, 374 436
+         C 332 394, 298 338, 298 278
+         C 298 202, 362 162, 434 174
+         C 466 179, 492 189, 510 202 Z" />
+    <path id="hati-kiri-aksen" fill="url(#grad-hati-dalam)" opacity="0.65" d="M 510 202
+         C 476 156, 384 134, 322 174
+         C 266 210, 262 292, 308 356
+         C 328 384, 352 412, 374 436
+         C 332 394, 298 338, 298 278
+         C 298 202, 362 162, 434 174
+         C 466 179, 492 189, 510 202 Z" />
+
+    
+    <path id="hati-kanan-luar" fill="url(#grad-hati-kanan)" d="M 510 198
+         C 556 122, 668 96, 742 148
+         C 812 196, 814 294, 754 360
+         C 724 393, 682 418, 642 436
+         C 686 394, 720 336, 720 276
+         C 720 200, 656 160, 584 172
+         C 552 177, 526 188, 510 202 Z" />
+    <path id="hati-kanan-aksen" fill="url(#grad-hati-dalam)" opacity="0.55" d="M 510 202
+         C 548 152, 638 132, 698 172
+         C 754 210, 756 292, 710 356
+         C 690 384, 664 412, 642 436
+         C 686 394, 720 336, 720 276
+         C 720 200, 656 160, 584 172
+         C 552 177, 526 188, 510 202 Z" />
+  </g>
+
+  
+  <g id="layer-masjid">
+    
+    <path id="bulan-sabit" fill="url(#grad-kubah)" d="M 512 211
+         C 492 212, 477 228, 478 248
+         C 479 267, 495 282, 515 281
+         C 528 280, 539 272, 544 260
+         C 537 265, 529 268, 520 267
+         C 505 266, 494 254, 495 239
+         C 496 226, 504 216, 515 212
+         C 514 211, 513 211, 512 211 Z" />
+
+    
+    <path id="kubah-masjid" fill="url(#grad-kubah)" d="M 510 276
+         C 504 294, 482 308, 454 324
+         C 412 348, 392 378, 402 412
+         C 436 396, 474 389, 510 389
+         C 546 389, 584 396, 618 412
+         C 628 378, 608 348, 566 324
+         C 538 308, 516 294, 510 276 Z" />
+
+    
+    <path id="dasar-masjid" fill="#0E4F1C" d="M 388 424
+         C 426 405, 468 396, 510 396
+         C 552 396, 594 405, 632 424
+         L 632 438
+         L 644 452
+         C 622 460, 600 468, 580 478
+         L 580 448
+         C 580 439, 574 433, 567 433
+         C 560 433, 554 439, 554 448
+         L 554 482
+         L 530 482
+         L 530 438
+         C 530 426, 521 416, 510 416
+         C 499 416, 490 426, 490 438
+         L 490 482
+         L 466 482
+         L 466 448
+         C 466 439, 460 433, 453 433
+         C 446 433, 440 439, 440 448
+         L 440 478
+         C 420 468, 398 460, 376 452
+         L 388 438 Z" />
+  </g>
+
+  
+  <g id="layer-tangan">
+    
+    <path id="tangan-kiri-dalam" fill="url(#grad-tangan-kiri)" d="M 254 398
+         C 268 395, 282 408, 296 426
+         C 316 450, 344 462, 378 469
+         C 434 481, 488 518, 504 596
+         C 452 597, 398 603, 344 616
+         C 256 604, 192 528, 168 424
+         C 158 378, 162 348, 180 348
+         C 198 348, 216 376, 232 422
+         C 254 484, 294 514, 348 532
+         C 372 540, 392 550, 402 562
+         C 394 544, 372 530, 342 520
+         C 286 502, 256 468, 248 422
+         C 245 408, 248 399, 254 398 Z" />
+
+    
+    <path id="tangan-kanan-utama" fill="url(#grad-tangan-kanan)" d="M 766 398
+         C 752 395, 738 408, 724 426
+         C 704 450, 676 462, 642 469
+         C 586 481, 532 518, 516 596
+         C 568 597, 622 603, 676 616
+         C 764 604, 828 528, 852 424
+         C 862 378, 858 348, 840 348
+         C 822 348, 804 376, 788 422
+         C 766 484, 726 514, 672 532
+         C 648 540, 628 550, 618 562
+         C 626 544, 648 530, 678 520
+         C 734 502, 764 468, 772 422
+         C 775 408, 772 399, 766 398 Z" />
+  </g>
+
+  
+  <g id="layer-lengkungan-bawah">
+    
+    <path id="lengkungan-atas" fill="url(#grad-lengkungan-atas)" d="M 178 696
+         C 278 612, 464 594, 648 624
+         C 722 636, 786 662, 838 702
+         C 756 664, 642 638, 510 634
+         C 378 630, 260 652, 178 696 Z" />
+    
+    <path id="lengkungan-utama" fill="url(#grad-lengkungan-bawah)" d="M 178 696
+         C 268 634, 434 616, 612 636
+         C 702 646, 778 670, 838 702
+         C 748 666, 628 648, 502 646
+         C 376 644, 262 660, 178 696 Z" />
+  </g>
+
+  
+  <g id="layer-daun">
+    
+    <path id="daun-kecil" fill="url(#grad-daun)" d="M 731 603
+         C 764 598, 796 614, 809 658
+         C 768 654, 742 636, 731 603 Z" />
+
+    
+    <path id="daun-besar" fill="url(#grad-daun)" d="M 935 478
+         C 864 484, 814 514, 801 564
+         C 794 590, 801 616, 812 636
+         C 814 584, 842 542, 892 512
+         C 848 548, 822 592, 815 645
+         C 842 618, 878 598, 906 568
+         C 928 544, 936 512, 935 478 Z" />
+  </g>
+</svg>

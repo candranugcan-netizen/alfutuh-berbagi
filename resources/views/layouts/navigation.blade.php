@@ -8,7 +8,7 @@
                     <img src="{{ asset('images/icon-192.png') }}" alt="Al Futuh" class="w-10 h-10 object-contain rounded-xl">
                     <div>
                         <span class="font-extrabold text-lg text-[#155E4B] tracking-tight block leading-tight">Al Futuh</span>
-                        <span class="text-[9px] font-bold text-slate-400 block tracking-[0.2em] uppercase">Donasi &amp; Zakat</span>
+                        <span class="text-[9px] font-bold text-slate-400 block tracking-[0.2em] uppercase">Berbagi &amp; Peduli</span>
                     </div>
                 </a>
             </div>
@@ -35,12 +35,7 @@
             <!-- Right Actions (Auth / Admin) -->
             <div class="flex items-center gap-2">
                 @auth
-                    @if(Auth::user()->isAdmin())
-                        <a href="{{ route('dashboard') }}" class="inline-flex items-center gap-1.5 text-xs font-bold bg-[#155E4B] text-white px-4 py-2 rounded-full shadow-sm hover:bg-[#0E4436] active:scale-95 transition">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke-width="1.8"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.5 1a7 7 0 0 0-1.7-1L14.4 3h-4l-.4 3.1a7 7 0 0 0-1.7 1l-2.5-1-2 3.4L6 11a7 7 0 0 0 0 2l-2.1 1.5 2 3.4 2.5-1a7 7 0 0 0 1.7 1l.3 3.1h4l.4-3.1a7 7 0 0 0 1.7-1l2.5 1 2-3.4L19 13a7 7 0 0 0 0-1Z" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            <span>Portal Admin</span>
-                        </a>
-                    @else
+                    @if(!Auth::user()->isAdmin())
                         <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-1.5 text-xs font-bold bg-[#F2F7F4] text-[#155E4B] px-3.5 py-2 rounded-full border border-[#D2E6DC] hover:bg-[#E8F1EC] transition">
                             {{ Str::limit(Auth::user()->name, 12) }}
                         </a>
@@ -88,9 +83,7 @@
     <div class="flex justify-between items-end relative">
         <!-- 1. Beranda -->
         <a href="{{ route('landing') }}" class="flex flex-1 flex-col items-center gap-1 text-[10px] {{ request()->routeIs('landing') ? 'text-[#155E4B] font-extrabold' : 'text-slate-400 font-medium hover:text-[#155E4B]' }}">
-            <svg class="w-5 h-5" fill="{{ request()->routeIs('landing') ? 'currentColor' : 'none' }}" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 11.5 12 4l9 7.5M5 10v10h14V10M9 20v-6h6v6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <x-alfutuh-beranda-icon class="w-5 h-5" />
             <span>Beranda</span>
         </a>
 
@@ -137,8 +130,8 @@
             @if(Auth::user()->isAdmin())
                 <a href="{{ route('dashboard') }}" class="flex flex-1 flex-col items-center gap-1 text-[10px] {{ (request()->routeIs('dashboard') || request()->routeIs('admin.*')) ? 'text-[#155E4B] font-extrabold' : 'text-slate-400 font-medium hover:text-[#155E4B]' }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="12" r="3" stroke-width="1.8"/>
-                        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06A1.7 1.7 0 0 0 16.44 18a1.7 1.7 0 0 0-1 .6V19H13v-.4a1.7 1.7 0 0 0-1-.6 1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9 15.44a1.7 1.7 0 0 0-.6-1H8v-2.44h.4A1.7 1.7 0 0 0 9 10.56a1.7 1.7 0 0 0-.34-1.88l-.06-.06L10.02 7.2l.06.06A1.7 1.7 0 0 0 12 7a1.7 1.7 0 0 0 1-.6V6h2.44v.4A1.7 1.7 0 0 0 16.44 7a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 .6 1h.4v2.44H20a1.7 1.7 0 0 0-.6 1Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9.5 12.2l1.8 1.8 3.5-3.8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                     <span>Admin</span>
                 </a>
