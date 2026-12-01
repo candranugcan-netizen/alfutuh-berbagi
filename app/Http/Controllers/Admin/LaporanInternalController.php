@@ -145,9 +145,9 @@ class LaporanInternalController extends Controller
         $internalCategories = KategoriKeuangan::where('is_internal', true)->get();
         $internalCategoryIds = $internalCategories->pluck('id');
 
-        // Parameter Filter
-        $startDate = $request->input('start_date', now()->startOfMonth()->toDateString());
-        $endDate = $request->input('end_date', now()->endOfMonth()->toDateString());
+        // Parameter Filter (tanpa membatasi bulan berjalan secara paksa agar saldo & card pos kegiatan selalu akurat)
+        $startDate = $request->input('start_date');
+        $endDate = $request->input('end_date');
         $kategoriId = $request->input('kategori_id');
         $tipe = $request->input('tipe');
         $search = $request->input('q');
@@ -307,7 +307,7 @@ class LaporanInternalController extends Controller
             'kategori_id' => $kategoriId,
             'nominal' => $validated['nominal'],
             'is_internal' => true,
-            'penanggung_jawab' => $validated['penanggung_jawab'] ?? '-',
+            'penanggung_jawab' => filled($validated['penanggung_jawab'] ?? null) ? trim($validated['penanggung_jawab']) : '-',
             'keterangan' => $validated['keterangan'],
         ]);
 

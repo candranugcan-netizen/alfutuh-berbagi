@@ -294,7 +294,7 @@
                     <!-- Tanggal -->
                     <div>
                         <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Tanggal Transaksi <span class="text-rose-500">*</span></label>
-                        <input type="date" name="tanggal" value="{{ date('Y-m-d') }}" required class="w-full text-xs border border-slate-200 rounded-xl focus:border-[#155E4B] focus:ring-[#155E4B] p-2.5 sm:p-3">
+                        <input type="date" name="tanggal" value="{{ old('tanggal', now()->toDateString()) }}" required class="w-full text-xs border border-slate-200 rounded-xl focus:border-[#155E4B] focus:ring-[#155E4B] p-2.5 sm:p-3">
                     </div>
 
                     <!-- Tipe Transaksi -->
