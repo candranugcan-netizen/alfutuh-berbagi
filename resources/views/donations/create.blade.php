@@ -144,15 +144,17 @@
                         <span class="text-xs sm:text-sm font-extrabold">Transfer Bank</span>
                     </button>
 
-                    <!-- Option 2: QRIS -->
+                    <!-- Option 2: QRIS (Belum Tersedia) -->
                     @php
                         $qrisAccount = $bankAccounts->firstWhere('kode_bank', 'QRIS');
                         $qrisName = $qrisAccount ? $qrisAccount->nama_bank : 'QRIS Al Futuh (Semua Pembayaran)';
                     @endphp
-                    <button type="button" @click="paymentMethod = 'qris'; bankTujuan = '{{ $qrisName }}'"
-                        :class="paymentMethod === 'qris' ? 'bg-[#EAF5EE] border-2 border-[#155E4B] text-[#155E4B]' : 'bg-[#F8FAF8] border border-slate-200 text-slate-700 hover:bg-slate-50'"
-                        class="p-4 sm:p-5 rounded-2xl flex flex-col items-center justify-center text-center gap-2 transition active:scale-95">
-                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-[#155E4B]">
+                    <button type="button" @click="Swal.fire({ icon: 'info', title: 'QRIS Belum Tersedia', text: 'Mohon maaf, metode pembayaran QRIS saat ini belum tersedia. Silakan pilih metode Transfer Bank.', confirmButtonColor: '#155E4B', confirmButtonText: 'Mengerti', customClass: { popup: 'rounded-3xl', confirmButton: 'rounded-full font-bold px-5 py-2.5 text-xs' } }); paymentMethod = 'transfer_bank';"
+                        class="relative p-4 sm:p-5 rounded-2xl flex flex-col items-center justify-center text-center gap-2 transition active:scale-95 bg-slate-50 border border-slate-200 text-slate-400 hover:bg-amber-50/60 hover:border-amber-200">
+                        <span class="absolute top-2 right-2 text-[9px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full">
+                            Belum Tersedia
+                        </span>
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path d="M3 8V4a1 1 0 0 1 1-1h4M16 3h4a1 1 0 0 1 1 1v4M21 16v4a1 1 0 0 1-1 1h-4M8 21H4a1 1 0 0 1-1-1v-4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 <rect x="7" y="7" width="3" height="3" fill="currentColor"/>
