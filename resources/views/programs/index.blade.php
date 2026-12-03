@@ -91,13 +91,9 @@
                                 {{ $item->ringkasan ?: Str::limit(strip_tags($item->deskripsi), 80) }}
                             </p>
 
-                            <!-- Card Metrik: Total Terkumpul & Sisa Donasi Saat Ini -->
-                            <div class="p-3 rounded-2xl bg-[#F8FAF8] border border-slate-100 space-y-2">
+                            <!-- Card Metrik: Sisa Donasi Saat Ini -->
+                            <div class="p-3 rounded-2xl bg-[#F8FAF8] border border-slate-100">
                                 <div class="flex justify-between items-center text-[11px]">
-                                    <span class="text-slate-400 text-[10px]">Total Terkumpul</span>
-                                    <span class="font-extrabold text-[#155E4B]">Rp {{ number_format($item->dana_terkumpul, 0, ',', '.') }}</span>
-                                </div>
-                                <div class="flex justify-between items-center text-[11px] pt-1.5 border-t border-slate-100">
                                     <span class="text-slate-500 font-semibold text-[10px]">Sisa Dana Saat Ini</span>
                                     @if($statusSisa === 'critical' || $statusSisa === 'empty')
                                         <span class="font-black text-rose-600 bg-rose-50 px-2 py-0.5 rounded-lg border border-rose-200">

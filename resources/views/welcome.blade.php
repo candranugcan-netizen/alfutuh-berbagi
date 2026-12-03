@@ -368,13 +368,9 @@
                                     {{ $item->nama }}
                                 </h4>
 
-                                <!-- Card Metrik: Total Donasi Terkumpul & Sisa Donasi Saat Ini -->
-                                <div class="p-2 rounded-xl bg-[#F8FAF8] border border-slate-100 space-y-1">
+                                <!-- Card Metrik: Sisa Donasi Tersisa -->
+                                <div class="p-2 rounded-xl bg-[#F8FAF8] border border-slate-100">
                                     <div class="flex justify-between items-center text-[10px]">
-                                        <span class="text-slate-400">Terkumpul</span>
-                                        <span class="font-extrabold text-[#155E4B]">Rp {{ number_format($item->dana_terkumpul, 0, ',', '.') }}</span>
-                                    </div>
-                                    <div class="flex justify-between items-center text-[10px] pt-1 border-t border-slate-100">
                                         <span class="text-slate-500 font-semibold">Sisa Dana</span>
                                         @if($statusSisa === 'critical' || $statusSisa === 'empty')
                                             <span class="font-black text-rose-600">
@@ -498,13 +494,9 @@
                                     {{ $item->nama }}
                                 </h4>
 
-                                <!-- Card Metrik: Total Donasi Terkumpul & Sisa Donasi Saat Ini -->
-                                <div class="p-2 rounded-xl bg-[#F8FAF8] border border-slate-100 space-y-1">
+                                <!-- Card Metrik: Sisa Donasi Tersisa -->
+                                <div class="p-2 rounded-xl bg-[#F8FAF8] border border-slate-100">
                                     <div class="flex justify-between items-center text-[10px]">
-                                        <span class="text-slate-400">Terkumpul</span>
-                                        <span class="font-extrabold text-[#155E4B]">Rp {{ number_format($item->dana_terkumpul, 0, ',', '.') }}</span>
-                                    </div>
-                                    <div class="flex justify-between items-center text-[10px] pt-1 border-t border-slate-100">
                                         <span class="text-slate-500 font-semibold">Sisa Dana</span>
                                         @if($statusSisa === 'critical' || $statusSisa === 'empty')
                                             <span class="font-black text-rose-600">
