@@ -23,6 +23,9 @@
 </head>
 <body x-data="{ mobileMenu: false }" class="font-sans antialiased bg-[#F8FAF8] text-slate-800 pb-24 md:pb-12 min-h-screen">
 
+    <!-- Welcome / Splash Screen -->
+    <x-welcome-screen />
+
     <!-- Top Header -->
     <header class="bg-white sticky top-0 z-40 border-b border-slate-100 shadow-xs">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
