@@ -34,8 +34,11 @@ use Illuminate\Support\Facades\Route;
 | Public Routes (Donatur & Tamu / Guest)
 |--------------------------------------------------------------------------
 */
+// Welcome Screen (Halaman Awalan Masuk Website -> Redirect ke /beranda)
+Route::view('/', 'welcome-screen')->name('welcome');
+
 // Beranda Utama Model KitaBisa
-Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/beranda', [LandingController::class, 'index'])->name('landing');
 
 // Eksplorasi Program Donasi
 Route::get('/programs', [LandingController::class, 'programs'])->name('programs.index');

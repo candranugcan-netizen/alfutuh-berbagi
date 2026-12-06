@@ -332,19 +332,34 @@
                     @if($item->rangkuman)
                         <div class="bg-[#F7FAFC] border border-[#E2EEF6] rounded-2xl p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line"
                              :class="openRangkuman === {{ $item->id }} ? '' : 'line-clamp-5'">{{ $item->rangkuman }}</div>
+                    @endif
 
+                    @if($item->rangkuman || $item->file_pdf)
                         <div class="flex flex-wrap items-center gap-2">
-                            <button type="button"
-                                    @click="openRangkuman = (openRangkuman === {{ $item->id }} ? null : {{ $item->id }})"
-                                    class="text-xs font-extrabold text-[#2B5B84] bg-[#F0F6FA] hover:bg-[#E2EEF6] border border-[#D6E6F2] px-3.5 py-1.5 rounded-full transition">
-                                <span x-text="openRangkuman === {{ $item->id }} ? 'Ringkas' : 'Baca Lengkap'"></span>
-                            </button>
+                            @if($item->rangkuman)
+                                <button type="button"
+                                        @click="openRangkuman = (openRangkuman === {{ $item->id }} ? null : {{ $item->id }})"
+                                        class="text-xs font-extrabold text-[#2B5B84] bg-[#F0F6FA] hover:bg-[#E2EEF6] border border-[#D6E6F2] px-3.5 py-1.5 rounded-full transition">
+                                    <span x-text="openRangkuman === {{ $item->id }} ? 'Ringkas' : 'Baca Lengkap'"></span>
+                                </button>
 
-                            <button type="button"
-                                    @click="copyText({{ $item->id }}, @js($item->judul . ($item->pemateri ? ' - ' . $item->pemateri : '') . "\n\n" . $item->rangkuman))"
-                                    class="text-xs font-bold text-[#155E4B] bg-[#EAF5EE] hover:bg-[#DCEEE5] border border-[#D2E6DC] px-3.5 py-1.5 rounded-full transition">
-                                <span x-text="copiedId === {{ $item->id }} ? 'Tersalin ✓' : 'Salin Rangkuman'"></span>
-                            </button>
+                                <button type="button"
+                                        @click="copyText({{ $item->id }}, @js($item->judul . ($item->pemateri ? ' - ' . $item->pemateri : '') . "\n\n" . $item->rangkuman))"
+                                        class="text-xs font-bold text-[#155E4B] bg-[#EAF5EE] hover:bg-[#DCEEE5] border border-[#D2E6DC] px-3.5 py-1.5 rounded-full transition">
+                                    <span x-text="copiedId === {{ $item->id }} ? 'Tersalin ✓' : 'Salin Rangkuman'"></span>
+                                </button>
+                            @endif
+
+                            @if($item->file_pdf)
+                                <a href="{{ $item->pdf_url }}" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 text-xs font-extrabold text-white bg-[#2B5B84] hover:bg-[#1E4363] px-3.5 py-1.5 rounded-full transition active:scale-95">
+                                    <span>📄 Buka PDF</span>
+                                </a>
+                                <a href="{{ $item->pdf_url }}" download
+                                   class="inline-flex items-center gap-1.5 text-xs font-bold text-[#2B5B84] bg-[#F0F6FA] hover:bg-[#E2EEF6] border border-[#D6E6F2] px-3.5 py-1.5 rounded-full transition active:scale-95">
+                                    <span>Unduh PDF ↓</span>
+                                </a>
+                            @endif
                         </div>
                     @endif
                 </div>

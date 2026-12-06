@@ -268,16 +268,16 @@
                     <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Kajian</span>
                 </a>
 
-                <!-- 7. Nasehat (Dalam Pengembangan) -->
-                <button type="button" @click="selectedFeature = 'Nasehat'; comingSoonModal = true"
+                <!-- 7. Buletin (Dalam Pengembangan) -->
+                <button type="button" @click="selectedFeature = 'Buletin'; comingSoonModal = true"
                         class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
                     <div class="relative w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#F0F6FA] group-hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition p-3 sm:p-4">
                         <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
                         </svg>
                         <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full leading-none">Segera</span>
                     </div>
-                    <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Nasehat</span>
+                    <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Buletin</span>
                 </button>
 
                 <!-- 8. Tanya Ustadz (Dalam Pengembangan) -->

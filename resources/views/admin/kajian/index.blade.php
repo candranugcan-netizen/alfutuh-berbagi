@@ -28,6 +28,8 @@
                  link_media: '',
                  durasi: '',
                  rangkuman: '',
+                 file_pdf: '',
+                 remove_pdf: false,
                  is_published: true
              },
              openEdit(item, url) {
@@ -42,6 +44,8 @@
                      link_media: item.link_media || '',
                      durasi: item.durasi || '',
                      rangkuman: item.rangkuman || '',
+                     file_pdf: item.file_pdf || '',
+                     remove_pdf: false,
                      is_published: Boolean(item.is_published)
                  };
                  this.editModal = true;
@@ -61,7 +65,7 @@
                 </button>
             </div>
 
-            <form x-show="showForm" x-cloak action="{{ route('admin.kajian.store') }}" method="POST" class="space-y-3 pt-3 border-t border-slate-100">
+            <form x-show="showForm" x-cloak action="{{ route('admin.kajian.store') }}" method="POST" enctype="multipart/form-data" class="space-y-3 pt-3 border-t border-slate-100">
                 @csrf
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
@@ -118,6 +122,12 @@
                            x-text="jenis === 'rangkuman' ? 'Isi Rangkuman / Faedah Kajian' : 'Catatan / Deskripsi Singkat'"></label>
                     <textarea name="rangkuman" rows="4" placeholder="Tuliskan poin-poin faedah kajian atau keterangan tambahan..."
                               class="w-full text-xs border border-slate-200 rounded-xl p-2.5 focus:border-[#155E4B] focus:ring-[#155E4B]"></textarea>
+                </div>
+
+                <div x-show="jenis === 'rangkuman'" class="bg-[#F8FAF8] border border-slate-200 rounded-2xl p-3 space-y-1.5">
+                    <label class="block text-[11px] font-bold text-slate-600 uppercase">Upload File PDF Rangkuman (Opsional, Maks 10 MB)</label>
+                    <input type="file" name="file_pdf" accept="application/pdf,.pdf"
+                           class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#EAF5EE] file:text-[#155E4B] hover:file:bg-[#DCEEE5]">
                 </div>
 
                 <div class="flex items-center justify-between pt-1">
@@ -215,6 +225,15 @@
                     @if($item->rangkuman)
                         <p class="text-xs text-slate-600 line-clamp-3 bg-[#F8FAF8] p-3 rounded-2xl border border-slate-100">{{ $item->rangkuman }}</p>
                     @endif
+
+                    @if($item->file_pdf)
+                        <div class="pt-1">
+                            <a href="{{ $item->pdf_url }}" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#155E4B] bg-[#EAF5EE] hover:bg-[#DCEEE5] border border-[#D2E6DC] px-3 py-1 rounded-full transition">
+                                <span>📄 File PDF Rangkuman</span>
+                            </a>
+                        </div>
+                    @endif
                 </div>
             @empty
                 <div class="bg-white p-10 text-center rounded-3xl border border-slate-100 text-xs text-slate-400">
@@ -235,7 +254,7 @@
                     <button type="button" @click="editModal = false" class="text-slate-400 hover:text-slate-600">✕</button>
                 </div>
 
-                <form :action="editUrl" method="POST" class="space-y-3">
+                <form :action="editUrl" method="POST" enctype="multipart/form-data" class="space-y-3">
                     @csrf
                     @method('PUT')
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -286,6 +305,23 @@
                     <div>
                         <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Rangkuman / Catatan</label>
                         <textarea name="rangkuman" rows="4" x-model="editData.rangkuman" class="w-full text-xs border border-slate-200 rounded-xl p-2.5"></textarea>
+                    </div>
+
+                    <div x-show="editData.jenis === 'rangkuman'" class="bg-[#F8FAF8] border border-slate-200 rounded-2xl p-3 space-y-2">
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase">File PDF Rangkuman (Maks 10 MB)</label>
+                        <template x-if="editData.file_pdf">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-white border border-slate-200 rounded-xl px-3 py-2">
+                                <a :href="'/storage/' + editData.file_pdf" target="_blank" class="font-bold text-[#155E4B] hover:underline">
+                                    📄 Lihat PDF Saat Ini
+                                </a>
+                                <label class="inline-flex items-center gap-1.5 text-rose-600 font-bold cursor-pointer">
+                                    <input type="checkbox" name="remove_pdf" value="1" x-model="editData.remove_pdf" class="rounded border-slate-300 text-rose-600">
+                                    <span>Hapus PDF</span>
+                                </label>
+                            </div>
+                        </template>
+                        <input type="file" name="file_pdf" accept="application/pdf,.pdf"
+                               class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#EAF5EE] file:text-[#155E4B] hover:file:bg-[#DCEEE5]">
                     </div>
 
                     <div class="flex items-center justify-between pt-2">

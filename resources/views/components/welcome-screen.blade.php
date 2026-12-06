@@ -63,7 +63,7 @@
 
             setTimeout(() => {
                 this.dismiss();
-            }, 5000);
+            }, 6000);
         },
         dismiss() {
             this.show = false;

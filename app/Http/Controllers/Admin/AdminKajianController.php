@@ -7,6 +7,7 @@ use App\Models\Kajian;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 
 class AdminKajianController extends Controller
 {
@@ -24,8 +25,13 @@ class AdminKajianController extends Controller
                 $table->string('link_media', 500)->nullable();
                 $table->string('durasi', 50)->nullable();
                 $table->longText('rangkuman')->nullable();
+                $table->string('file_pdf', 500)->nullable();
                 $table->boolean('is_published')->default(true);
                 $table->timestamps();
+            });
+        } elseif (!Schema::hasColumn('kajians', 'file_pdf')) {
+            Schema::table('kajians', function (Blueprint $table) {
+                $table->string('file_pdf', 500)->nullable()->after('rangkuman');
             });
         }
     }
@@ -76,11 +82,18 @@ class AdminKajianController extends Controller
             'link_media' => 'nullable|url|max:500',
             'durasi' => 'nullable|string|max:50',
             'rangkuman' => 'nullable|string',
+            'file_pdf' => 'nullable|file|mimes:pdf|max:10240',
             'is_published' => 'nullable|boolean',
         ], [
             'judul.required' => 'Judul kajian wajib diisi.',
             'link_media.url' => 'Tautan media harus berupa URL yang valid (diawali http:// atau https://).',
+            'file_pdf.mimes' => 'File rangkuman harus berformat PDF.',
+            'file_pdf.max' => 'Ukuran file PDF maksimal 10 MB.',
         ]);
+
+        $pdfPath = $request->hasFile('file_pdf')
+            ? $request->file('file_pdf')->store('kajian-pdf', 'public')
+            : null;
 
         Kajian::create([
             'jenis' => $validated['jenis'],
@@ -92,6 +105,7 @@ class AdminKajianController extends Controller
             'link_media' => $validated['link_media'] ?? null,
             'durasi' => $validated['durasi'] ?? null,
             'rangkuman' => $validated['rangkuman'] ?? null,
+            'file_pdf' => $pdfPath,
             'is_published' => $request->boolean('is_published', true),
         ]);
 
@@ -115,8 +129,25 @@ class AdminKajianController extends Controller
             'link_media' => 'nullable|url|max:500',
             'durasi' => 'nullable|string|max:50',
             'rangkuman' => 'nullable|string',
+            'file_pdf' => 'nullable|file|mimes:pdf|max:10240',
+            'remove_pdf' => 'nullable|boolean',
             'is_published' => 'nullable|boolean',
+        ], [
+            'file_pdf.mimes' => 'File rangkuman harus berformat PDF.',
+            'file_pdf.max' => 'Ukuran file PDF maksimal 10 MB.',
         ]);
+
+        $pdfPath = $kajian->file_pdf;
+        if ($request->boolean('remove_pdf') && $pdfPath) {
+            Storage::disk('public')->delete($pdfPath);
+            $pdfPath = null;
+        }
+        if ($request->hasFile('file_pdf')) {
+            if ($pdfPath) {
+                Storage::disk('public')->delete($pdfPath);
+            }
+            $pdfPath = $request->file('file_pdf')->store('kajian-pdf', 'public');
+        }
 
         $kajian->update([
             'jenis' => $validated['jenis'],
@@ -128,6 +159,7 @@ class AdminKajianController extends Controller
             'link_media' => $validated['link_media'] ?? null,
             'durasi' => $validated['durasi'] ?? null,
             'rangkuman' => $validated['rangkuman'] ?? null,
+            'file_pdf' => $pdfPath,
             'is_published' => $request->boolean('is_published'),
         ]);
 
@@ -140,6 +172,9 @@ class AdminKajianController extends Controller
         $this->ensureTableExists();
 
         $kajian = Kajian::findOrFail($id);
+        if ($kajian->file_pdf) {
+            Storage::disk('public')->delete($kajian->file_pdf);
+        }
         $kajian->delete();
 
         return redirect()->back()->with('success', 'Data kajian berhasil dihapus.');

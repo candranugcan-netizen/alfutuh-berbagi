@@ -19,6 +19,7 @@ class Kajian extends Model
         'link_media',
         'durasi',
         'rangkuman',
+        'file_pdf',
         'is_published',
     ];
 
@@ -48,5 +49,10 @@ class Kajian extends Model
         }
 
         return null;
+    }
+
+    public function getPdfUrlAttribute(): ?string
+    {
+        return $this->file_pdf ? asset('storage/' . $this->file_pdf) : null;
     }
 }
