@@ -420,6 +420,89 @@
             </div>
         </div>
 
+        @if(isset($kabarPhotos) && $kabarPhotos->isNotEmpty())
+            <!-- CAROUSEL FOTO BERITA (5 BERITA TERAKHIR - SLIDESHOW OTOMATIS) -->
+            <div x-data="{
+                    slides: @js($kabarPhotos),
+                    active: 0,
+                    paused: false,
+                    timer: null,
+                    init() {
+                        if (this.slides.length > 1) {
+                            this.timer = setInterval(() => {
+                                if (!this.paused) this.next();
+                            }, 4000);
+                        }
+                    },
+                    next() {
+                        this.active = (this.active + 1) % this.slides.length;
+                    },
+                    prev() {
+                        this.active = (this.active - 1 + this.slides.length) % this.slides.length;
+                    }
+                }"
+                @mouseenter="paused = true"
+                @mouseleave="paused = false"
+                class="space-y-3">
+                <div class="flex items-center justify-between px-1">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#155E4B]"></span>
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-800 tracking-tight">Galeri Kabar Kegiatan</h3>
+                    </div>
+                    <a href="{{ route('kabars.index') }}" class="text-xs font-bold text-[#155E4B] hover:text-[#0E4436] inline-flex items-center gap-1 bg-[#EAF5EE] px-3.5 py-1.5 rounded-full border border-[#D2E6DC] transition active:scale-95 shadow-2xs">
+                        <span>Semua Kabar</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+
+                <div class="relative rounded-3xl overflow-hidden border border-slate-100 shadow-sm bg-slate-900 aspect-[16/9] sm:aspect-[21/9]">
+                    <template x-for="(slide, idx) in slides" :key="idx">
+                        <a :href="'{{ url('/kabar') }}/' + slide.slug"
+                           x-show="active === idx"
+                           x-transition:enter="transition ease-out duration-500"
+                           x-transition:enter-start="opacity-0"
+                           x-transition:enter-end="opacity-100"
+                           x-transition:leave="transition ease-in duration-300"
+                           x-transition:leave-start="opacity-100"
+                           x-transition:leave-end="opacity-0"
+                           class="absolute inset-0 block">
+                            <img :src="slide.url" :alt="slide.judul" class="w-full h-full object-cover">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent p-4 sm:p-5 pt-12 text-white">
+                                <span x-show="slide.tanggal" class="inline-block text-[10px] font-bold bg-[#155E4B] text-white px-2.5 py-0.5 rounded-full mb-1" x-text="slide.tanggal"></span>
+                                <h4 class="text-xs sm:text-sm font-extrabold line-clamp-2 leading-snug" x-text="slide.judul"></h4>
+                            </div>
+                        </a>
+                    </template>
+
+                    <!-- Navigasi Kiri & Kanan -->
+                    <template x-if="slides.length > 1">
+                        <div>
+                            <button type="button" @click.prevent="prev()"
+                                    class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition active:scale-90 z-10"
+                                    aria-label="Slide Sebelumnya">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <button type="button" @click.prevent="next()"
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition active:scale-90 z-10"
+                                    aria-label="Slide Berikutnya">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+
+                            <!-- Dots Indikator -->
+                            <div class="absolute bottom-3 right-4 flex items-center gap-1.5 z-10">
+                                <template x-for="(slide, idx) in slides" :key="'dot-' + idx">
+                                    <button type="button" @click.prevent="active = idx"
+                                            :class="active === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'"
+                                            class="h-1.5 rounded-full transition-all duration-300"
+                                            :aria-label="'Slide ' + (idx + 1)"></button>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        @endif
+
         <!-- 2. BAGIAN PROGRAM TERBARU (BISA DIGESER KANAN-KIRI, 3 PENGGALANGAN DANA TERBARU) -->
         <div x-data="{
                 scrollLeft() { $refs.latestScroll.scrollBy({ left: -320, behavior: 'smooth' }) },

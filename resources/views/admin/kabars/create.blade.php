@@ -51,9 +51,21 @@
                         class="w-full text-xs border border-slate-200 rounded-2xl focus:border-[#155E4B] focus:ring-[#155E4B] p-3">{{ old('konten') }}</textarea>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Foto Dokumentasi (Opsional, Maks 3MB)</label>
-                    <input type="file" name="foto" accept="image/*" class="w-full text-xs border border-slate-200 rounded-2xl p-2.5">
+                <div class="space-y-3 bg-[#F8FAF8] border border-slate-200 rounded-2xl p-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Foto 1 — Banner Utama (Opsional, Maks 3MB)</label>
+                        <input type="file" name="foto" accept="image/*" class="w-full text-xs border border-slate-200 bg-white rounded-xl p-2">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Foto 2 — Dalam Artikel (Setelah Paragraf 2)</label>
+                            <input type="file" name="foto_2" accept="image/*" class="w-full text-xs border border-slate-200 bg-white rounded-xl p-2">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Foto 3 — Dalam Artikel (Setelah Paragraf 2)</label>
+                            <input type="file" name="foto_3" accept="image/*" class="w-full text-xs border border-slate-200 bg-white rounded-xl p-2">
+                        </div>
+                    </div>
                 </div>
 
                 <div class="flex items-center gap-2 pt-1">

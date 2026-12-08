@@ -56,12 +56,30 @@ class LandingController extends Controller
             ->distinct()
             ->pluck('kategori');
 
-        // 3. Kabar Terbaru / Cerita Penyaluran
-        $kabars = Kabar::with('program')
+        // 3. Kabar Terbaru / Cerita Penyaluran (5 terakhir untuk carousel foto)
+        $latestFiveKabars = Kabar::with('program')
             ->where('is_published', true)
             ->latest('tanggal')
-            ->take(4)
+            ->latest('id')
+            ->take(5)
             ->get();
+
+        $kabars = $latestFiveKabars->take(4);
+
+        $kabarPhotos = $latestFiveKabars->flatMap(function ($kabar) {
+            $photos = [];
+            foreach (['foto', 'foto_2', 'foto_3'] as $col) {
+                if (!empty($kabar->{$col})) {
+                    $photos[] = [
+                        'url' => asset('storage/' . $kabar->{$col}),
+                        'judul' => $kabar->judul,
+                        'slug' => $kabar->slug,
+                        'tanggal' => $kabar->tanggal ? $kabar->tanggal->format('d M Y') : '',
+                    ];
+                }
+            }
+            return $photos;
+        })->values();
 
         // 4. Ringkasan Transparansi Donasi & Kas
         $totalDonasiMasuk = Donation::where('status', 'verified')->sum('nominal');
@@ -98,6 +116,7 @@ class LandingController extends Controller
             'categories',
             'kategoriAktif',
             'kabars',
+            'kabarPhotos',
             'totalDonasiMasuk',
             'totalPenyaluran',
             'totalDonaturCount',

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Program;
 use App\Models\Donation;
 use App\Models\BankAccount;
+use App\Services\ImageOptimizer;
 use App\Services\WebPushService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -147,7 +148,7 @@ class DonationController extends Controller
                 Storage::disk('public')->delete($donation->bukti_transfer);
             }
 
-            $path = $request->file('bukti_transfer')->store('bukti_transfer', 'public');
+            $path = ImageOptimizer::storeAsWebp($request->file('bukti_transfer'), 'bukti_transfer', 1400, 80);
             
             $donation->update([
                 'bukti_transfer' => $path,

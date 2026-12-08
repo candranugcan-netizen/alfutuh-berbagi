@@ -5,17 +5,38 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Program;
 use App\Models\KategoriKeuangan;
+use App\Services\ImageOptimizer;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class AdminProgramController extends Controller
 {
+    protected function ensureStoryColumnsExist(): void
+    {
+        if (Schema::hasTable('programs')) {
+            Schema::table('programs', function (Blueprint $table) {
+                if (!Schema::hasColumn('programs', 'foto_cerita_1')) {
+                    $table->string('foto_cerita_1', 500)->nullable()->after('banner');
+                }
+                if (!Schema::hasColumn('programs', 'foto_cerita_2')) {
+                    $table->string('foto_cerita_2', 500)->nullable()->after('foto_cerita_1');
+                }
+                if (!Schema::hasColumn('programs', 'foto_cerita_3')) {
+                    $table->string('foto_cerita_3', 500)->nullable()->after('foto_cerita_2');
+                }
+            });
+        }
+    }
+
     /**
      * Daftar Semua Program Donasi
      */
     public function index()
     {
+        $this->ensureStoryColumnsExist();
         $programs = Program::withCount('verifiedDonations')
             ->withSum('penyalurans', 'nominal')
             ->orderBy('urutan')
@@ -38,6 +59,8 @@ class AdminProgramController extends Controller
      */
     public function store(Request $request)
     {
+        $this->ensureStoryColumnsExist();
+
         $validated = $request->validate([
             'nama' => 'required|string|max:255',
             'kategori' => 'required|string|max:100',
@@ -50,6 +73,9 @@ class AdminProgramController extends Controller
             'is_featured' => 'nullable|boolean',
             'is_active' => 'nullable|boolean',
             'banner' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'foto_cerita_1' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'foto_cerita_2' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'foto_cerita_3' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
         ]);
 
         try {
@@ -67,8 +93,12 @@ class AdminProgramController extends Controller
             $bannerPath = null;
             if ($request->hasFile('banner')) {
                 // Pastikan direktori programs di disk public ada dan bisa ditulis
-                $bannerPath = $request->file('banner')->store('programs', 'public');
+                $bannerPath = ImageOptimizer::storeAsWebp($request->file('banner'), 'programs');
             }
+
+            $fotoCerita1 = $request->hasFile('foto_cerita_1') ? ImageOptimizer::storeAsWebp($request->file('foto_cerita_1'), 'programs/cerita') : null;
+            $fotoCerita2 = $request->hasFile('foto_cerita_2') ? ImageOptimizer::storeAsWebp($request->file('foto_cerita_2'), 'programs/cerita') : null;
+            $fotoCerita3 = $request->hasFile('foto_cerita_3') ? ImageOptimizer::storeAsWebp($request->file('foto_cerita_3'), 'programs/cerita') : null;
 
             $maxUrutan = (int) Program::max('urutan');
 
@@ -84,6 +114,9 @@ class AdminProgramController extends Controller
                 'target_dana' => $validated['target_dana'],
                 'dana_terkumpul' => 0,
                 'banner' => $bannerPath,
+                'foto_cerita_1' => $fotoCerita1,
+                'foto_cerita_2' => $fotoCerita2,
+                'foto_cerita_3' => $fotoCerita3,
                 'tipe_target' => $validated['tipe_target'],
                 'tenggat_waktu' => $validated['tenggat_waktu'] ?? null,
                 'is_featured' => $request->boolean('is_featured'),
@@ -116,6 +149,7 @@ class AdminProgramController extends Controller
      */
     public function edit($id)
     {
+        $this->ensureStoryColumnsExist();
         $program = Program::findOrFail($id);
         return view('admin.programs.edit', compact('program'));
     }
@@ -125,6 +159,7 @@ class AdminProgramController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $this->ensureStoryColumnsExist();
         $program = Program::findOrFail($id);
 
         $validated = $request->validate([
@@ -140,6 +175,12 @@ class AdminProgramController extends Controller
             'is_featured' => 'nullable|boolean',
             'is_active' => 'nullable|boolean',
             'banner' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'foto_cerita_1' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'foto_cerita_2' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'foto_cerita_3' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'remove_foto_cerita_1' => 'nullable|boolean',
+            'remove_foto_cerita_2' => 'nullable|boolean',
+            'remove_foto_cerita_3' => 'nullable|boolean',
         ]);
 
         try {
@@ -147,7 +188,21 @@ class AdminProgramController extends Controller
                 if ($program->banner && Storage::disk('public')->exists($program->banner)) {
                     Storage::disk('public')->delete($program->banner);
                 }
-                $validated['banner'] = $request->file('banner')->store('programs', 'public');
+                $validated['banner'] = ImageOptimizer::storeAsWebp($request->file('banner'), 'programs');
+            }
+
+            foreach (['foto_cerita_1', 'foto_cerita_2', 'foto_cerita_3'] as $field) {
+                $removeKey = 'remove_' . $field;
+                if ($request->boolean($removeKey) && $program->{$field}) {
+                    Storage::disk('public')->delete($program->{$field});
+                    $validated[$field] = null;
+                }
+                if ($request->hasFile($field)) {
+                    if ($program->{$field} && Storage::disk('public')->exists($program->{$field})) {
+                        Storage::disk('public')->delete($program->{$field});
+                    }
+                    $validated[$field] = ImageOptimizer::storeAsWebp($request->file($field), 'programs/cerita');
+                }
             }
 
             $validated['icon'] = $validated['icon'] ?? $request->input('icon') ?: ($program->icon ?: '🤲');
@@ -177,8 +232,10 @@ class AdminProgramController extends Controller
     {
         $program = Program::findOrFail($id);
 
-        if ($program->banner && Storage::disk('public')->exists($program->banner)) {
-            Storage::disk('public')->delete($program->banner);
+        foreach (['banner', 'foto_cerita_1', 'foto_cerita_2', 'foto_cerita_3'] as $field) {
+            if ($program->{$field} && Storage::disk('public')->exists($program->{$field})) {
+                Storage::disk('public')->delete($program->{$field});
+            }
         }
 
         $program->delete();

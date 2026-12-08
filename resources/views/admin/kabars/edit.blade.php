@@ -50,14 +50,46 @@
                     <textarea name="konten" rows="6" required class="w-full text-xs border border-slate-200 rounded-2xl focus:border-[#155E4B] focus:ring-[#155E4B] p-3">{{ old('konten', $kabar->konten) }}</textarea>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Foto Dokumentasi</label>
-                    @if($kabar->foto)
-                        <div class="mb-2">
-                            <img src="{{ asset('storage/' . $kabar->foto) }}" alt="Foto" class="h-28 rounded-2xl object-cover border border-slate-200">
+                <div class="space-y-3.5 bg-[#F8FAF8] border border-slate-200 rounded-2xl p-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Foto 1 — Banner Utama</label>
+                        @if($kabar->foto)
+                            <div class="mb-2">
+                                <img src="{{ asset('storage/' . $kabar->foto) }}" alt="Foto Banner" class="h-28 rounded-2xl object-cover border border-slate-200">
+                            </div>
+                        @endif
+                        <input type="file" name="foto" accept="image/*" class="w-full text-xs border border-slate-200 bg-white rounded-xl p-2">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Foto 2 — Dalam Artikel</label>
+                            @if($kabar->foto_2)
+                                <div class="mb-2 space-y-1">
+                                    <img src="{{ asset('storage/' . $kabar->foto_2) }}" alt="Foto 2" class="h-24 rounded-xl object-cover border border-slate-200">
+                                    <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-rose-600 cursor-pointer">
+                                        <input type="checkbox" name="remove_foto_2" value="1" class="rounded border-slate-300 text-rose-600">
+                                        <span>Hapus Foto 2</span>
+                                    </label>
+                                </div>
+                            @endif
+                            <input type="file" name="foto_2" accept="image/*" class="w-full text-xs border border-slate-200 bg-white rounded-xl p-2">
                         </div>
-                    @endif
-                    <input type="file" name="foto" accept="image/*" class="w-full text-xs border border-slate-200 rounded-2xl p-2.5">
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Foto 3 — Dalam Artikel</label>
+                            @if($kabar->foto_3)
+                                <div class="mb-2 space-y-1">
+                                    <img src="{{ asset('storage/' . $kabar->foto_3) }}" alt="Foto 3" class="h-24 rounded-xl object-cover border border-slate-200">
+                                    <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-rose-600 cursor-pointer">
+                                        <input type="checkbox" name="remove_foto_3" value="1" class="rounded border-slate-300 text-rose-600">
+                                        <span>Hapus Foto 3</span>
+                                    </label>
+                                </div>
+                            @endif
+                            <input type="file" name="foto_3" accept="image/*" class="w-full text-xs border border-slate-200 bg-white rounded-xl p-2">
+                        </div>
+                    </div>
                 </div>
 
                 <div class="flex items-center gap-2 pt-1">

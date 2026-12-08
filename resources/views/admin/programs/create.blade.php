@@ -100,13 +100,35 @@
                         class="w-full text-xs border border-slate-200 rounded-2xl focus:border-[#155E4B] focus:ring-[#155E4B] p-3">{{ old('deskripsi') }}</textarea>
                 </div>
 
-                <!-- Banner Gambar -->
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Foto Banner Kampanye (Maks 3MB)
-                    </label>
-                    <input type="file" name="banner" accept="image/*"
-                        class="w-full text-xs border border-slate-200 rounded-2xl p-2.5">
+                <!-- Banner Gambar & Foto Cerita Lengkap -->
+                <div class="space-y-3 bg-[#F8FAF8] border border-slate-200 rounded-2xl p-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                            Foto Banner Kampanye (Maks 3MB)
+                        </label>
+                        <input type="file" name="banner" accept="image/*"
+                            class="w-full text-xs border border-slate-200 bg-white rounded-xl p-2">
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-200 space-y-2">
+                        <label class="block text-[11px] font-bold text-[#155E4B] uppercase tracking-wider">
+                            Foto Dalam Cerita Lengkap (Maksimal 3 Foto — Otomatis tampil setelah 2 paragraf)
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div>
+                                <span class="block text-[10px] font-bold text-slate-500 mb-1">Foto Cerita 1</span>
+                                <input type="file" name="foto_cerita_1" accept="image/*" class="w-full text-[11px] border border-slate-200 bg-white rounded-xl p-2">
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-bold text-slate-500 mb-1">Foto Cerita 2</span>
+                                <input type="file" name="foto_cerita_2" accept="image/*" class="w-full text-[11px] border border-slate-200 bg-white rounded-xl p-2">
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-bold text-slate-500 mb-1">Foto Cerita 3</span>
+                                <input type="file" name="foto_cerita_3" accept="image/*" class="w-full text-[11px] border border-slate-200 bg-white rounded-xl p-2">
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Checkbox Opsi -->

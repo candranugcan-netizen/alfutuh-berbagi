@@ -23,9 +23,40 @@
                 </div>
             @endif
 
-            <!-- Konten Lengkap -->
-            <div class="text-xs md:text-sm text-slate-700 leading-relaxed whitespace-pre-line space-y-3 pt-2">
-                {{ $kabar->konten }}
+            <!-- Konten Lengkap (Foto 2 & 3 disisipkan setiap setelah 2 paragraf) -->
+            @php
+                $rawContent = trim((string) $kabar->konten);
+                $paragraphs = preg_split("/\r?\n(?:\s*\r?\n)+/", $rawContent) ?: [];
+                if (count($paragraphs) <= 1 && str_contains($rawContent, "\n")) {
+                    $paragraphs = preg_split("/\r?\n/", $rawContent) ?: [];
+                }
+                $paragraphs = array_values(array_filter(array_map('trim', $paragraphs), fn ($p) => $p !== ''));
+                $articlePhotos = array_values(array_filter([$kabar->foto_2, $kabar->foto_3]));
+                $photoIdx = 0;
+            @endphp
+
+            <div class="text-xs md:text-sm text-slate-700 leading-relaxed space-y-3.5 pt-2">
+                @foreach($paragraphs as $i => $para)
+                    <p class="whitespace-pre-line">{{ $para }}</p>
+
+                    @if((($i + 1) % 2 === 0) && isset($articlePhotos[$photoIdx]))
+                        <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 max-h-96 my-2">
+                            <img src="{{ asset('storage/' . $articlePhotos[$photoIdx]) }}" alt="{{ $kabar->judul }} - Dokumentasi {{ $photoIdx + 2 }}" class="w-full h-full object-cover">
+                        </div>
+                        @php $photoIdx++; @endphp
+                    @endif
+                @endforeach
+
+                @if($photoIdx < count($articlePhotos))
+                    @php $remainingPhotos = array_slice($articlePhotos, $photoIdx); @endphp
+                    <div class="grid grid-cols-1 {{ count($remainingPhotos) > 1 ? 'sm:grid-cols-2' : '' }} gap-3 pt-1">
+                        @foreach($remainingPhotos as $rIdx => $photoPath)
+                            <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 max-h-80">
+                                <img src="{{ asset('storage/' . $photoPath) }}" alt="{{ $kabar->judul }} - Dokumentasi {{ $photoIdx + $rIdx + 2 }}" class="w-full h-full object-cover">
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
             </div>
 
             @if($kabar->program)

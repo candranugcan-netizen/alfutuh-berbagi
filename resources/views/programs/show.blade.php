@@ -195,10 +195,67 @@
                 </button>
             </div>
 
-            <!-- Tab 1: Cerita -->
-            <div x-show="tab === 'cerita'" class="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                <div class="whitespace-pre-line">
-                    {{ $program->deskripsi }}
+            <!-- Tab 1: Cerita (Foto disisipkan setiap setelah 2 paragraf + Baca Selengkapnya Gradasi Putih) -->
+            @php
+                $rawDesc = trim((string) $program->deskripsi);
+                $descParagraphs = preg_split("/\r?\n(?:\s*\r?\n)+/", $rawDesc) ?: [];
+                if (count($descParagraphs) <= 1 && str_contains($rawDesc, "\n")) {
+                    $descParagraphs = preg_split("/\r?\n/", $rawDesc) ?: [];
+                }
+                $descParagraphs = array_values(array_filter(array_map('trim', $descParagraphs), fn ($p) => $p !== ''));
+                $storyPhotos = array_values(array_filter([
+                    $program->foto_cerita_1,
+                    $program->foto_cerita_2,
+                    $program->foto_cerita_3,
+                ]));
+                $storyPhotoIdx = 0;
+            @endphp
+
+            <div x-show="tab === 'cerita'" x-data="{ expandedCerita: false }" class="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <div class="relative transition-all" :class="expandedCerita ? '' : 'max-h-56 overflow-hidden'">
+                    <div class="space-y-3.5">
+                        @foreach($descParagraphs as $i => $para)
+                            <p class="whitespace-pre-line">{{ $para }}</p>
+
+                            @if((($i + 1) % 2 === 0) && isset($storyPhotos[$storyPhotoIdx]))
+                                <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 max-h-96 my-2">
+                                    <img src="{{ asset('storage/' . $storyPhotos[$storyPhotoIdx]) }}" alt="{{ $program->nama }} - Dokumentasi {{ $storyPhotoIdx + 1 }}" class="w-full h-full object-cover">
+                                </div>
+                                @php $storyPhotoIdx++; @endphp
+                            @endif
+                        @endforeach
+
+                        @if($storyPhotoIdx < count($storyPhotos))
+                            @php $remainingStoryPhotos = array_slice($storyPhotos, $storyPhotoIdx); @endphp
+                            <div class="grid grid-cols-1 {{ count($remainingStoryPhotos) > 1 ? 'sm:grid-cols-2' : '' }} gap-3 pt-1">
+                                @foreach($remainingStoryPhotos as $rIdx => $photoPath)
+                                    <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 max-h-72">
+                                        <img src="{{ asset('storage/' . $photoPath) }}" alt="{{ $program->nama }} - Dokumentasi {{ $storyPhotoIdx + $rIdx + 1 }}" class="w-full h-full object-cover">
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+
+                    <!-- Gradasi Putih + Tombol Baca Selengkapnya -->
+                    <div x-show="!expandedCerita"
+                         class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/95 to-transparent flex items-end justify-center pb-1">
+                        <button type="button"
+                                @click="expandedCerita = true"
+                                class="inline-flex items-center gap-1.5 bg-[#EAF5EE] hover:bg-[#DCEEE5] text-[#155E4B] border border-[#D2E6DC] font-extrabold text-xs px-5 py-2 rounded-full shadow-xs transition active:scale-95">
+                            <span>Baca Selengkapnya</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div x-show="expandedCerita" x-cloak class="pt-1 flex justify-center">
+                    <button type="button"
+                            @click="expandedCerita = false"
+                            class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs px-4 py-1.5 rounded-full transition">
+                        <span>Ringkas Cerita</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
                 </div>
             </div>
 

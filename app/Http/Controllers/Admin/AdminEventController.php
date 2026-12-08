@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Models\EventRegistration;
 use App\Models\EventSponsor;
+use App\Services\ImageOptimizer;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
@@ -171,7 +172,7 @@ class AdminEventController extends Controller
         ]);
 
         $posterPath = $request->hasFile('poster')
-            ? $request->file('poster')->store('event-posters', 'public')
+            ? ImageOptimizer::storeAsWebp($request->file('poster'), 'event-posters')
             : null;
 
         $event = Event::create([
@@ -228,7 +229,7 @@ class AdminEventController extends Controller
             if ($posterPath) {
                 Storage::disk('public')->delete($posterPath);
             }
-            $posterPath = $request->file('poster')->store('event-posters', 'public');
+            $posterPath = ImageOptimizer::storeAsWebp($request->file('poster'), 'event-posters');
         }
 
         $event->update([
@@ -339,7 +340,7 @@ class AdminEventController extends Controller
             }
 
             $logoPath = $hasLogo
-                ? $request->file("sponsors.{$idx}.logo")->store('event-sponsors', 'public')
+                ? ImageOptimizer::storeAsWebp($request->file("sponsors.{$idx}.logo"), 'event-sponsors', 600, 82)
                 : null;
 
             EventSponsor::create([

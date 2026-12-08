@@ -8,6 +8,7 @@ use App\Models\Penyaluran;
 use App\Models\Program;
 use App\Models\KategoriKeuangan;
 use App\Models\Keuangan;
+use App\Services\ImageOptimizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -75,7 +76,7 @@ class AdminPenyaluranController extends Controller
 
         $fotoPath = null;
         if ($request->hasFile('foto')) {
-            $fotoPath = $request->file('foto')->store('penyaluran', 'public');
+            $fotoPath = ImageOptimizer::storeAsWebp($request->file('foto'), 'penyaluran');
         }
 
         $penyaluran = Penyaluran::create([

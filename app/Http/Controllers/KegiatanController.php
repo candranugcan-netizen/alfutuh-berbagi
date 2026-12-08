@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kegiatan;
+use App\Services\ImageOptimizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -24,7 +25,7 @@ class KegiatanController extends Controller
         ]);
 
         if ($request->hasFile('foto')) {
-            $validated['foto'] = $request->file('foto')->store('kegiatan', 'public');
+            $validated['foto'] = ImageOptimizer::storeAsWebp($request->file('foto'), 'kegiatan');
         }
 
         Kegiatan::create($validated);

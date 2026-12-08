@@ -92,14 +92,40 @@
                     <textarea name="deskripsi" rows="5" required class="w-full text-xs border border-slate-200 rounded-2xl focus:border-[#155E4B] focus:ring-[#155E4B] p-3">{{ old('deskripsi', $program->deskripsi) }}</textarea>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Foto Banner Kampanye</label>
-                    @if($program->banner)
-                        <div class="mb-2">
-                            <img src="{{ asset('storage/' . $program->banner) }}" alt="Banner" class="h-28 rounded-2xl object-cover border border-slate-200">
+                <div class="space-y-3.5 bg-[#F8FAF8] border border-slate-200 rounded-2xl p-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Foto Banner Kampanye</label>
+                        @if($program->banner)
+                            <div class="mb-2">
+                                <img src="{{ asset('storage/' . $program->banner) }}" alt="Banner" class="h-28 rounded-2xl object-cover border border-slate-200">
+                            </div>
+                        @endif
+                        <input type="file" name="banner" accept="image/*" class="w-full text-xs border border-slate-200 bg-white rounded-xl p-2">
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-200 space-y-2.5">
+                        <label class="block text-[11px] font-bold text-[#155E4B] uppercase tracking-wider">
+                            Foto Dalam Cerita Lengkap (Maksimal 3 Foto — Otomatis tampil setelah 2 paragraf)
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            @foreach([1, 2, 3] as $num)
+                                @php $col = 'foto_cerita_' . $num; @endphp
+                                <div class="space-y-1.5">
+                                    <span class="block text-[10px] font-bold text-slate-500">Foto Cerita {{ $num }}</span>
+                                    @if($program->{$col})
+                                        <div class="space-y-1">
+                                            <img src="{{ asset('storage/' . $program->{$col}) }}" alt="Foto Cerita {{ $num }}" class="h-20 w-full rounded-xl object-cover border border-slate-200">
+                                            <label class="inline-flex items-center gap-1 text-[10px] font-bold text-rose-600 cursor-pointer">
+                                                <input type="checkbox" name="remove_{{ $col }}" value="1" class="rounded border-slate-300 text-rose-600">
+                                                <span>Hapus Foto {{ $num }}</span>
+                                            </label>
+                                        </div>
+                                    @endif
+                                    <input type="file" name="{{ $col }}" accept="image/*" class="w-full text-[11px] border border-slate-200 bg-white rounded-xl p-2">
+                                </div>
+                            @endforeach
                         </div>
-                    @endif
-                    <input type="file" name="banner" accept="image/*" class="w-full text-xs border border-slate-200 rounded-2xl p-2.5">
+                    </div>
                 </div>
 
                 <div class="flex items-center gap-6 pt-1">

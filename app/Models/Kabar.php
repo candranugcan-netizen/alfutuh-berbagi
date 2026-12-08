@@ -16,6 +16,8 @@ class Kabar extends Model
         'ringkasan',
         'konten',
         'foto',
+        'foto_2',
+        'foto_3',
         'penulis',
         'tanggal',
         'is_published',
