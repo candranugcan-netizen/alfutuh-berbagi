@@ -208,38 +208,47 @@
             </div>
         </div>
 
-        <!-- 4 CATEGORY CARDS (Masjid, Pendidikan, Sosial, Kemanusiaan) - Small, Bulat & Berjejer 4 -->
+        <!-- 4 MENU UTAMA (Berbagi, Event, Islami, Kabar) - Small, Bulat & Berjejer 4 -->
         <div class="grid grid-cols-4 gap-2 sm:gap-4 bg-white p-3.5 sm:p-4 rounded-3xl border border-slate-100 shadow-xs">
-            <!-- 1. Masjid -->
-            <a href="{{ route('programs.index', ['kategori' => 'Masjid']) }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#155E4B] group-hover:bg-[#0E4436] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
-                    <x-program-icon category="masjid" class="w-6 h-6 sm:w-7 sm:h-7" />
+            <!-- 1. Berbagi (Logo Al Futuh Berbagi SVG -> Menu Program) -->
+            <a href="{{ route('programs.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#155E4B] group-hover:bg-[#0E4436] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs p-2.5">
+                    <img src="{{ asset('images/Al_Futuh_Berbagi.svg') }}" alt="Al Futuh Berbagi" class="w-full h-full object-contain brightness-0 invert">
                 </div>
-                <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Masjid</span>
+                <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Berbagi</span>
             </a>
 
-            <!-- 2. Pendidikan -->
-            <a href="{{ route('programs.index', ['kategori' => 'Pendidikan']) }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+            <!-- 2. Event (-> Halaman Event) -->
+            <a href="{{ route('events.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
                 <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#155E4B] group-hover:bg-[#0E4436] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
-                    <x-program-icon category="pendidikan" class="w-6 h-6 sm:w-7 sm:h-7" />
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="17" rx="2.5" stroke-width="1.8"/>
+                        <path stroke-linecap="round" stroke-width="1.8" d="M8 2.5V5.5M16 2.5V5.5M3 9.5h18"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.5 14.5l1.8 1.8 3.5-3.5"/>
+                    </svg>
                 </div>
-                <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Pendidikan</span>
+                <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Event</span>
             </a>
 
-            <!-- 3. Sosial -->
-            <a href="{{ route('programs.index', ['kategori' => 'Sosial']) }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+            <!-- 3. Islami (-> Halaman Fitur Islami) -->
+            <a href="{{ route('islami.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
                 <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#155E4B] group-hover:bg-[#0E4436] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
-                    <x-program-icon category="sosial" class="w-6 h-6 sm:w-7 sm:h-7" />
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16.5 6.5l.6 1.3 1.4.2-1 1 .2 1.4-1.2-.7-1.2.7.2-1.4-1-1 1.4-.2.6-1.3z"/>
+                    </svg>
                 </div>
-                <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Sosial</span>
+                <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Islami</span>
             </a>
 
-            <!-- 4. Kemanusiaan -->
-            <a href="{{ route('programs.index', ['kategori' => 'Kemanusiaan']) }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+            <!-- 4. Kabar (-> Halaman Kabar Berita) -->
+            <a href="{{ route('kabars.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
                 <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#155E4B] group-hover:bg-[#0E4436] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
-                    <x-program-icon category="kemanusiaan" class="w-6 h-6 sm:w-7 sm:h-7" />
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                    </svg>
                 </div>
-                <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Kemanusiaan</span>
+                <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Kabar</span>
             </a>
         </div>
 

@@ -12,6 +12,8 @@ use App\Http\Controllers\ZakatController;
 use App\Http\Controllers\KhutbahController;
 use App\Http\Controllers\KultumController;
 use App\Http\Controllers\KajianController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\Admin\AdminEventController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\Admin\AdminDonationController;
 use App\Http\Controllers\Admin\AdminPenyaluranController;
@@ -78,6 +80,11 @@ Route::post('/islami/khutbah/generate', [KhutbahController::class, 'generate'])-
 Route::get('/islami/kultum', [KultumController::class, 'index'])->name('islami.kultum.index');
 Route::post('/islami/kultum/generate', [KultumController::class, 'generate'])->middleware('throttle:10,1')->name('islami.kultum.generate');
 Route::get('/islami/kajian', [KajianController::class, 'index'])->name('islami.kajian.index');
+
+// Halaman Event Publik & Pendaftaran
+Route::get('/event', [EventController::class, 'index'])->name('events.index');
+Route::get('/event/{slug}/daftar', [EventController::class, 'register'])->name('events.register');
+Route::post('/event/{slug}/daftar', [EventController::class, 'storeRegistration'])->name('events.register.store');
 
 
 /*
@@ -169,6 +176,15 @@ Route::middleware('auth')->group(function () {
         Route::post('/kajian', [AdminKajianController::class, 'store'])->name('kajian.store');
         Route::put('/kajian/{id}', [AdminKajianController::class, 'update'])->name('kajian.update');
         Route::delete('/kajian/{id}', [AdminKajianController::class, 'destroy'])->name('kajian.destroy');
+
+        // Kelola Event & Pendaftaran
+        Route::get('/events', [AdminEventController::class, 'index'])->name('events.index');
+        Route::post('/events', [AdminEventController::class, 'store'])->name('events.store');
+        Route::put('/events/{id}', [AdminEventController::class, 'update'])->name('events.update');
+        Route::post('/events/{id}/toggle-registration', [AdminEventController::class, 'toggleRegistration'])->name('events.toggle-registration');
+        Route::get('/events/{id}/peserta', [AdminEventController::class, 'registrations'])->name('events.registrations');
+        Route::delete('/events/peserta/{id}', [AdminEventController::class, 'destroyRegistration'])->name('events.registrations.destroy');
+        Route::delete('/events/{id}', [AdminEventController::class, 'destroy'])->name('events.destroy');
 
         // Laporan Keuangan Internal Yayasan (BBHQ, TPA, Kajian, dsb. dari Donasi Operasional)
         Route::get('/laporan-internal', [LaporanInternalController::class, 'index'])->name('laporan-internal.index');
