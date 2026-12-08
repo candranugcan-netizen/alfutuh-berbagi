@@ -20,6 +20,8 @@ class Event extends Model
         'deskripsi',
         'kuota',
         'is_registration_open',
+        'has_quiz',
+        'quiz_token',
         'registration_closed_at',
         'is_published',
     ];
@@ -28,6 +30,7 @@ class Event extends Model
         'tanggal' => 'date',
         'kuota' => 'integer',
         'is_registration_open' => 'boolean',
+        'has_quiz' => 'boolean',
         'registration_closed_at' => 'datetime',
         'is_published' => 'boolean',
     ];
@@ -40,6 +43,16 @@ class Event extends Model
     public function registrations()
     {
         return $this->hasMany(EventRegistration::class);
+    }
+
+    public function quizQuestions()
+    {
+        return $this->hasMany(EventQuizQuestion::class)->orderBy('urutan')->orderBy('id');
+    }
+
+    public function quizAttempts()
+    {
+        return $this->hasMany(EventQuizAttempt::class)->latest();
     }
 
     public function getPosterUrlAttribute(): ?string

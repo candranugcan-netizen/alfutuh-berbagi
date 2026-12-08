@@ -39,6 +39,18 @@ class AdminEventController extends Controller
             });
         }
 
+        if (Schema::hasTable('events') && !Schema::hasColumn('events', 'has_quiz')) {
+            Schema::table('events', function (Blueprint $table) {
+                $table->boolean('has_quiz')->default(false)->after('is_registration_open');
+            });
+        }
+
+        if (Schema::hasTable('events') && !Schema::hasColumn('events', 'quiz_token')) {
+            Schema::table('events', function (Blueprint $table) {
+                $table->string('quiz_token', 30)->nullable()->after('has_quiz');
+            });
+        }
+
         if (!Schema::hasTable('event_sponsors')) {
             Schema::create('event_sponsors', function (Blueprint $table) {
                 $table->id();
@@ -57,6 +69,36 @@ class AdminEventController extends Controller
                 $table->string('nama_lengkap');
                 $table->string('no_hp', 30);
                 $table->text('alamat');
+                $table->timestamps();
+            });
+        }
+
+        if (!Schema::hasTable('event_quiz_questions')) {
+            Schema::create('event_quiz_questions', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
+                $table->text('pertanyaan');
+                $table->string('pilihan_a', 500);
+                $table->string('pilihan_b', 500);
+                $table->string('pilihan_c', 500);
+                $table->string('pilihan_d', 500);
+                $table->string('pilihan_e', 500)->nullable();
+                $table->string('jawaban_benar', 1);
+                $table->unsignedInteger('urutan')->default(0);
+                $table->timestamps();
+            });
+        }
+
+        if (!Schema::hasTable('event_quiz_attempts')) {
+            Schema::create('event_quiz_attempts', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
+                $table->string('nama_peserta', 150);
+                $table->string('no_hp', 30)->nullable();
+                $table->unsignedInteger('total_soal');
+                $table->unsignedInteger('jumlah_benar');
+                $table->unsignedInteger('skor');
+                $table->json('jawaban_json')->nullable();
                 $table->timestamps();
             });
         }
@@ -84,7 +126,7 @@ class AdminEventController extends Controller
         $this->ensureTablesExist();
 
         $query = Event::with('sponsors')
-            ->withCount('registrations')
+            ->withCount(['registrations', 'quizQuestions'])
             ->latest('tanggal')
             ->latest('id');
 
@@ -116,6 +158,7 @@ class AdminEventController extends Controller
             'deskripsi' => 'nullable|string',
             'kuota' => 'nullable|integer|min:1',
             'is_registration_open' => 'nullable|boolean',
+            'has_quiz' => 'nullable|boolean',
             'registration_closed_at' => 'nullable|date',
             'is_published' => 'nullable|boolean',
             'sponsors' => 'nullable|array',
@@ -142,6 +185,8 @@ class AdminEventController extends Controller
             'deskripsi' => $validated['deskripsi'] ?? null,
             'kuota' => $validated['kuota'] ?? null,
             'is_registration_open' => $request->boolean('is_registration_open'),
+            'has_quiz' => $request->boolean('has_quiz'),
+            'quiz_token' => $request->boolean('has_quiz') ? strtoupper(Str::random(6)) : null,
             'registration_closed_at' => $validated['registration_closed_at'] ?? null,
             'is_published' => $request->boolean('is_published', true),
         ]);
@@ -168,6 +213,7 @@ class AdminEventController extends Controller
             'deskripsi' => 'nullable|string',
             'kuota' => 'nullable|integer|min:1',
             'is_registration_open' => 'nullable|boolean',
+            'has_quiz' => 'nullable|boolean',
             'registration_closed_at' => 'nullable|date',
             'is_published' => 'nullable|boolean',
             'delete_sponsors' => 'nullable|array',
@@ -196,6 +242,8 @@ class AdminEventController extends Controller
             'deskripsi' => $validated['deskripsi'] ?? null,
             'kuota' => $validated['kuota'] ?? null,
             'is_registration_open' => $request->boolean('is_registration_open'),
+            'has_quiz' => $request->boolean('has_quiz'),
+            'quiz_token' => $request->boolean('has_quiz') ? strtoupper(Str::random(6)) : null,
             'registration_closed_at' => $validated['registration_closed_at'] ?? null,
             'is_published' => $request->boolean('is_published'),
         ]);

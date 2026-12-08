@@ -29,6 +29,7 @@
                  deskripsi: '',
                  poster: '',
                  is_registration_open: false,
+                 has_quiz: false,
                  registration_closed_at: '',
                  is_published: true,
                  sponsors: [],
@@ -59,6 +60,7 @@
                      deskripsi: item.deskripsi || '',
                      poster: item.poster || '',
                      is_registration_open: Boolean(item.is_registration_open),
+                     has_quiz: Boolean(item.has_quiz),
                      registration_closed_at: item.registration_closed_at ? item.registration_closed_at.slice(0, 16) : '',
                      is_published: Boolean(item.is_published),
                      sponsors: item.sponsors || [],
@@ -180,6 +182,10 @@
                             <input type="checkbox" name="is_registration_open" value="1" checked class="rounded border-slate-300 text-[#155E4B] focus:ring-[#155E4B]">
                             <span>Aktifkan Tombol Pendaftaran</span>
                         </label>
+                        <label class="inline-flex items-center gap-2 text-xs font-bold text-[#2B5B84] cursor-pointer">
+                            <input type="checkbox" name="has_quiz" value="1" class="rounded border-slate-300 text-[#2B5B84] focus:ring-[#2B5B84]">
+                            <span>Tersedia Quiz</span>
+                        </label>
                         <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
                             <input type="checkbox" name="is_published" value="1" checked class="rounded border-slate-300 text-[#155E4B] focus:ring-[#155E4B]">
                             <span>Tampilkan ke Publik</span>
@@ -243,6 +249,13 @@
                            class="text-[11px] font-extrabold text-[#2B5B84] bg-[#F0F6FA] hover:bg-[#E2EEF6] border border-[#D6E6F2] px-3 py-1.5 rounded-full transition">
                             Peserta ({{ $item->registrations_count }})
                         </a>
+
+                        @if($item->has_quiz)
+                            <a href="{{ route('admin.events.quiz', $item->id) }}"
+                               class="text-[11px] font-extrabold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-full transition">
+                                Quiz ({{ $item->quiz_questions_count ?? 0 }})
+                            </a>
+                        @endif
 
                         <button type="button"
                                 @click='openEdit(@json($item), "{{ route('admin.events.update', $item->id) }}")'
@@ -376,10 +389,14 @@
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-                        <div class="flex items-center gap-4">
+                        <div class="flex flex-wrap items-center gap-4">
                             <label class="inline-flex items-center gap-2 text-xs font-bold text-[#155E4B] cursor-pointer">
                                 <input type="checkbox" name="is_registration_open" value="1" x-model="editData.is_registration_open" class="rounded border-slate-300 text-[#155E4B]">
                                 <span>Tombol Daftar Aktif</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2 text-xs font-bold text-[#2B5B84] cursor-pointer">
+                                <input type="checkbox" name="has_quiz" value="1" x-model="editData.has_quiz" class="rounded border-slate-300 text-[#2B5B84]">
+                                <span>Tersedia Quiz</span>
                             </label>
                             <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
                                 <input type="checkbox" name="is_published" value="1" x-model="editData.is_published" class="rounded border-slate-300 text-[#155E4B]">

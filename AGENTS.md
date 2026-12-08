@@ -1,0 +1,14 @@
+- Follow the existing project architecture.
+- Inspect existing code before implementation.
+- Keep controllers thin.
+- Use Form Requests for validation.
+- Use policies for authorization.
+- Prefer Eloquent over unnecessary repository abstractions.
+- Do not put business logic in Blade.
+- Avoid N+1 queries.
+- Use migrations for database changes.
+- Write tests for application behaviour.
+- Do not introduce another frontend framework without a clear requirement.
+- Reuse existing components.
+- Do not add unnecessary abstractions.
+- Do not refactor unrelated code.

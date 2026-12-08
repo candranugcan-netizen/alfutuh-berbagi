@@ -14,6 +14,7 @@ use App\Http\Controllers\KultumController;
 use App\Http\Controllers\KajianController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\Admin\AdminEventController;
+use App\Http\Controllers\Admin\AdminEventQuizController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\Admin\AdminDonationController;
 use App\Http\Controllers\Admin\AdminPenyaluranController;
@@ -83,8 +84,12 @@ Route::get('/islami/kajian', [KajianController::class, 'index'])->name('islami.k
 
 // Halaman Event Publik & Pendaftaran
 Route::get('/event', [EventController::class, 'index'])->name('events.index');
+Route::get('/event/{slug}', [EventController::class, 'show'])->name('events.show');
 Route::get('/event/{slug}/daftar', [EventController::class, 'register'])->name('events.register');
 Route::post('/event/{slug}/daftar', [EventController::class, 'storeRegistration'])->name('events.register.store');
+Route::get('/event/{slug}/quiz', [EventController::class, 'quiz'])->name('events.quiz');
+Route::post('/event/{slug}/quiz/verify-token', [EventController::class, 'verifyQuizToken'])->name('events.quiz.verify-token');
+Route::post('/event/{slug}/quiz', [EventController::class, 'submitQuiz'])->name('events.quiz.submit');
 
 
 /*
@@ -184,6 +189,13 @@ Route::middleware('auth')->group(function () {
         Route::post('/events/{id}/toggle-registration', [AdminEventController::class, 'toggleRegistration'])->name('events.toggle-registration');
         Route::get('/events/{id}/peserta', [AdminEventController::class, 'registrations'])->name('events.registrations');
         Route::delete('/events/peserta/{id}', [AdminEventController::class, 'destroyRegistration'])->name('events.registrations.destroy');
+        Route::get('/events/{id}/quiz', [AdminEventQuizController::class, 'index'])->name('events.quiz');
+        Route::post('/events/{id}/quiz/token', [AdminEventQuizController::class, 'updateToken'])->name('events.quiz.token');
+        Route::post('/events/{id}/quiz', [AdminEventQuizController::class, 'store'])->name('events.quiz.store');
+        Route::put('/events/quiz/{questionId}', [AdminEventQuizController::class, 'update'])->name('events.quiz.update');
+        Route::delete('/events/quiz/{questionId}', [AdminEventQuizController::class, 'destroy'])->name('events.quiz.destroy');
+        Route::get('/events/{id}/quiz/template', [AdminEventQuizController::class, 'downloadTemplate'])->name('events.quiz.template');
+        Route::post('/events/{id}/quiz/import', [AdminEventQuizController::class, 'import'])->name('events.quiz.import');
         Route::delete('/events/{id}', [AdminEventController::class, 'destroy'])->name('events.destroy');
 
         // Laporan Keuangan Internal Yayasan (BBHQ, TPA, Kajian, dsb. dari Donasi Operasional)

@@ -1,9 +1,12 @@
+@php
+    $isInfoOnly = ($infoOnly ?? false) || !$event->is_registration_open;
+@endphp
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <title>Pendaftaran {{ $event->judul }} - Al Futuh</title>
+    <title>{{ $isInfoOnly ? 'Informasi Event' : 'Pendaftaran' }} {{ $event->judul }} - Al Futuh</title>
 
     <link rel="icon" type="image/png" href="{{ asset('images/icon-192.png') }}">
     <link rel="shortcut icon" type="image/png" href="{{ asset('images/icon-192.png') }}">
@@ -28,7 +31,7 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
                 <div class="min-w-0">
-                    <h1 class="font-extrabold text-sm sm:text-base text-[#155E4B] leading-none truncate">Pendaftaran Event</h1>
+                    <h1 class="font-extrabold text-sm sm:text-base text-[#155E4B] leading-none truncate">{{ $isInfoOnly ? 'Informasi Event' : 'Pendaftaran Event' }}</h1>
                     <p class="text-[10px] font-bold text-slate-400 mt-0.5 truncate">{{ $event->judul }}</p>
                 </div>
             </div>
@@ -138,7 +141,7 @@
                         <h3 class="text-sm sm:text-base font-extrabold text-slate-800">
                             <span x-text="eventStarted ? 'Acara Sedang / Telah Berlangsung' : 'Menuju Pelaksanaan Event'"></span>
                         </h3>
-                        @if($event->registration_closed_at)
+                        @if($event->is_registration_open && $event->registration_closed_at)
                             <p class="text-[11px] text-slate-500">
                                 Pendaftaran ditutup: <strong class="text-slate-700">{{ $event->registration_closed_at->translatedFormat('d M Y, H:i') }} WIB</strong>
                             </p>
@@ -164,9 +167,18 @@
                         </div>
                     </div>
                 </div>
-            @elseif($event->registration_closed_at)
+            @elseif($event->is_registration_open && $event->registration_closed_at)
                 <div class="bg-white border border-slate-200 rounded-2xl px-4 py-3 text-xs font-bold text-slate-700">
                     Batas Pendaftaran: {{ $event->registration_closed_at->translatedFormat('d M Y, H:i') }} WIB
+                </div>
+            @endif
+
+            @if($event->has_quiz && ($event->quiz_questions_count ?? 0) > 0)
+                <div class="flex justify-center">
+                    <a href="{{ route('events.quiz', $event->slug) }}"
+                       class="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-sm px-7 py-3 rounded-full shadow-md shadow-amber-500/20 transition active:scale-95">
+                        <span>Ikuti Quiz Event ({{ $event->quiz_questions_count }} Soal) →</span>
+                    </a>
                 </div>
             @endif
 
@@ -174,7 +186,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
             <!-- Informasi Event Lengkap -->
-            <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-100 shadow-xs overflow-hidden">
+            <div class="{{ $isInfoOnly ? 'lg:col-span-12' : 'lg:col-span-7' }} bg-white rounded-3xl border border-slate-100 shadow-xs overflow-hidden">
                 @if($event->poster)
                     <div class="w-full bg-slate-100 border-b border-slate-100">
                         <img src="{{ $event->poster_url }}" alt="{{ $event->judul }}" class="w-full max-h-[420px] object-cover">
@@ -205,17 +217,19 @@
                             <span class="text-slate-400 font-bold block text-[10px] uppercase">Lokasi</span>
                             <span class="font-bold text-slate-700">{{ $event->lokasi ?: 'Masjid / Majelis Al Futuh' }}</span>
                         </div>
-                        <div>
-                            <span class="text-slate-400 font-bold block text-[10px] uppercase">Peserta Terdaftar</span>
-                            <span class="font-bold text-slate-700">
-                                {{ $event->registrations_count }}
-                                @if($event->kuota)
-                                    / {{ $event->kuota }} Kuota
-                                @else
-                                    Peserta
-                                @endif
-                            </span>
-                        </div>
+                        @if($event->is_registration_open)
+                            <div>
+                                <span class="text-slate-400 font-bold block text-[10px] uppercase">Peserta Terdaftar</span>
+                                <span class="font-bold text-slate-700">
+                                    {{ $event->registrations_count }}
+                                    @if($event->kuota)
+                                        / {{ $event->kuota }} Kuota
+                                    @else
+                                        Peserta
+                                    @endif
+                                </span>
+                            </div>
+                        @endif
                     </div>
 
                     @if($event->deskripsi)
@@ -227,6 +241,7 @@
                 </div>
             </div>
 
+            @if(!$isInfoOnly)
             <!-- Formulir Pendaftaran -->
             <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-100 p-5 sm:p-6 shadow-xs space-y-4">
                 <div>
@@ -286,6 +301,7 @@
                     </form>
                 @endif
             </div>
+            @endif
 
         </div>
         </div>

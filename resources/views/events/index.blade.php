@@ -138,16 +138,20 @@
                                 </div>
                             </div>
 
-                            @if($item->is_registration_open)
-                                <div class="px-3.5 pb-3.5 pt-1">
+                            <div class="px-3.5 pb-3.5 pt-1 space-y-1.5">
+                                @if($item->is_registration_open)
                                     @if($item->is_registration_expired)
-                                        <span class="w-full inline-flex items-center justify-center bg-slate-100 text-slate-500 font-bold text-[11px] py-2 px-3 rounded-full">
-                                            Pendaftaran Ditutup
-                                        </span>
+                                        <a href="{{ route('events.show', $item->slug) }}"
+                                           class="w-full inline-flex items-center justify-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] py-2 px-3 rounded-full transition">
+                                            <span>Info Lengkap</span>
+                                            <span>→</span>
+                                        </a>
                                     @elseif($item->is_quota_full)
-                                        <span class="w-full inline-flex items-center justify-center bg-slate-100 text-slate-500 font-bold text-[11px] py-2 px-3 rounded-full">
-                                            Kuota Penuh
-                                        </span>
+                                        <a href="{{ route('events.show', $item->slug) }}"
+                                           class="w-full inline-flex items-center justify-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] py-2 px-3 rounded-full transition">
+                                            <span>Kuota Penuh • Info</span>
+                                            <span>→</span>
+                                        </a>
                                     @else
                                         <a href="{{ route('events.register', $item->slug) }}"
                                            class="w-full inline-flex items-center justify-center gap-1 bg-[#155E4B] hover:bg-[#0E4436] text-white font-extrabold text-[11px] py-2 px-3 rounded-full transition active:scale-95">
@@ -155,8 +159,14 @@
                                             <span>→</span>
                                         </a>
                                     @endif
-                                </div>
-                            @endif
+                                @else
+                                    <a href="{{ route('events.show', $item->slug) }}"
+                                       class="w-full inline-flex items-center justify-center gap-1 bg-[#EAF5EE] hover:bg-[#DCEEE5] text-[#155E4B] border border-[#D2E6DC] font-extrabold text-[11px] py-2 px-3 rounded-full transition active:scale-95">
+                                        <span>Info Lengkap</span>
+                                        <span>→</span>
+                                    </a>
+                                @endif
+                            </div>
                         </article>
                     @endforeach
                 </div>
@@ -230,6 +240,14 @@
                                         {{ $item->lokasi ?: ($item->pemateri ?: 'Yayasan Al Futuh') }}
                                     </p>
                                 </div>
+                            </div>
+
+                            <div class="px-3.5 pb-3.5 pt-1">
+                                <a href="{{ route('events.show', $item->slug) }}"
+                                   class="w-full inline-flex items-center justify-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] py-2 px-3 rounded-full transition active:scale-95">
+                                    <span>Info Lengkap</span>
+                                    <span>→</span>
+                                </a>
                             </div>
                         </article>
                     @endforeach
