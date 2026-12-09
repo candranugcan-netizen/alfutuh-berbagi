@@ -6,8 +6,10 @@ use App\Models\Program;
 use App\Models\Donation;
 use App\Models\Penyaluran;
 use App\Models\Kabar;
+use App\Models\Event;
 use App\Models\Keuangan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 
 class LandingController extends Controller
 {
@@ -38,6 +40,52 @@ class LandingController extends Controller
             ->latest('created_at')
             ->take(3)
             ->get();
+
+        // 3. Event terbaru untuk slideshow beranda (maksimal 3 mendatang dan 3 selesai)
+        $homeEvents = collect();
+        if (Schema::hasTable('events')) {
+            $today = now()->toDateString();
+            $upcomingEvents = Event::where('is_published', true)
+                ->where(function ($query) use ($today) {
+                    $query->whereNull('tanggal')
+                        ->orWhereDate('tanggal', '>=', $today);
+                })
+                ->orderByRaw('CASE WHEN tanggal IS NULL THEN 1 ELSE 0 END')
+                ->orderBy('tanggal')
+                ->latest('id')
+                ->take(3)
+                ->get();
+
+            $pastEvents = Event::where('is_published', true)
+                ->whereNotNull('tanggal')
+                ->whereDate('tanggal', '<', $today)
+                ->orderByDesc('tanggal')
+                ->latest('id')
+                ->take(3)
+                ->get();
+
+            $homeEvents = $upcomingEvents->map(function (Event $event) {
+                return [
+                    'slug' => $event->slug,
+                    'url' => route('events.show', $event->slug),
+                    'judul' => $event->judul,
+                    'poster' => $event->poster_url,
+                    'tanggal' => $event->tanggal ? $event->tanggal->translatedFormat('d M Y') : 'Tanggal menyusul',
+                    'lokasi' => $event->lokasi ?: ($event->pemateri ?: 'Yayasan Al Futuh'),
+                    'status' => 'Akan Datang',
+                ];
+            })->concat($pastEvents->map(function (Event $event) {
+                return [
+                    'slug' => $event->slug,
+                    'url' => route('events.show', $event->slug),
+                    'judul' => $event->judul,
+                    'poster' => $event->poster_url,
+                    'tanggal' => $event->tanggal->translatedFormat('d M Y'),
+                    'lokasi' => $event->lokasi ?: ($event->pemateri ?: 'Yayasan Al Futuh'),
+                    'status' => 'Sudah Selesai',
+                ];
+            }))->values();
+        }
 
         // 2. Semua Program untuk Grid Menu & List Program
         $kategoriAktif = $request->query('kategori', 'Semua');
@@ -112,6 +160,7 @@ class LandingController extends Controller
         return view('welcome', compact(
             'featuredPrograms',
             'latestPrograms',
+            'homeEvents',
             'programs',
             'categories',
             'kategoriAktif',
