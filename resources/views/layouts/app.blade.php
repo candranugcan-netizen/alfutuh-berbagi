@@ -99,7 +99,10 @@
                 || request()->is('kegiatan*');
         @endphp
 
-        <!-- Floating Action Buttons (PWA Install & WhatsApp Support khusus Publik Donatur) -->
+        <!-- Mobile Bottom Nav (Semua Halaman termasuk Admin) -->
+        <x-mobile-bottom-nav />
+
+        <!-- Floating Action Buttons (khusus Publik Donatur) -->
         @if(!$isAdminPage)
             <x-pwa-install-floating />
             <x-whatsapp-floating />

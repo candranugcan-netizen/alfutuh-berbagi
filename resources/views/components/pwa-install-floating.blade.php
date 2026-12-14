@@ -1,5 +1,5 @@
 <!-- Floating PWA Install Button (Positioned above WhatsApp Button) -->
-<div id="pwa-floating-container" class="fixed bottom-36 right-3.5 sm:right-5 md:bottom-[5.5rem] md:right-7 z-40 transition-all duration-300">
+<div id="pwa-floating-container" class="fixed bottom-[9.25rem] right-3.5 sm:right-5 md:bottom-[5rem] md:right-6 z-40 transition-all duration-300">
     <button id="pwa-floating-btn" type="button"
             class="group relative flex items-center gap-2 bg-[#155E4B] hover:bg-[#0E4436] text-white w-12 h-12 md:w-auto md:h-auto md:px-4 md:py-3 rounded-full shadow-lg shadow-[#155E4B]/35 border border-white/25 active:scale-95 transition-all duration-300 hover:shadow-xl justify-center"
             aria-label="Pasang Aplikasi Al Futuh" title="Pasang Aplikasi Al Futuh (PWA)">

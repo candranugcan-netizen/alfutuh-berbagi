@@ -197,7 +197,7 @@
         <!-- Menu Kelola Fitur Islami (Admin) -->
         <div x-data="{ devModal: false, devTitle: '', devDesc: '' }" class="space-y-2.5">
             <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider px-1">Menu Kelola Fitur Islami</h3>
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-x-2 gap-y-4 bg-white p-3.5 sm:p-4 rounded-3xl border border-slate-100 shadow-xs">
+            <div class="grid grid-cols-4 gap-x-2 gap-y-4 bg-white p-3.5 sm:p-4 rounded-3xl border border-slate-100 shadow-xs">
                 <!-- 1. Kelola Kajian -->
                 <a href="{{ route('admin.kajian.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
                     <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#155E4B] group-hover:bg-[#0E4436] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
@@ -236,33 +236,7 @@
                     <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Tanya Ustadz</span>
                 </button>
 
-                <!-- 4. Kelola Doa (Segera) -->
-                <button type="button"
-                        @click="devTitle = 'Kelola Doa Shahih'; devDesc = 'Fitur pengelolaan kumpulan doa-doa shahih (Arab, latin, terjemah & sumber hadits) sedang dalam tahap pengembangan.'; devModal = true"
-                        class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                    <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#2B5B84] group-hover:bg-[#1E4363] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/>
-                        </svg>
-                        <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full leading-none">Segera</span>
-                    </div>
-                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Doa</span>
-                </button>
-
-                <!-- 5. Kelola Khutbah & Kultum (Segera) -->
-                <button type="button"
-                        @click="devTitle = 'Kelola Khutbah & Kultum'; devDesc = 'Fitur ini sedang dalam tahap pengembangan. Ke depan admin dapat mengelola generatif AI serta mengunggah file naskah khutbah/kultum agar dapat diunduh jamaah.'; devModal = true"
-                        class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                    <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#2B5B84] group-hover:bg-[#1E4363] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
-                        </svg>
-                        <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full leading-none">Segera</span>
-                    </div>
-                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Khutbah &amp; Kultum</span>
-                </button>
-
-                <!-- 6. Kelola Event -->
+                <!-- 4. Kelola Event -->
                 <a href="{{ route('admin.events.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
                     <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#155E4B] group-hover:bg-[#0E4436] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

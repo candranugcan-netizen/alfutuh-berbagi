@@ -161,32 +161,6 @@
             </div>
         </div>
 
-        <!-- 1. HERO: AYAT & HADITS HARIAN (OTOMATIS ACAK SETIAP HARI - BIRU KALEM) -->
-        <div class="bg-[#2B5B84] rounded-3xl p-5 sm:p-7 text-white border border-[#1E4363]">
-            <div class="space-y-4">
-                <!-- Baris Atas: Label Tipe -->
-                <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 bg-white text-[#2B5B84] text-[10px] sm:text-xs font-extrabold px-3 py-1 rounded-full">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#155E4B]"></span>
-                        <span>{{ $dailyQuote['type'] }} Harian</span>
-                    </span>
-                    <span class="text-[10px] sm:text-xs font-bold text-sky-100">
-                        {{ now()->translatedFormat('d M Y') }}
-                    </span>
-                </div>
-
-                <!-- Teks Arab -->
-                <p dir="rtl" class="text-right text-xl sm:text-2xl leading-loose font-bold text-white py-1"
-                   style="font-family: 'Amiri', serif;">{{ $dailyQuote['arab'] }}</p>
-
-                <!-- Terjemah & Sumber -->
-                <div class="space-y-2 border-t border-sky-200/25 pt-3">
-                    <p class="text-xs sm:text-sm text-sky-50 leading-relaxed italic">“{{ $dailyQuote['terjemah'] }}”</p>
-                    <p class="text-[11px] font-extrabold text-sky-200">— {{ $dailyQuote['sumber'] }}</p>
-                </div>
-            </div>
-        </div>
-
         <!-- 2. BANNER JADWAL SHOLAT (FLAT & COMPACT) -->
         <x-jadwal-sholat-card :show-islami-button="false" />
 
@@ -218,44 +192,7 @@
                     <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Hadits</span>
                 </a>
 
-                <!-- 3. Doa-Doa Shahih -->
-                <button type="button" @click="selectedFeature = 'Doa-Doa Shahih'; comingSoonModal = true"
-                        class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                    <div class="relative w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#F0F6FA] group-hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition p-3 sm:p-4">
-                        <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/>
-                        </svg>
-                        <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full leading-none">Segera</span>
-                    </div>
-                    <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Doa Shahih</span>
-                </button>
-
-                <!-- 4. Kalkulator Zakat -->
-                <a href="{{ route('islami.zakat.index') }}"
-                   class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                    <div class="relative w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#F0F6FA] group-hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition p-3 sm:p-4">
-                        <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <rect x="4" y="2" width="16" height="20" rx="2" stroke-width="1.8"/>
-                            <path stroke-linecap="round" stroke-width="1.8" d="M8 6h8M8 10h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2"/>
-                        </svg>
-                        <span class="absolute -top-1 -right-2 text-[7px] sm:text-[8px] font-extrabold bg-sky-100 text-sky-800 border border-sky-200 px-1.5 py-0.5 rounded-full leading-none">Pengembangan</span>
-                    </div>
-                    <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Kalkulator Zakat</span>
-                </a>
-
-                <!-- 5. Generator Khutbah & Kultum AI (Gabungan 1 Menu) -->
-                <button type="button" @click="dakwahModal = true"
-                        class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                    <div class="relative w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#F0F6FA] group-hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition p-3 sm:p-4">
-                        <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
-                        </svg>
-                        <span class="absolute -top-1 -right-2 text-[7px] sm:text-[8px] font-extrabold bg-sky-100 text-sky-800 border border-sky-200 px-1.5 py-0.5 rounded-full leading-none">Pengembangan</span>
-                    </div>
-                    <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Khutbah &amp; Kultum</span>
-                </button>
-
-                <!-- 6. Kajian -->
+                <!-- 3. Kajian -->
                 <a href="{{ route('islami.kajian.index') }}"
                    class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
                     <div class="relative w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#F0F6FA] group-hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition p-3 sm:p-4">
@@ -291,132 +228,6 @@
                     </div>
                     <span class="text-[10px] sm:text-xs font-bold text-slate-700 group-hover:text-[#2B5B84] leading-tight">Tanya Ustadz</span>
                 </button>
-            </div>
-        </div>
-
-        <!-- 4. PENGINGAT PUASA SUNNAH (FLAT) -->
-        <div x-data="{
-                dayOfWeek: new Date().getDay(),
-                hijriDay: null,
-                hijriMonth: '',
-                get fastAlert() {
-                    if (this.dayOfWeek === 1) return 'Hari ini hari Senin — Disunnahkan melaksanakan Puasa Sunnah Senin!';
-                    if (this.dayOfWeek === 4) return 'Hari ini hari Kamis — Disunnahkan melaksanakan Puasa Sunnah Kamis!';
-                    if (this.dayOfWeek === 0) return 'Besok hari Senin — Niatkan diri untuk Puasa Sunnah Senin.';
-                    if (this.dayOfWeek === 3) return 'Besok hari Kamis — Niatkan diri untuk Puasa Sunnah Kamis.';
-                    if (this.hijriDay && [13, 14, 15].includes(this.hijriDay)) return `Hari ini tanggal ${this.hijriDay} ${this.hijriMonth} — Termasuk hari Puasa Ayyamul Bidh!`;
-                    if (this.hijriDay === 12) return `Besok memasuki tanggal 13 ${this.hijriMonth} — Persiapkan niat Puasa Ayyamul Bidh.`;
-                    return null;
-                }
-            }"
-            @hijri-updated.window="hijriDay = $event.detail.day; hijriMonth = $event.detail.month"
-            class="bg-white rounded-3xl border border-[#E2EEF6] p-4 sm:p-6 space-y-3.5">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#2B5B84]"></span>
-                    <h3 class="text-sm sm:text-base font-extrabold text-slate-800 tracking-tight">Pengingat Puasa Sunnah</h3>
-                </div>
-                <span class="text-[10px] font-bold bg-[#F0F6FA] text-[#2B5B84] border border-[#D6E6F2] px-2.5 py-0.5 rounded-full">
-                    Ibadah Sunnah
-                </span>
-            </div>
-
-            <!-- Notifikasi Dinamis Jika Hari Ini / Besok Puasa Sunnah -->
-            <template x-if="fastAlert">
-                <div class="p-3 rounded-2xl bg-[#F0F6FA] border border-[#D6E6F2] text-[#1E4363] flex items-center gap-2.5 text-xs font-bold">
-                    <span class="text-base shrink-0">🌙</span>
-                    <span x-text="fastAlert"></span>
-                </div>
-            </template>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
-                <div class="p-3.5 rounded-2xl bg-[#F7FAFC] border border-[#E2EEF6] space-y-1">
-                    <span class="text-[10px] font-extrabold text-[#2B5B84] uppercase tracking-wider block">Rutin Mingguan</span>
-                    <h4 class="font-extrabold text-xs sm:text-sm text-slate-800">Puasa Senin &amp; Kamis</h4>
-                    <p class="text-[11px] text-slate-500 leading-relaxed">Hari diangkatnya amal-amal seorang hamba kepada Allah Ta'ala.</p>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-[#F7FAFC] border border-[#E2EEF6] space-y-1">
-                    <span class="text-[10px] font-extrabold text-[#2B5B84] uppercase tracking-wider block">Rutin Bulanan</span>
-                    <h4 class="font-extrabold text-xs sm:text-sm text-slate-800">Puasa Ayyamul Bidh</h4>
-                    <p class="text-[11px] text-slate-500 leading-relaxed">Setiap tanggal 13, 14, dan 15 bulan Hijriah (seperti puasa sepanjang tahun).</p>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-[#F7FAFC] border border-[#E2EEF6] space-y-1">
-                    <span class="text-[10px] font-extrabold text-[#2B5B84] uppercase tracking-wider block">Tahunan Utama</span>
-                    <h4 class="font-extrabold text-xs sm:text-sm text-slate-800">Arafah, Asyura &amp; Syawal</h4>
-                    <p class="text-[11px] text-slate-500 leading-relaxed">Puasa sunnah dengan keutamaan penghapus dosa setahun lalu &amp; akan datang.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- 5. AMALAN SUNNAH HARIAN (CHECKLIST INTERAKTIF - FLAT) -->
-        <div x-data="{
-                todayKey: 'alfutuh_amalan_' + new Date().toISOString().slice(0, 10),
-                doneIds: [],
-                totalItems: {{ count($amalanSunnah) }},
-                init() {
-                    const saved = localStorage.getItem(this.todayKey);
-                    if (saved) {
-                        try { this.doneIds = JSON.parse(saved); } catch (e) {}
-                    }
-                },
-                toggle(id) {
-                    if (this.doneIds.includes(id)) {
-                        this.doneIds = this.doneIds.filter(i => i !== id);
-                    } else {
-                        this.doneIds.push(id);
-                    }
-                    localStorage.setItem(this.todayKey, JSON.stringify(this.doneIds));
-                },
-                get progress() {
-                    return this.totalItems > 0 ? Math.round((this.doneIds.length / this.totalItems) * 100) : 0;
-                }
-            }"
-            class="bg-white rounded-3xl border border-[#E2EEF6] p-4 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between gap-2">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#155E4B]"></span>
-                        <h3 class="text-sm sm:text-base font-extrabold text-slate-800 tracking-tight">Amalan Sunnah Harian</h3>
-                    </div>
-                    <p class="text-[11px] text-slate-500">Tandai amalan sunnah yang sudah Anda kerjakan hari ini</p>
-                </div>
-                <span class="text-xs font-black text-[#2B5B84] bg-[#F0F6FA] px-3 py-1 rounded-full border border-[#D6E6F2] shrink-0"
-                      x-text="doneIds.length + '/' + totalItems + ' Selesai'"></span>
-            </div>
-
-            <!-- Progress Bar Harian (Flat) -->
-            <div class="w-full bg-[#E2EEF6] rounded-full h-2 overflow-hidden">
-                <div class="bg-[#2B5B84] h-2 rounded-full transition-all duration-300" :style="'width: ' + progress + '%'"></div>
-            </div>
-
-            <!-- Daftar Checklist -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                @foreach($amalanSunnah as $amalan)
-                    <button type="button" @click="toggle('{{ $amalan['id'] }}')"
-                            :class="doneIds.includes('{{ $amalan['id'] }}') ? 'bg-[#F0F6FA] border-[#93C5FD]' : 'bg-[#F7FAFC] border-[#E2EEF6] hover:border-[#BFDBFE]'"
-                            class="w-full text-left p-3 rounded-2xl border transition flex items-start gap-3 active:scale-[0.99]">
-                        <div :class="doneIds.includes('{{ $amalan['id'] }}') ? 'bg-[#2B5B84] border-[#2B5B84] text-white' : 'bg-white border-slate-300 text-transparent'"
-                             class="w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 transition">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                            </svg>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center justify-between gap-2">
-                                <h4 :class="doneIds.includes('{{ $amalan['id'] }}') ? 'text-[#1E4363] line-through' : 'text-slate-800'"
-                                    class="font-extrabold text-xs leading-snug">
-                                    {{ $amalan['judul'] }}
-                                </h4>
-                                <span class="text-[9px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-full border border-[#E2EEF6] shrink-0">
-                                    {{ $amalan['waktu'] }}
-                                </span>
-                            </div>
-                            <p class="text-[10px] text-slate-500 mt-0.5 leading-relaxed">{{ $amalan['keterangan'] }}</p>
-                        </div>
-                    </button>
-                @endforeach
             </div>
         </div>
 

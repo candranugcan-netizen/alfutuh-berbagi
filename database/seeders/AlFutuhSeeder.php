@@ -12,23 +12,37 @@ use App\Models\Keuangan;
 use App\Models\Donation;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class AlFutuhSeeder extends Seeder
 {
     public function run(): void
     {
         // =========================================================================
-        // 1. AKUN ADMIN (Satu-satunya akun yang dipertahankan)
+        // 1. AKUN ADMIN (Kredensial dibaca dari .env agar tidak hardcoded di repo)
         // =========================================================================
+        $adminEmail = env('SEED_ADMIN_EMAIL', 'admin@alfutuh.local');
+        $rawPassword = env('SEED_ADMIN_PASSWORD');
+        $generatedPassword = null;
+
+        if (empty($rawPassword)) {
+            $generatedPassword = Str::random(16);
+            $rawPassword = $generatedPassword;
+        }
+
         $admin = User::firstOrCreate(
-            ['email' => 'admin@alfutuh.com'],
+            ['email' => $adminEmail],
             [
                 'name' => 'Admin Al Futuh',
-                'password' => Hash::make('alfutuh123'),
+                'password' => Hash::make($rawPassword),
                 'role' => 'admin',
-                'phone' => '081234567890',
+                'phone' => env('SEED_ADMIN_PHONE', '080000000000'),
             ]
         );
+
+        if ($generatedPassword && $admin->wasRecentlyCreated && $this->command) {
+            $this->command->warn("Akun admin dibuat ({$adminEmail}) dengan password acak: {$generatedPassword}");
+        }
 
         if ($admin->role !== 'admin') {
             $admin->update(['role' => 'admin', 'name' => 'Admin Al Futuh']);
@@ -46,7 +60,7 @@ class AlFutuhSeeder extends Seeder
             [
                 'nama_bank' => 'Bank Syariah Indonesia (BSI)',
                 'kode_bank' => 'BSI',
-                'nomor_rekening' => '7123456789',
+                'nomor_rekening' => env('SEED_BANK_BSI_NO', '0000000000'),
                 'atas_nama' => 'Yayasan Al Futuh Peduli',
                 'instruksi' => 'Transfer via ATM BSI, BSI Mobile, atau Transfer Antar Bank (Kode Bank 451)',
                 'urutan' => 1,

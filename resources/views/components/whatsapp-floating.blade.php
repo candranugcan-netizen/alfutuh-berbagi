@@ -9,7 +9,7 @@
 
 <!-- Floating WhatsApp Button -->
 <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" 
-   class="fixed bottom-20 right-3.5 sm:right-5 md:bottom-7 md:right-7 z-40 group flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3 md:px-4 md:py-3 rounded-full shadow-lg shadow-[#25D366]/35 active:scale-95 transition-all duration-300 hover:shadow-xl"
+   class="fixed bottom-[5.5rem] right-3.5 sm:right-5 md:bottom-6 md:right-6 z-40 group flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3 md:px-4 md:py-3 rounded-full shadow-lg shadow-[#25D366]/35 active:scale-95 transition-all duration-300 hover:shadow-xl"
    aria-label="Bantuan WhatsApp Yayasan Al Futuh" title="Hubungi Bantuan WhatsApp">
     
     <!-- WhatsApp SVG Icon -->

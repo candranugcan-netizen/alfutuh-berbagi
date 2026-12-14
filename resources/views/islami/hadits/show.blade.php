@@ -16,7 +16,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-sans antialiased bg-[#F7FAFC] text-slate-800 pb-20 min-h-screen"
+<body class="font-sans antialiased bg-[#F7FAFC] text-slate-800 pb-24 md:pb-12 min-h-screen"
       x-data="haditsShowApp(@js($bookInfo))"
       x-init="init()">
 
@@ -225,6 +225,8 @@
         </div>
 
     </main>
+
+    <x-islami-bottom-nav />
 
     <script>
         function haditsShowApp(bookInfo) {

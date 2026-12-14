@@ -10,7 +10,7 @@
     $appIconUrl = asset('images/icon-192.png');
     $donasiIndexUrl = route('admin.donasi.index', ['status' => 'pending_verification']);
     $controlPositionClass = $isAdminPage
-        ? 'bottom-20 right-3.5 sm:right-5 md:bottom-7 md:right-7'
+        ? 'bottom-[5.5rem] right-3.5 sm:right-5 md:bottom-7 md:right-7'
         : 'bottom-[13rem] right-3.5 sm:right-5 md:bottom-[9.5rem] md:right-7';
 @endphp
 
