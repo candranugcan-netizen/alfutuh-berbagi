@@ -5,7 +5,6 @@ use App\Http\Controllers\KategoriKeuanganController;
 use App\Http\Controllers\KeuanganController;
 use App\Http\Controllers\KegiatanController;
 use App\Http\Controllers\LandingController;
-use App\Http\Controllers\IslamicFeatureController;
 use App\Http\Controllers\QuranController;
 use App\Http\Controllers\HadithController;
 use App\Http\Controllers\ZakatController;
@@ -69,8 +68,8 @@ Route::get('/doa-donatur', [LandingController::class, 'doaDonatur'])->name('dona
 // Laporan Transparansi Donasi & Kas
 Route::get('/transparansi', [LandingController::class, 'transparansi'])->name('transparansi');
 
-// Halaman Fitur-Fitur Islami
-Route::get('/islami', [IslamicFeatureController::class, 'index'])->name('islami.index');
+// Halaman Fitur-Fitur Islami (Halaman index /islami dialihkan ke Beranda)
+Route::redirect('/islami', '/beranda');
 Route::get('/islami/quran', [QuranController::class, 'index'])->name('islami.quran.index');
 Route::get('/islami/quran/{nomor}', [QuranController::class, 'show'])->whereNumber('nomor')->name('islami.quran.show');
 Route::get('/islami/hadits', [HadithController::class, 'index'])->name('islami.hadits.index');

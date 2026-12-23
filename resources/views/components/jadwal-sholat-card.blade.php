@@ -198,17 +198,4 @@
             </div>
         </template>
     </div>
-
-    @if($showIslamiButton)
-        <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-slate-100">
-            <p class="text-[10px] sm:text-[11px] text-slate-500">
-                Akses Al-Qur'an, Hadits, Doa Shahih, Kalkulator Zakat &amp; Pengingat Amalan Sunnah
-            </p>
-            <a href="{{ route('islami.index') }}"
-               class="inline-flex items-center justify-center gap-1.5 bg-[#2B5B84] hover:bg-[#1E4363] text-white font-extrabold text-xs px-4 py-2 rounded-full active:scale-95 transition shrink-0">
-                <span>Buka Fitur Islami</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-        </div>
-    @endif
 </div>

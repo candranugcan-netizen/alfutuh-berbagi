@@ -7,11 +7,14 @@
                 <span>Beranda</span>
             </a>
 
-            <a href="{{ route('islami.index') }}" class="flex flex-1 flex-col items-center gap-0.5 text-[10px] text-[#2B5B84] font-extrabold">
+            <a href="{{ route('programs.index') }}" class="flex flex-1 flex-col items-center gap-0.5 text-[10px] {{ request()->routeIs('programs.*') ? 'text-[#2B5B84] font-extrabold' : 'text-slate-400 font-medium hover:text-[#2B5B84]' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.5c-2.5-2-6-2.5-9-2v13c3-.5 6.5 0 9 2m0-13c2.5-2 6-2.5 9-2v13c-3-.5-6.5 0-9 2m0-13v13"/>
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" stroke-width="1.8"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" stroke-width="1.8"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" stroke-width="1.8"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" stroke-width="1.8"/>
                 </svg>
-                <span>Islami</span>
+                <span>Program</span>
             </a>
 
             @php

@@ -33,9 +33,9 @@
     <header class="bg-white sticky top-0 z-40 border-b border-[#E2EEF6] no-print">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
-                <a href="{{ route('islami.index') }}"
+                <a href="{{ route('landing') }}"
                    class="w-9 h-9 rounded-full bg-[#F0F6FA] hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] shrink-0 transition active:scale-95"
-                   aria-label="Kembali ke Fitur Islami">
+                   aria-label="Kembali ke Beranda">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
                 <div class="min-w-0">
@@ -44,8 +44,8 @@
                 </div>
             </div>
 
-            <a href="{{ route('islami.index') }}" class="inline-flex items-center gap-1 text-xs font-bold text-[#2B5B84] hover:bg-[#E2EEF6] bg-[#F0F6FA] border border-[#D6E6F2] px-3.5 py-1.5 rounded-full transition shrink-0">
-                <span>Fitur Islami</span>
+            <a href="{{ route('landing') }}" class="inline-flex items-center gap-1 text-xs font-bold text-[#2B5B84] hover:bg-[#E2EEF6] bg-[#F0F6FA] border border-[#D6E6F2] px-3.5 py-1.5 rounded-full transition shrink-0">
+                <span>Beranda</span>
             </a>
         </div>
     </header>
