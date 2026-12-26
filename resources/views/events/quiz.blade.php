@@ -142,12 +142,14 @@
 
             <button type="submit"
                     class="w-full bg-[#155E4B] hover:bg-[#0E4436] text-white font-extrabold text-sm py-3.5 px-6 rounded-full shadow-md transition active:scale-95">
-                Kirim Jawaban Quiz →
+                Kirim Jawaban Quiz
             </button>
         </form>
         @endif
 
     </main>
+
+    <x-public-footer />
 
     <x-mobile-bottom-nav />
 </body>

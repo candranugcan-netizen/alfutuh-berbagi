@@ -7,7 +7,7 @@
             </div>
             <a href="{{ route('admin.events.index') }}"
                class="inline-flex items-center gap-1.5 text-xs font-bold bg-[#EAF5EE] hover:bg-[#DCEEE5] text-[#155E4B] border border-[#D2E6DC] px-4 py-2 rounded-full transition self-start sm:self-auto">
-                <span>← Kembali ke Kelola Event</span>
+                <span>Kembali ke Kelola Event</span>
             </a>
         </div>
     </x-slot>

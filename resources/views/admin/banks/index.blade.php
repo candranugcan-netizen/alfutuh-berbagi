@@ -3,10 +3,9 @@
         <div class="flex items-center justify-between">
             <div>
                 <h2 class="font-extrabold text-xl text-slate-800 leading-tight">Kelola Rekening Bank &amp; QRIS</h2>
-                <p class="text-xs text-slate-500">Atur nomor rekening tujuan transfer donasi Yayasan Al Futuh</p>
             </div>
             <a href="{{ route('dashboard') }}" class="text-xs font-bold text-slate-600 hover:text-[#155E4B] bg-white border border-slate-200 px-4 py-2 rounded-full transition">
-                ← Kembali ke Dashboard
+                Kembali ke Dashboard
             </a>
         </div>
     </x-slot>

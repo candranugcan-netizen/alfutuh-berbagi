@@ -49,9 +49,6 @@
                 7 Kitab Induk Hadits • Arab &amp; Indonesia
             </span>
             <h2 class="text-lg sm:text-xl font-extrabold">Kutubus Sittah &amp; Musnad Imam Ahmad</h2>
-            <p class="text-xs text-sky-100/90 leading-relaxed max-w-2xl">
-                Telusuri ribuan hadits Nabi ﷺ lengkap dengan teks bahasa Arab dan terjemahan bahasa Indonesia dari tujuh kitab hadits utama.
-            </p>
         </div>
 
         <!-- Terakhir Dibaca -->
@@ -72,7 +69,7 @@
                     </div>
                 </div>
                 <span class="text-xs font-extrabold text-[#2B5B84] bg-[#F0F6FA] px-3 py-1.5 rounded-full shrink-0">
-                    Lanjutkan →
+                    Lanjutkan
                 </span>
             </a>
         </template>
@@ -112,7 +109,7 @@
 
     </main>
 
-    <x-islami-bottom-nav />
+    <x-public-footer />
 
     <script>
         function haditsIndexApp(initialBooks) {

@@ -3,10 +3,9 @@
         <div class="flex items-center justify-between">
             <div>
                 <h2 class="font-extrabold text-xl text-slate-800 leading-tight">Tulis Kabar Baru</h2>
-                <p class="text-xs text-slate-500">Publikasikan dokumentasi kegiatan dan cerita penyaluran untuk donatur</p>
             </div>
             <a href="{{ route('admin.kabar.index') }}" class="text-xs font-bold text-slate-600 hover:text-[#155E4B] bg-white border border-slate-200 px-4 py-2 rounded-full transition">
-                ← Kembali ke Daftar
+                Kembali ke Daftar
             </a>
         </div>
     </x-slot>

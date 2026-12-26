@@ -2,11 +2,10 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <div>
-                <h2 class="font-extrabold text-xl text-slate-800 leading-tight">Edit Kabar: {{ $kabar->judul }}</h2>
-                <p class="text-xs text-slate-500">Perbarui dokumentasi dan informasi artikel kegiatan</p>
+                <h2 class="font-extrabold text-xl text-slate-800 leading-tight">Edit Kabar</h2>
             </div>
             <a href="{{ route('admin.kabar.index') }}" class="text-xs font-bold text-slate-600 hover:text-[#155E4B] bg-white border border-slate-200 px-4 py-2 rounded-full transition">
-                ← Kembali ke Daftar
+                Kembali ke Daftar
             </a>
         </div>
     </x-slot>

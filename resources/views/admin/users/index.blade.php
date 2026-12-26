@@ -3,10 +3,8 @@
         <div class="flex items-center justify-between gap-3">
             <div class="min-w-0">
                 <h2 class="font-extrabold text-lg sm:text-xl text-slate-800 leading-tight truncate">Kelola Pengguna</h2>
-                <p class="text-[11px] sm:text-xs text-slate-500 truncate">Daftar user, klasemen donatur, dan kontrol akun</p>
             </div>
             <a href="{{ route('dashboard') }}" class="shrink-0 text-xs font-bold text-slate-600 hover:text-[#155E4B] bg-white border border-slate-200 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full transition flex items-center gap-1 shadow-2xs">
-                <span>←</span>
                 <span class="hidden sm:inline">Kembali ke</span>
                 <span>Dashboard</span>
             </a>

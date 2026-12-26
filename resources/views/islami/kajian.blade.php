@@ -16,42 +16,37 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-sans antialiased bg-[#F7FAFC] text-slate-800 pb-20 min-h-screen"
-      x-data="{
-          tab: @js($activeTab),
-          openRangkuman: null,
-          copiedId: null,
-          copyText(id, text) {
-              if (!navigator.clipboard) return;
-              navigator.clipboard.writeText(text).then(() => {
-                  this.copiedId = id;
-                  setTimeout(() => { this.copiedId = null; }, 2000);
-              });
-          }
-      }">
+<body class="font-sans antialiased bg-[#F7FAFC] text-slate-800 pb-24 md:pb-12 min-h-screen"
+      x-data="kajianGalleryPage({
+          initialItems: @js($galleryItems),
+          hasMore: @js($hasMoreGalleries),
+          feedUrl: @js(route('islami.kajian.gallery'))
+      })"
+      x-init="init()"
+      @keydown.escape.window="closeModal()"
+      @keydown.arrow-left.window="if (activeIndex !== null) prevPhoto()"
+      @keydown.arrow-right.window="if (activeIndex !== null) nextPhoto()">
 
     <!-- Top Header -->
     <header class="bg-white sticky top-0 z-40 border-b border-[#E2EEF6]">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
                 <a href="{{ route('landing') }}"
-                   class="w-9 h-9 rounded-full bg-[#F0F6FA] hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] shrink-0 transition active:scale-95"
+                   class="w-9 h-9 rounded-full bg-[#F0F6FA] hover:bg-[#E2EEF6] border border-[#D6E6F2] flex items-center justify-center text-[#2B5B84] shrink-0 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B5B84]"
                    aria-label="Kembali ke Beranda">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
-                <div class="min-w-0">
-                    <h1 class="font-extrabold text-base sm:text-lg text-[#2B5B84] leading-none truncate">Kajian Islam</h1>
-                    <p class="text-[10px] font-bold text-slate-400 mt-0.5 truncate">Jadwal, Rekaman &amp; Rangkuman Kajian</p>
-                </div>
+                <h1 class="font-extrabold text-base sm:text-lg text-[#2B5B84] leading-none truncate">Kajian Islam</h1>
             </div>
 
-            <a href="{{ route('landing') }}" class="inline-flex items-center gap-1 text-xs font-bold text-[#2B5B84] hover:bg-[#E2EEF6] bg-[#F0F6FA] border border-[#D6E6F2] px-3.5 py-1.5 rounded-full transition shrink-0">
-                <span>Beranda</span>
+            <a href="{{ route('islami.kajian.jadwal') }}"
+               class="inline-flex items-center gap-1.5 text-xs font-bold text-[#2B5B84] hover:bg-[#E2EEF6] bg-[#F0F6FA] border border-[#D6E6F2] px-3.5 py-1.5 rounded-full transition shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B5B84]">
+                <span>Jadwal Kajian</span>
             </a>
         </div>
     </header>
 
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-5 space-y-6">
 
         <!-- POP-UP PROMOSI GRUP WA MAJELIS TA'LIM MIFTAHUL KHAYR -->
         <div x-data="{
@@ -89,65 +84,87 @@
                  x-transition:leave-start="opacity-100"
                  x-transition:leave-end="opacity-0"
                  @click="closeWaPopup()"
-                 class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs"></div>
+                 class="fixed inset-0 bg-slate-900/50"></div>
 
             <!-- Modal Card -->
             <div x-show="showWaPopup"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="wa-modal-title"
                  x-transition:enter="ease-out duration-200"
-                 x-transition:enter-start="opacity-0 translate-y-4 sm:scale-95"
+                 x-transition:enter-start="opacity-0 translate-y-3 sm:scale-95"
                  x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
                  x-transition:leave="ease-in duration-150"
                  x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
-                 x-transition:leave-end="opacity-0 translate-y-4 sm:scale-95"
-                 class="relative z-10 bg-white rounded-3xl max-w-md w-full border border-emerald-200 shadow-2xl overflow-hidden">
+                 x-transition:leave-end="opacity-0 translate-y-3 sm:scale-95"
+                 class="relative z-10 bg-white rounded-2xl max-w-md w-full border border-[#D6E6F2] shadow-xl overflow-hidden">
 
-                <!-- Header WhatsApp -->
-                <div class="bg-gradient-to-r from-[#155E4B] to-[#25D366] text-white p-5 relative">
-                    <button type="button" @click="closeWaPopup()"
-                            class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/20 hover:bg-black/35 text-white flex items-center justify-center transition"
-                            aria-label="Tutup Pop-up">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-
-                    <div class="flex items-center gap-3 pr-8">
-                        <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6 text-white fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <!-- Header -->
+                <div class="px-5 pt-5 pb-4 border-b border-[#E2EEF6] bg-[#F7FAFC] flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-[#155E4B] text-white flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.41a8.17 8.17 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.43 1.03 2.6.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/>
                             </svg>
                         </div>
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">
-                                Grup WhatsApp Kajian
-                            </span>
-                            <h2 class="text-base font-extrabold mt-1 leading-snug">Majelis Ta'lim Miftahul Khayr</h2>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-[#2B5B84]">Grup WhatsApp Kajian</p>
+                            <h2 id="wa-modal-title" class="text-base font-extrabold text-slate-900 leading-snug truncate">Majelis Ta'lim Miftahul Khayr</h2>
                         </div>
                     </div>
+
+                    <button type="button" @click="closeWaPopup()"
+                            class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 flex items-center justify-center shrink-0 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B5B84]"
+                            aria-label="Tutup Pop-up">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
                 </div>
 
                 <!-- Body -->
                 <div class="p-5 space-y-4">
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Dapatkan informasi <strong>jadwal kajian terbaru, tautan live, rekaman, serta rangkuman faedah ilmu</strong> langsung di WhatsApp Anda bersama jamaah <strong>Majelis Ta'lim Miftahul Khayr</strong>.
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        Ikuti pembaruan kajian Yayasan Al Futuh langsung melalui WhatsApp bersama jamaah Majelis Ta'lim Miftahul Khayr:
                     </p>
 
-                    <label class="flex items-center gap-2 cursor-pointer select-none">
-                        <input type="checkbox" x-model="dontShowToday" class="rounded border-slate-300 text-[#155E4B] focus:ring-[#155E4B]">
-                        <span class="text-xs text-slate-500 font-medium">Jangan tampilkan lagi hari ini</span>
+                    <ul class="space-y-2 text-xs text-slate-700">
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-[#155E4B] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>Pengingat jadwal kajian rutin dan tematik</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-[#155E4B] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>Dokumentasi kegiatan dan info majelis ilmu</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-[#155E4B] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>Tautan siaran langsung kajian saat berlangsung</span>
+                        </li>
+                    </ul>
+
+                    <label class="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
+                        <input type="checkbox" x-model="dontShowToday"
+                               class="w-4 h-4 rounded border-slate-300 text-[#2B5B84] focus:ring-[#2B5B84]">
+                        <span class="text-xs text-slate-600 font-medium">Jangan tampilkan lagi hari ini</span>
                     </label>
 
-                    <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                    <div class="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-slate-100">
                         <a href="https://chat.whatsapp.com/LXFhrf0EE1G1bIg5ZLNdxs"
                            target="_blank"
                            rel="noopener noreferrer"
                            @click="closeWaPopup()"
-                           class="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-extrabold text-xs px-4 py-3 rounded-full shadow-sm transition active:scale-95">
-                            <span>Gabung Grup WA</span>
-                            <span>→</span>
+                           class="flex-1 inline-flex items-center justify-center gap-2 bg-[#155E4B] hover:bg-[#0E4436] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155E4B] focus-visible:ring-offset-2">
+                            <span>Gabung Grup WhatsApp</span>
                         </a>
                         <button type="button" @click="closeWaPopup()"
-                                class="sm:w-auto inline-flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs px-4 py-3 rounded-full transition active:scale-95">
+                                class="sm:w-auto inline-flex items-center justify-center bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B5B84] focus-visible:ring-offset-2">
                             Nanti Saja
                         </button>
                     </div>
@@ -155,224 +172,364 @@
             </div>
         </div>
 
-        <!-- Hero Card -->
-        <div class="bg-[#2B5B84] rounded-3xl p-5 sm:p-6 text-white border border-[#1E4363] space-y-3">
-            <span class="inline-flex items-center gap-1.5 bg-white/15 text-sky-50 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                Majelis Ilmu Al Futuh
-            </span>
-            <h2 class="text-lg sm:text-xl font-extrabold">Pusat Informasi Kajian Yayasan</h2>
-            <p class="text-xs text-sky-100/90 leading-relaxed">
-                Ikuti jadwal kajian rutin &amp; tematik, simak ulang rekaman kajian, dan baca rangkuman faedah ilmiahnya.
-            </p>
-            <div class="pt-0.5">
-                <a href="https://chat.whatsapp.com/LXFhrf0EE1G1bIg5ZLNdxs"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-extrabold text-xs px-4 py-2 rounded-full shadow-sm transition active:scale-95">
-                    <span>Gabung Grup WA Majelis Ta'lim Miftahul Khayr →</span>
-                </a>
+        <!-- 2. INFO GABUNG GRUP KAJIAN (DI TEMPAT YANG LEBIH TEPAT) -->
+        <section class="bg-[#F0F6FA] border border-[#D6E6F2] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+            <div class="flex items-start sm:items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-[#155E4B] text-white flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.41a8.17 8.17 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.43 1.03 2.6.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="text-xs sm:text-sm font-extrabold text-slate-900">Grup WhatsApp Majelis Ta'lim Miftahul Khayr</h2>
+                    <p class="text-xs text-slate-600 mt-0.5">Dapatkan pengingat jadwal kajian dan informasi majelis ilmu langsung di WhatsApp.</p>
+                </div>
             </div>
-        </div>
 
-        <!-- 3 Tabs: Jadwal, Rekaman, Rangkuman -->
-        <div class="grid grid-cols-3 gap-1.5 sm:gap-2 bg-white p-1.5 rounded-2xl border border-[#E2EEF6]">
-            <button type="button" @click="tab = 'jadwal'"
-                    :class="tab === 'jadwal' ? 'bg-[#2B5B84] text-white shadow-xs font-extrabold' : 'text-slate-600 hover:bg-[#F0F6FA] hover:text-[#2B5B84] font-bold'"
-                    class="py-2.5 px-2 sm:px-3 rounded-xl text-[11px] sm:text-xs transition flex items-center justify-center gap-1.5">
-                <span>Jadwal</span>
-                <span class="px-1.5 py-0.5 rounded-full text-[10px]"
-                      :class="tab === 'jadwal' ? 'bg-white/20 text-white' : 'bg-[#F0F6FA] text-[#2B5B84]'">{{ $jadwalKajians->count() }}</span>
-            </button>
-
-            <button type="button" @click="tab = 'rekaman'"
-                    :class="tab === 'rekaman' ? 'bg-[#2B5B84] text-white shadow-xs font-extrabold' : 'text-slate-600 hover:bg-[#F0F6FA] hover:text-[#2B5B84] font-bold'"
-                    class="py-2.5 px-2 sm:px-3 rounded-xl text-[11px] sm:text-xs transition flex items-center justify-center gap-1.5">
-                <span>Rekaman</span>
-                <span class="px-1.5 py-0.5 rounded-full text-[10px]"
-                      :class="tab === 'rekaman' ? 'bg-white/20 text-white' : 'bg-[#F0F6FA] text-[#2B5B84]'">{{ $rekamanKajians->count() }}</span>
-            </button>
-
-            <button type="button" @click="tab = 'rangkuman'"
-                    :class="tab === 'rangkuman' ? 'bg-[#2B5B84] text-white shadow-xs font-extrabold' : 'text-slate-600 hover:bg-[#F0F6FA] hover:text-[#2B5B84] font-bold'"
-                    class="py-2.5 px-2 sm:px-3 rounded-xl text-[11px] sm:text-xs transition flex items-center justify-center gap-1.5">
-                <span>Rangkuman</span>
-                <span class="px-1.5 py-0.5 rounded-full text-[10px]"
-                      :class="tab === 'rangkuman' ? 'bg-white/20 text-white' : 'bg-[#F0F6FA] text-[#2B5B84]'">{{ $rangkumanKajians->count() }}</span>
-            </button>
-        </div>
-
-        <!-- TAB 1: JADWAL KAJIAN -->
-        <section x-show="tab === 'jadwal'" x-cloak class="space-y-3">
-            @forelse($jadwalKajians as $item)
-                <div class="bg-white rounded-3xl border border-[#E2EEF6] p-4 sm:p-5 space-y-3 shadow-2xs">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#F0F6FA] text-[#2B5B84] border border-[#D6E6F2] px-2.5 py-0.5 rounded-full">
-                            Jadwal Kajian
-                        </span>
-                        @if($item->tanggal)
-                            <span class="text-[11px] font-bold text-slate-500">
-                                📅 {{ $item->tanggal->translatedFormat('l, d M Y') }}
-                            </span>
-                        @endif
-                    </div>
-
-                    <div>
-                        <h3 class="font-extrabold text-sm sm:text-base text-slate-800">{{ $item->judul }}</h3>
-                        @if($item->pemateri)
-                            <p class="text-xs font-bold text-[#155E4B] mt-1">Pemateri: {{ $item->pemateri }}</p>
-                        @endif
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 bg-[#F7FAFC] p-3 rounded-2xl border border-[#E2EEF6]">
-                        <div class="flex items-center gap-2">
-                            <span class="text-slate-400 font-bold">Waktu:</span>
-                            <span class="font-semibold text-slate-700">{{ $item->waktu ?: 'Menyesuaikan jadwal' }}</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-slate-400 font-bold">Lokasi:</span>
-                            <span class="font-semibold text-slate-700">{{ $item->lokasi ?: 'Masjid / Majelis Al Futuh' }}</span>
-                        </div>
-                    </div>
-
-                    @if($item->rangkuman)
-                        <p class="text-xs text-slate-600 leading-relaxed">{{ $item->rangkuman }}</p>
-                    @endif
-
-                    @if($item->link_media)
-                        <div class="pt-1">
-                            <a href="{{ $item->link_media }}" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 bg-[#2B5B84] hover:bg-[#1E4363] text-white font-bold text-xs px-4 py-2 rounded-full transition active:scale-95">
-                                <span>Buka Tautan / Live</span>
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            </a>
-                        </div>
-                    @endif
-                </div>
-            @empty
-                <div class="bg-white rounded-3xl border border-[#E2EEF6] p-10 text-center space-y-2">
-                    <p class="text-sm font-extrabold text-slate-700">Belum Ada Jadwal Kajian</p>
-                    <p class="text-xs text-slate-400">Jadwal kajian terbaru akan tampil di sini setelah ditambahkan oleh admin.</p>
-                </div>
-            @endforelse
+            <a href="https://chat.whatsapp.com/LXFhrf0EE1G1bIg5ZLNdxs"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-1.5 bg-[#155E4B] hover:bg-[#0E4436] text-white font-bold text-xs px-4 py-2.5 rounded-xl transition active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155E4B] focus-visible:ring-offset-2">
+                <span>Gabung Grup WA</span>
+            </a>
         </section>
 
-        <!-- TAB 2: REKAMAN KAJIAN -->
-        <section x-show="tab === 'rekaman'" x-cloak class="space-y-4">
-            @forelse($rekamanKajians as $item)
-                <div class="bg-white rounded-3xl border border-[#E2EEF6] p-4 sm:p-5 space-y-3 shadow-2xs">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-0.5 rounded-full">
-                            Rekaman Kajian
-                        </span>
-                        <div class="flex items-center gap-2 text-[11px] text-slate-400 font-semibold">
-                            @if($item->durasi)
-                                <span>⏱ {{ $item->durasi }}</span>
-                            @endif
-                            @if($item->tanggal)
-                                <span>• {{ $item->tanggal->translatedFormat('d M Y') }}</span>
-                            @endif
-                        </div>
-                    </div>
-
-                    <div>
-                        <h3 class="font-extrabold text-sm sm:text-base text-slate-800">{{ $item->judul }}</h3>
-                        @if($item->pemateri)
-                            <p class="text-xs font-bold text-[#155E4B] mt-1">Pemateri: {{ $item->pemateri }}</p>
-                        @endif
-                    </div>
-
-                    @if($item->youtube_embed_url)
-                        <div class="aspect-video w-full rounded-2xl overflow-hidden bg-slate-900 border border-[#E2EEF6]">
-                            <iframe class="w-full h-full" src="{{ $item->youtube_embed_url }}" title="{{ $item->judul }}" allowfullscreen loading="lazy"></iframe>
-                        </div>
-                    @endif
-
-                    @if($item->rangkuman)
-                        <p class="text-xs text-slate-600 leading-relaxed">{{ $item->rangkuman }}</p>
-                    @endif
-
-                    @if($item->link_media)
-                        <div>
-                            <a href="{{ $item->link_media }}" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 bg-[#2B5B84] hover:bg-[#1E4363] text-white font-bold text-xs px-4 py-2 rounded-full transition active:scale-95">
-                                <span>Putar Rekaman</span>
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 9.5l5 2.5-5 2.5v-5z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            </a>
-                        </div>
-                    @endif
+        <!-- 1. SLIDE INFO 5 KAJIAN TERBARU -->
+        <section x-data="{
+                scrollLeft() { $refs.kajianSlider.scrollBy({ left: -300, behavior: 'smooth' }) },
+                scrollRight() { $refs.kajianSlider.scrollBy({ left: 300, behavior: 'smooth' }) }
+            }" class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <h2 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">Info Kajian Terbaru</h2>
+                    <span class="text-[10px] font-extrabold bg-[#F0F6FA] text-[#2B5B84] border border-[#D6E6F2] px-2 py-0.5 rounded-full shrink-0">
+                        {{ $latestKajians->count() }}
+                    </span>
                 </div>
-            @empty
-                <div class="bg-white rounded-3xl border border-[#E2EEF6] p-10 text-center space-y-2">
-                    <p class="text-sm font-extrabold text-slate-700">Belum Ada Rekaman Kajian</p>
-                    <p class="text-xs text-slate-400">Rekaman video atau audio kajian akan tampil di sini setelah diunggah admin.</p>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    @if($latestKajians->count() > 1)
+                        <div class="hidden sm:flex items-center gap-1">
+                            <button type="button" @click="scrollLeft()"
+                                    class="w-8 h-8 rounded-full bg-white border border-[#D6E6F2] text-[#2B5B84] hover:bg-[#F0F6FA] flex items-center justify-center transition active:scale-90"
+                                    aria-label="Geser ke kiri">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <button type="button" @click="scrollRight()"
+                                    class="w-8 h-8 rounded-full bg-white border border-[#D6E6F2] text-[#2B5B84] hover:bg-[#F0F6FA] flex items-center justify-center transition active:scale-90"
+                                    aria-label="Geser ke kanan">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    @endif
+
+                    <a href="{{ route('islami.kajian.jadwal') }}"
+                       class="inline-flex items-center gap-1 text-xs font-extrabold text-white bg-[#2B5B84] hover:bg-[#1E4363] px-3.5 py-1.5 rounded-full transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B5B84]">
+                        <span>Lihat Semua Jadwal</span>
+                    </a>
                 </div>
-            @endforelse
+            </div>
+
+            @if($latestKajians->isNotEmpty())
+                <div x-ref="kajianSlider"
+                     class="flex gap-3 overflow-x-auto pb-2 pt-0.5 scroll-smooth snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
+                    @foreach($latestKajians as $item)
+                        <article class="w-[272px] sm:w-[300px] shrink-0 snap-start bg-white rounded-2xl border border-[#E2EEF6] p-4 flex flex-col justify-between gap-3">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[10px] font-bold text-[#2B5B84] bg-[#F0F6FA] border border-[#D6E6F2] px-2.5 py-0.5 rounded-full">
+                                        {{ $item->tanggal ? $item->tanggal->translatedFormat('d M Y') : 'Jadwal Rutin' }}
+                                    </span>
+                                    @if($item->waktu)
+                                        <span class="text-[11px] font-semibold text-slate-500 truncate">{{ $item->waktu }}</span>
+                                    @endif
+                                </div>
+
+                                <h3 class="font-extrabold text-sm text-slate-900 leading-snug line-clamp-2">
+                                    {{ $item->judul }}
+                                </h3>
+
+                                @if($item->pemateri)
+                                    <p class="text-xs font-bold text-[#155E4B] truncate">
+                                        {{ $item->pemateri }}
+                                    </p>
+                                @endif
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px]">
+                                <span class="text-slate-600 truncate">
+                                    {{ $item->lokasi ?: 'Majelis Al Futuh' }}
+                                </span>
+                                @if($item->link_media)
+                                    <a href="{{ $item->link_media }}" target="_blank" rel="noopener noreferrer"
+                                       class="font-bold text-[#2B5B84] hover:underline shrink-0">
+                                        Tautan
+                                    </a>
+                                @endif
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            @else
+                <div class="bg-white rounded-2xl border border-[#E2EEF6] p-6 text-center">
+                    <p class="text-xs font-bold text-slate-600">Belum ada jadwal kajian terbaru saat ini.</p>
+                </div>
+            @endif
         </section>
 
-        <!-- TAB 3: RANGKUMAN KAJIAN -->
-        <section x-show="tab === 'rangkuman'" x-cloak class="space-y-3">
-            @forelse($rangkumanKajians as $item)
-                <div class="bg-white rounded-3xl border border-[#E2EEF6] p-4 sm:p-5 space-y-3 shadow-2xs">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#EAF5EE] text-[#155E4B] border border-[#D2E6DC] px-2.5 py-0.5 rounded-full">
-                            Rangkuman Kajian
-                        </span>
-                        @if($item->tanggal)
-                            <span class="text-[11px] font-bold text-slate-400">{{ $item->tanggal->translatedFormat('d M Y') }}</span>
-                        @endif
-                    </div>
+        
 
-                    <div>
-                        <h3 class="font-extrabold text-sm sm:text-base text-slate-800">{{ $item->judul }}</h3>
-                        @if($item->pemateri)
-                            <p class="text-xs font-bold text-[#155E4B] mt-1">Pemateri: {{ $item->pemateri }}</p>
-                        @endif
-                    </div>
+        <!-- 3. GALERI KAJIAN (MODEL GRID 1x1 CLONE INSTAGRAM) -->
+        <section class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">Galeri Kajian</h2>
+                <span class="text-xs font-bold text-slate-500">{{ $totalGalleryCount }} Postingan</span>
+            </div>
 
-                    @if($item->rangkuman)
-                        <div class="bg-[#F7FAFC] border border-[#E2EEF6] rounded-2xl p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line"
-                             :class="openRangkuman === {{ $item->id }} ? '' : 'line-clamp-5'">{{ $item->rangkuman }}</div>
-                    @endif
+            <template x-if="items.length === 0">
+                <div class="bg-white rounded-2xl border border-[#E2EEF6] p-10 text-center space-y-1.5">
+                    <p class="text-sm font-extrabold text-slate-700">Belum Ada Foto Galeri Kajian</p>
+                    <p class="text-xs text-slate-500">Dokumentasi kegiatan kajian akan tampil di sini setelah diunggah admin.</p>
+                </div>
+            </template>
 
-                    @if($item->rangkuman || $item->file_pdf)
-                        <div class="flex flex-wrap items-center gap-2">
-                            @if($item->rangkuman)
-                                <button type="button"
-                                        @click="openRangkuman = (openRangkuman === {{ $item->id }} ? null : {{ $item->id }})"
-                                        class="text-xs font-extrabold text-[#2B5B84] bg-[#F0F6FA] hover:bg-[#E2EEF6] border border-[#D6E6F2] px-3.5 py-1.5 rounded-full transition">
-                                    <span x-text="openRangkuman === {{ $item->id }} ? 'Ringkas' : 'Baca Lengkap'"></span>
-                                </button>
+            <!-- Grid 1:1 (3 Kolom ala Instagram, 1 Foto Utama per Postingan) -->
+            <div x-show="items.length > 0" class="grid grid-cols-3 gap-1 sm:gap-2">
+                <template x-for="(photo, index) in items" :key="photo.id">
+                    <button type="button"
+                            @click="openModal(index)"
+                            class="group relative aspect-square w-full overflow-hidden rounded-lg sm:rounded-xl bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B5B84]"
+                            :aria-label="'Lihat foto galeri ' + (photo.tanggal || '')">
+                        <img :src="photo.cover_url"
+                             :alt="photo.caption || 'Dokumentasi Kajian Al Futuh'"
+                             loading="lazy"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
 
-                                <button type="button"
-                                        @click="copyText({{ $item->id }}, @js($item->judul . ($item->pemateri ? ' - ' . $item->pemateri : '') . "\n\n" . $item->rangkuman))"
-                                        class="text-xs font-bold text-[#155E4B] bg-[#EAF5EE] hover:bg-[#DCEEE5] border border-[#D2E6DC] px-3.5 py-1.5 rounded-full transition">
-                                    <span x-text="copiedId === {{ $item->id }} ? 'Tersalin ✓' : 'Salin Rangkuman'"></span>
-                                </button>
-                            @endif
-
-                            @if($item->file_pdf)
-                                <a href="{{ $item->pdf_url }}" target="_blank" rel="noopener noreferrer"
-                                   class="inline-flex items-center gap-1.5 text-xs font-extrabold text-white bg-[#2B5B84] hover:bg-[#1E4363] px-3.5 py-1.5 rounded-full transition active:scale-95">
-                                    <span>📄 Buka PDF</span>
-                                </a>
-                                <a href="{{ $item->pdf_url }}" download
-                                   class="inline-flex items-center gap-1.5 text-xs font-bold text-[#2B5B84] bg-[#F0F6FA] hover:bg-[#E2EEF6] border border-[#D6E6F2] px-3.5 py-1.5 rounded-full transition active:scale-95">
-                                    <span>Unduh PDF ↓</span>
-                                </a>
-                            @endif
+                        <!-- Indikator Multi-Foto (Ala Instagram Carousel) -->
+                        <div x-show="photo.photo_count > 1"
+                             class="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 bg-slate-950/65 text-white rounded-md px-1.5 py-1 flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="7" y="7" width="13" height="13" rx="2" stroke-width="2" fill="currentColor" fill-opacity="0.2"/>
+                                <path d="M4 16V6a2 2 0 0 1 2-2h10" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span class="text-[10px] font-extrabold leading-none" x-text="photo.photo_count"></span>
                         </div>
-                    @endif
-                </div>
-            @empty
-                <div class="bg-white rounded-3xl border border-[#E2EEF6] p-10 text-center space-y-2">
-                    <p class="text-sm font-extrabold text-slate-700">Belum Ada Rangkuman Kajian</p>
-                    <p class="text-xs text-slate-400">Rangkuman dan catatan faedah kajian akan tampil di sini setelah ditambahkan admin.</p>
-                </div>
-            @endforelse
+
+                        <div class="hidden sm:flex absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/30 transition-colors items-end p-2.5">
+                            <span class="text-[11px] font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity truncate"
+                                  x-text="photo.tanggal"></span>
+                        </div>
+                    </button>
+                </template>
+            </div>
+
+            <!-- Sentinel untuk Muat Bertahap saat Scroll ke Bawah -->
+            <div x-ref="scrollSentinel" class="py-4 flex flex-col items-center justify-center gap-2">
+                <template x-if="loading">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold text-[#2B5B84]">
+                        <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                        </svg>
+                        <span>Memuat foto lainnya...</span>
+                    </div>
+                </template>
+
+                <template x-if="!loading && hasMore">
+                    <button type="button" @click="loadMore()"
+                            class="text-xs font-bold text-[#2B5B84] bg-[#F0F6FA] hover:bg-[#E2EEF6] border border-[#D6E6F2] px-4 py-2 rounded-xl transition">
+                        Muat Foto Lainnya
+                    </button>
+                </template>
+            </div>
         </section>
 
     </main>
 
+    <!-- POP-UP LIGHTBOX FOTO GALERI -->
+    <div x-show="activeIndex !== null"
+         x-cloak
+         role="dialog"
+         aria-modal="true"
+         aria-label="Detail Foto Galeri Kajian"
+         class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
+         style="display: none;">
+
+        <!-- Backdrop -->
+        <div x-show="activeIndex !== null"
+             x-transition:enter="ease-out duration-200"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="ease-in duration-150"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             @click="closeModal()"
+             class="fixed inset-0 bg-slate-950/80"></div>
+
+        <!-- Modal Container -->
+        <div x-show="activeIndex !== null"
+             x-transition:enter="ease-out duration-200"
+             x-transition:enter-start="opacity-0 scale-95"
+             x-transition:enter-end="opacity-100 scale-100"
+             x-transition:leave="ease-in duration-150"
+             x-transition:leave-start="opacity-100 scale-100"
+             x-transition:leave-end="opacity-0 scale-95"
+             class="relative z-10 bg-white rounded-2xl max-w-2xl w-full overflow-hidden border border-slate-200 shadow-2xl">
+
+            <!-- Top Bar Modal -->
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <p class="text-xs font-extrabold text-slate-900 truncate" x-text="activePhoto?.lokasi || 'Dokumentasi Kajian Al Futuh'"></p>
+                    <p class="text-[11px] font-semibold text-slate-500" x-text="activePhoto?.tanggal || ''"></p>
+                </div>
+                <button type="button" @click="closeModal()"
+                        class="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 flex items-center justify-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B5B84]"
+                        aria-label="Tutup Foto">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Image Viewport with Carousel Prev/Next -->
+            <div class="relative bg-slate-950 flex items-center justify-center">
+                <img :src="activeSlideUrl"
+                     :alt="activePhoto?.caption || 'Foto Galeri Kajian'"
+                     class="max-h-[65vh] w-full object-contain">
+
+                <!-- Counter 1 / N untuk Postingan Multi-Foto -->
+                <div x-show="activeSlides.length > 1"
+                     class="absolute top-3 right-3 bg-slate-900/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">
+                    <span x-text="(slideIndex + 1) + ' / ' + activeSlides.length"></span>
+                </div>
+
+                <button type="button"
+                        x-show="activeSlides.length > 1 && slideIndex > 0"
+                        @click="prevPhoto()"
+                        class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/65 hover:bg-slate-900/90 text-white flex items-center justify-center transition"
+                        aria-label="Foto sebelumnya">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+
+                <button type="button"
+                        x-show="activeSlides.length > 1 && slideIndex < activeSlides.length - 1"
+                        @click="nextPhoto()"
+                        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/65 hover:bg-slate-900/90 text-white flex items-center justify-center transition"
+                        aria-label="Foto berikutnya">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+
+                <!-- Dots Indikator Carousel -->
+                <div x-show="activeSlides.length > 1" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5">
+                    <template x-for="(slideUrl, sIdx) in activeSlides" :key="'modal-dot-' + sIdx">
+                        <button type="button"
+                                @click="slideIndex = sIdx"
+                                :class="slideIndex === sIdx ? 'w-4 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'"
+                                class="h-1.5 rounded-full transition-all"
+                                :aria-label="'Slide ' + (sIdx + 1)"></button>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Caption -->
+            <div class="p-4 space-y-1.5 max-h-40 overflow-y-auto bg-white">
+                <p x-show="activePhoto?.caption" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line" x-text="activePhoto?.caption"></p>
+                <p x-show="!activePhoto?.caption" class="text-xs text-slate-400 italic">Tidak ada keterangan tambahan.</p>
+            </div>
+        </div>
+    </div>
+
+    <x-public-footer />
+
     <x-islami-bottom-nav />
+
+    <script>
+        function kajianGalleryPage(config) {
+            return {
+                items: config.initialItems || [],
+                hasMore: Boolean(config.hasMore),
+                nextPage: 2,
+                loading: false,
+                activeIndex: null,
+                slideIndex: 0,
+                observer: null,
+
+                get activePhoto() {
+                    if (this.activeIndex === null) return null;
+                    return this.items[this.activeIndex] || null;
+                },
+
+                get activeSlides() {
+                    if (!this.activePhoto) return [];
+                    if (Array.isArray(this.activePhoto.fotos) && this.activePhoto.fotos.length > 0) {
+                        return this.activePhoto.fotos;
+                    }
+                    return this.activePhoto.cover_url ? [this.activePhoto.cover_url] : [];
+                },
+
+                get activeSlideUrl() {
+                    return this.activeSlides[this.slideIndex] || this.activePhoto?.cover_url || '';
+                },
+
+                init() {
+                    if (this.hasMore && 'IntersectionObserver' in window && this.$refs.scrollSentinel) {
+                        this.observer = new IntersectionObserver((entries) => {
+                            entries.forEach((entry) => {
+                                if (entry.isIntersecting && this.hasMore && !this.loading) {
+                                    this.loadMore();
+                                }
+                            });
+                        }, { rootMargin: '160px' });
+                        this.observer.observe(this.$refs.scrollSentinel);
+                    }
+                },
+
+                async loadMore() {
+                    if (!this.hasMore || this.loading) return;
+                    this.loading = true;
+                    try {
+                        const res = await fetch(config.feedUrl + '?page=' + this.nextPage, {
+                            headers: { 'Accept': 'application/json' }
+                        });
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        const data = await res.json();
+                        if (Array.isArray(data.items) && data.items.length > 0) {
+                            this.items.push(...data.items);
+                        }
+                        this.hasMore = Boolean(data.has_more);
+                        if (data.next_page) {
+                            this.nextPage = data.next_page;
+                        }
+                    } catch (e) {
+                        // Silently allow manual retry button
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+
+                openModal(index) {
+                    this.activeIndex = index;
+                    this.slideIndex = 0;
+                },
+
+                closeModal() {
+                    this.activeIndex = null;
+                    this.slideIndex = 0;
+                },
+
+                prevPhoto() {
+                    if (this.slideIndex > 0) {
+                        this.slideIndex--;
+                    }
+                },
+
+                nextPhoto() {
+                    if (this.slideIndex < this.activeSlides.length - 1) {
+                        this.slideIndex++;
+                    }
+                }
+            };
+        }
+    </script>
 </body>
 </html>

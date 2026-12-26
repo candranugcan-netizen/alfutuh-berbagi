@@ -7,9 +7,6 @@
                 <span>Akuntabel &amp; Amanah</span>
             </span>
             <h1 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">Laporan Transparansi Dana</h1>
-            <p class="text-xs text-slate-500 leading-relaxed">
-                Setiap rupiah infaq, sedekah, dan zakat yang diamanahkan kepada Al Futuh (Sub Yayasan dari Yayasan Tebar Dakwah Al Islamy, izin Kemenkumham Nomor : AHU 0006697.AH.01.04) dicatat dan dilaporkan secara terbuka untuk kemaslahatan umat.
-            </p>
         </div>
 
         <!-- 3 Kartu Ringkasan Keuangan Utama -->

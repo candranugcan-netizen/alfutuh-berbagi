@@ -118,7 +118,7 @@
         @endphp
 
         <!-- DESKTOP HERO (Laptop View) -->
-        <div class="hidden md:grid md:grid-cols-12 gap-8 bg-white rounded-3xl p-8 lg:p-10 border border-slate-100 shadow-sm items-center">
+        <div class="hidden md:grid md:grid-cols-12 gap-8 bg-white rounded-3xl p-8 lg:p-10 border border-slate-200/80 shadow-[0_14px_34px_rgba(15,23,42,0.10)] items-center">
             <div class="md:col-span-6 space-y-5">
                 <div class="inline-flex items-center gap-2 bg-[#F2F7F4] text-[#155E4B] px-3.5 py-1 rounded-full text-xs font-bold border border-[#D2E6DC]">
                     <span class="w-2 h-2 rounded-full bg-[#155E4B]"></span>
@@ -134,10 +134,9 @@
                     <a href="{{ $heroDonateUrl }}" class="inline-flex items-center gap-2 bg-[#155E4B] hover:bg-[#0E4436] text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-[#155E4B]/20 transition active:scale-95">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         <span>Donasi Sekarang</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </a>
                     <a href="{{ $heroUrl }}" class="text-xs font-bold text-slate-600 hover:text-[#155E4B] px-5 py-3.5 rounded-full hover:bg-slate-50 transition border border-transparent hover:border-slate-200">
-                        Detail Program →
+                        Detail Program
                     </a>
                 </div>
             </div>
@@ -153,7 +152,7 @@
         </div>
 
         <!-- MOBILE HERO (Screen 1 View) -->
-        <div class="md:hidden bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm">
+        <div class="md:hidden bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-[0_14px_34px_rgba(15,23,42,0.10)]">
             <div class="relative h-48 sm:h-56 w-full bg-slate-100 overflow-hidden">
                 @if($featured && $featured->banner)
                     <img src="{{ asset('storage/' . $featured->banner) }}" alt="{{ $featured->nama }}" class="w-full h-full object-cover">
@@ -180,25 +179,24 @@
                     <a href="{{ $heroDonateUrl }}" class="inline-flex items-center justify-center gap-2 w-full bg-[#155E4B] hover:bg-[#0E4436] text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-lg shadow-[#155E4B]/20 active:scale-95 transition">
                         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         <span>Donasi Sekarang</span>
-                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </a>
                 </div>
             </div>
         </div>
 
         <!-- MENU UTAMA & FITUR ISLAMI (Grid 4 Kolom) -->
-        <div class="grid grid-cols-4 gap-x-2 gap-y-4 sm:gap-4 bg-white p-3.5 sm:p-4 rounded-3xl border border-slate-100 shadow-xs">
+        <div class="grid grid-cols-4 gap-x-2 gap-y-4 sm:gap-4 bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/75 shadow-[0_6px_20px_rgba(15,23,42,0.05)]">
             <!-- 1. Berbagi (Logo Al Futuh Berbagi SVG -> Menu Program) -->
             <a href="{{ route('programs.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#155E4B] group-hover:bg-[#0E4436] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs p-2.5">
-                    <img src="{{ asset('images/Al_Futuh_Berbagi.svg') }}" alt="Al Futuh Berbagi" class="w-full h-full object-contain brightness-0 invert">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EAF5EE] group-hover:bg-[#DCEEE5] border border-[#D2E6DC] flex items-center justify-center group-hover:scale-105 transition p-2">
+                    <img src="{{ asset('images/Al_Futuh_Berbagi.svg') }}" alt="Al Futuh Berbagi" class="w-full h-full object-contain">
                 </div>
                 <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Berbagi</span>
             </a>
 
             <!-- 2. Event (-> Halaman Event) -->
             <a href="{{ route('events.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#155E4B] group-hover:bg-[#0E4436] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EAF5EE] group-hover:bg-[#DCEEE5] border border-[#D2E6DC] flex items-center justify-center text-[#155E4B] group-hover:scale-105 transition">
                     <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="3" y="4" width="18" height="17" rx="2.5" stroke-width="1.8"/>
                         <path stroke-linecap="round" stroke-width="1.8" d="M8 2.5V5.5M16 2.5V5.5M3 9.5h18"/>
@@ -210,7 +208,7 @@
 
             <!-- 3. Kabar (-> Halaman Kabar Berita) -->
             <a href="{{ route('kabars.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#155E4B] group-hover:bg-[#0E4436] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EAF5EE] group-hover:bg-[#DCEEE5] border border-[#D2E6DC] flex items-center justify-center text-[#155E4B] group-hover:scale-105 transition">
                     <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
                     </svg>
@@ -220,7 +218,7 @@
 
             <!-- 4. Kajian -->
             <a href="{{ route('islami.kajian.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#2B5B84] group-hover:bg-[#1E4363] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EFF6FB] group-hover:bg-[#E2EEF6] border border-[#DCEAF5] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition">
                     <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="3" y="5" width="18" height="14" rx="2.5" stroke-width="1.8"/>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 9.5l5 2.5-5 2.5v-5z"/>
@@ -231,7 +229,7 @@
 
             <!-- 5. Al-Qur'an -->
             <a href="{{ route('islami.quran.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#2B5B84] group-hover:bg-[#1E4363] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EFF6FB] group-hover:bg-[#E2EEF6] border border-[#DCEAF5] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition">
                     <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.5c-2.5-2-6-2.5-9-2v13c3-.5 6.5 0 9 2m0-13c2.5-2 6-2.5 9-2v13c-3-.5-6.5 0-9 2m0-13v13"/>
                     </svg>
@@ -241,7 +239,7 @@
 
             <!-- 6. Hadits -->
             <a href="{{ route('islami.hadits.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#2B5B84] group-hover:bg-[#1E4363] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EFF6FB] group-hover:bg-[#E2EEF6] border border-[#DCEAF5] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition">
                     <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"/>
                     </svg>
@@ -251,22 +249,20 @@
 
             <!-- 7. Buletin -->
             <button type="button" @click="selectedFeature = 'Buletin'; comingSoonModal = true" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#2B5B84] group-hover:bg-[#1E4363] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EFF6FB] group-hover:bg-[#E2EEF6] border border-[#DCEAF5] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition">
                     <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
                     </svg>
-                    <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full leading-none">Segera</span>
                 </div>
                 <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Buletin</span>
             </button>
 
-            <!-- 11. Tanya Ustadz -->
+            <!-- 8. Tanya Ustadz -->
             <button type="button" @click="selectedFeature = 'Tanya Ustadz'; comingSoonModal = true" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#2B5B84] group-hover:bg-[#1E4363] flex items-center justify-center text-white group-hover:scale-105 transition shadow-xs">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EFF6FB] group-hover:bg-[#E2EEF6] border border-[#DCEAF5] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition">
                     <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                     </svg>
-                    <span class="absolute -top-1 -right-1 text-[8px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full leading-none">Segera</span>
                 </div>
                 <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Tanya Ustadz</span>
             </button>
@@ -307,7 +303,6 @@
                     <div class="shrink-0 self-end sm:self-center">
                         <a href="{{ route('programs.show', $operasionalProgram->slug) }}" class="inline-flex items-center justify-center gap-2 {{ $isCritical ? 'bg-rose-600 hover:bg-rose-700' : 'bg-amber-600 hover:bg-amber-700' }} text-white font-black text-xs py-2.5 px-5 rounded-full shadow-md active:scale-95 transition">
                             <span>Top Up Donasi Operasional</span>
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </a>
                     </div>
                 </div>
@@ -340,7 +335,6 @@
                     <!-- Pintasan Halaman Penuh -->
                     <a href="{{ route('programs.index') }}" class="text-xs font-bold text-[#155E4B] hover:text-[#0E4436] inline-flex items-center gap-1 bg-[#EAF5EE] px-3.5 py-1.5 rounded-full border border-[#D2E6DC] transition active:scale-95 shadow-2xs">
                         <span>Lihat Semua</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </a>
                 </div>
             </div>
@@ -471,7 +465,6 @@
                     </div>
                     <a href="{{ route('kabars.index') }}" class="text-xs font-bold text-[#155E4B] hover:text-[#0E4436] inline-flex items-center gap-1 bg-[#EAF5EE] px-3.5 py-1.5 rounded-full border border-[#D2E6DC] transition active:scale-95 shadow-2xs">
                         <span>Semua Kabar</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </a>
                 </div>
 
@@ -549,7 +542,6 @@
                     <!-- Pintasan Halaman Penuh -->
                     <a href="{{ route('programs.index') }}" class="text-xs font-bold text-[#155E4B] hover:text-[#0E4436] inline-flex items-center gap-1 bg-[#EAF5EE] px-3.5 py-1.5 rounded-full border border-[#D2E6DC] transition active:scale-95 shadow-2xs">
                         <span>Lihat Semua</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </a>
                 </div>
             </div>
@@ -679,7 +671,6 @@
                 </div>
                 <a href="{{ route('events.index') }}" class="text-xs font-bold text-[#155E4B] hover:text-[#0E4436] inline-flex items-center gap-1 bg-[#EAF5EE] px-3.5 py-1.5 rounded-full border border-[#D2E6DC] transition active:scale-95 shadow-2xs">
                     <span>Semua Event</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
             </div>
 
@@ -804,9 +795,8 @@
                         </div>
 
                         <div class="p-3 pt-0">
-                            <span class="text-[10px] font-extrabold text-[#155E4B] inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            <span class="text-[10px] font-extrabold text-[#155E4B] inline-flex items-center gap-1">
                                 <span>Baca Selengkapnya</span>
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             </span>
                         </div>
                     </a>
@@ -843,7 +833,6 @@
                         </div>
                         <a href="{{ route('donations.doa') }}" class="text-xs font-bold text-[#155E4B] hover:text-[#0E4436] inline-flex items-center gap-1 bg-[#EAF5EE] px-3.5 py-1.5 rounded-full border border-[#D2E6DC] transition active:scale-95 shadow-2xs">
                             <span>Lihat Semua</span>
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </a>
                     </div>
                 </div>

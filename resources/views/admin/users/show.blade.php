@@ -3,7 +3,6 @@
         <div class="flex items-center justify-between gap-2.5">
             <div class="min-w-0">
                 <h2 class="font-extrabold text-lg sm:text-xl text-slate-800 leading-tight truncate">Detail Pengguna</h2>
-                <p class="text-[11px] sm:text-xs text-slate-500 truncate">Profil donatur &amp; riwayat transaksi</p>
             </div>
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <a href="{{ route('admin.users.edit', $user->id) }}" class="inline-flex items-center gap-1 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-full transition shadow-xs active:scale-95">
@@ -11,7 +10,7 @@
                     <span>Edit</span>
                 </a>
                 <a href="{{ route('admin.users.index') }}" class="text-xs font-bold text-slate-600 hover:text-[#155E4B] bg-white border border-slate-200 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full transition">
-                    ← <span class="hidden sm:inline">Daftar</span>
+                    <span>Daftar</span>
                 </a>
             </div>
         </div>

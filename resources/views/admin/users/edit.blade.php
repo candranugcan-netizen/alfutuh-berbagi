@@ -3,10 +3,9 @@
         <div class="flex items-center justify-between gap-2.5">
             <div class="min-w-0">
                 <h2 class="font-extrabold text-lg sm:text-xl text-slate-800 leading-tight truncate">Edit Pengguna</h2>
-                <p class="text-[11px] sm:text-xs text-slate-500 truncate">Perbarui data profil &amp; hak akses akun</p>
             </div>
             <a href="{{ route('admin.users.show', $user->id) }}" class="shrink-0 text-xs font-bold text-slate-600 hover:text-[#155E4B] bg-white border border-slate-200 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full transition shadow-2xs">
-                ← <span class="hidden sm:inline">Kembali ke</span> Detail
+                <span class="hidden sm:inline">Kembali ke</span> Detail
             </a>
         </div>
     </x-slot>

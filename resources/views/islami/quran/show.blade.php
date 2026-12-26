@@ -360,8 +360,6 @@
     <!-- Audio Element -->
     <audio x-ref="audioPlayer" @ended="onAudioEnded()" class="hidden"></audio>
 
-    <x-islami-bottom-nav />
-
     <script>
         function quranShowApp(surahNumber) {
             return {
@@ -588,6 +586,8 @@
             };
         }
     </script>
+
+    <x-public-footer />
 
     <x-islami-bottom-nav />
 </body>

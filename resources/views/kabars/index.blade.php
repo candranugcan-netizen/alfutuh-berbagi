@@ -2,7 +2,6 @@
     <div class="space-y-6">
         <div>
             <h1 class="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">Kabar Terbaru &amp; Penyaluran</h1>
-            <p class="text-xs text-slate-500">Berita kegiatan, dokumentasi, dan bukti nyata dampak donasi Anda</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -40,7 +39,6 @@
 
                     <div class="p-4 pt-0 text-xs font-bold text-[#155E4B] inline-flex items-center gap-1">
                         <span>Baca Selengkapnya</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </div>
                 </a>
             @empty

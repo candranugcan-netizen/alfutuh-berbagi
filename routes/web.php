@@ -80,6 +80,8 @@ Route::post('/islami/khutbah/generate', [KhutbahController::class, 'generate'])-
 Route::get('/islami/kultum', [KultumController::class, 'index'])->name('islami.kultum.index');
 Route::post('/islami/kultum/generate', [KultumController::class, 'generate'])->middleware('throttle:10,1')->name('islami.kultum.generate');
 Route::get('/islami/kajian', [KajianController::class, 'index'])->name('islami.kajian.index');
+Route::get('/islami/kajian/jadwal', [KajianController::class, 'jadwal'])->name('islami.kajian.jadwal');
+Route::get('/islami/kajian/galeri', [KajianController::class, 'galleryFeed'])->name('islami.kajian.gallery');
 
 // Halaman Event Publik & Pendaftaran
 Route::get('/event', [EventController::class, 'index'])->name('events.index');
@@ -175,11 +177,14 @@ Route::middleware('auth')->group(function () {
         // Kelola Pengguna, Klasemen Donatur, Riwayat Donasi & Edit/Hapus
         Route::resource('users', AdminUserController::class)->except(['create', 'store']);
 
-        // Kelola Kajian (Jadwal, Rekaman, & Rangkuman Kajian)
+        // Kelola Kajian (Jadwal & Galeri Kajian)
         Route::get('/kajian', [AdminKajianController::class, 'index'])->name('kajian.index');
         Route::post('/kajian', [AdminKajianController::class, 'store'])->name('kajian.store');
         Route::put('/kajian/{id}', [AdminKajianController::class, 'update'])->name('kajian.update');
         Route::delete('/kajian/{id}', [AdminKajianController::class, 'destroy'])->name('kajian.destroy');
+        Route::post('/kajian/galeri', [AdminKajianController::class, 'storeGallery'])->name('kajian.gallery.store');
+        Route::put('/kajian/galeri/{id}', [AdminKajianController::class, 'updateGallery'])->name('kajian.gallery.update');
+        Route::delete('/kajian/galeri/{id}', [AdminKajianController::class, 'destroyGallery'])->name('kajian.gallery.destroy');
 
         // Kelola Event & Pendaftaran
         Route::get('/events', [AdminEventController::class, 'index'])->name('events.index');

@@ -3,11 +3,10 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <h2 class="font-extrabold text-xl text-slate-800 leading-tight">Kelola Event &amp; Pendaftaran</h2>
-                <p class="text-xs text-slate-500">Tambah event beserta poster, sponsor kajian, dan atur tombol pendaftaran peserta</p>
             </div>
             <a href="{{ route('events.index') }}" target="_blank"
                class="inline-flex items-center gap-1.5 text-xs font-bold bg-[#EAF5EE] hover:bg-[#DCEEE5] text-[#155E4B] border border-[#D2E6DC] px-4 py-2 rounded-full transition self-start sm:self-auto">
-                <span>Lihat Halaman Event →</span>
+                <span>Lihat Halaman Event</span>
             </a>
         </div>
     </x-slot>
@@ -285,8 +284,8 @@
         @endif
 
         <!-- Modal Edit Event -->
-        <div x-show="editModal" x-cloak class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs" style="display: none;">
-            <div @click.away="editModal = false" class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4 max-h-[90vh] overflow-y-auto">
+        <div x-show="editModal" x-cloak class="fixed inset-0 z-[60] overflow-y-auto flex items-start sm:items-center justify-center p-4 pb-24 sm:pb-4 bg-slate-900/60 backdrop-blur-xs" style="display: none;">
+            <div @click.away="editModal = false" class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4 max-h-[84vh] sm:max-h-[90vh] overflow-y-auto my-auto">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h4 class="font-extrabold text-sm text-slate-800">Edit Event</h4>
                     <button type="button" @click="editModal = false" class="text-slate-400 hover:text-slate-600">✕</button>

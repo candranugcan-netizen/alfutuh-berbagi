@@ -3,7 +3,6 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <h2 class="font-extrabold text-xl text-slate-800 leading-tight">Kelola Program Donasi</h2>
-                <p class="text-xs text-slate-500">Tambah, edit, dan atur status kampanye kebaikan Al Futuh</p>
             </div>
             <a href="{{ route('admin.programs.create') }}" class="inline-flex items-center gap-1.5 text-xs font-bold bg-[#155E4B] hover:bg-[#0E4436] text-white px-4 py-2 rounded-full shadow-sm transition active:scale-95">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-width="2" stroke-linecap="round"/></svg>

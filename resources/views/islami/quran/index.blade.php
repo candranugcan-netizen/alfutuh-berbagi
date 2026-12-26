@@ -51,7 +51,6 @@
                         114 Surat • 30 Juz
                     </span>
                     <h2 class="text-lg sm:text-xl font-extrabold mt-1.5">Baca Al-Qur'an &amp; Tadabbur Tafsir</h2>
-                    <p class="text-xs text-sky-100/90 mt-0.5">Lengkap dengan murottal, terjemahan Indonesia, serta tafsir Kemenag RI, Ibnu Katsir, dan As-Sa'di.</p>
                 </div>
             </div>
 
@@ -173,8 +172,6 @@
 
     </main>
 
-    <x-islami-bottom-nav />
-
     <script>
         function quranIndexApp() {
             return {
@@ -247,6 +244,8 @@
             };
         }
     </script>
+
+    <x-public-footer />
 
     <x-islami-bottom-nav />
 </body>

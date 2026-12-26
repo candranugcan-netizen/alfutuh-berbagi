@@ -4,7 +4,6 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <h1 class="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">Pilih Program Donasi</h1>
-                <p class="text-xs text-slate-500 mt-0.5">Salurkan infaq, zakat, dan sedekah untuk kemaslahatan bersama Yayasan Al Futuh</p>
             </div>
             <!-- Search Input -->
             <form action="{{ route('programs.index') }}" method="GET" class="w-full sm:w-72">

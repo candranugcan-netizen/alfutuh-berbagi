@@ -4,10 +4,9 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <h1 class="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">Doa &amp; Dukungan Donatur</h1>
-                <p class="text-xs text-slate-500 mt-0.5">Untaian doa kebaikan dari para muhsinin dan dermawan Yayasan Al Futuh</p>
             </div>
             <a href="{{ route('landing') }}" class="text-xs font-bold text-slate-600 hover:text-[#155E4B] bg-white border border-slate-200 px-4 py-2 rounded-full transition self-start sm:self-auto">
-                ← Kembali
+                Kembali
             </a>
         </div>
 

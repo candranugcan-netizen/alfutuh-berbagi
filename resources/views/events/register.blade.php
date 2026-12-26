@@ -296,7 +296,7 @@
 
                         <button type="submit"
                                 class="w-full bg-[#155E4B] hover:bg-[#0E4436] text-white font-extrabold text-xs sm:text-sm py-3 px-5 rounded-full shadow-sm transition active:scale-95">
-                            Daftar Event Sekarang →
+                            Daftar Event Sekarang
                         </button>
                     </form>
                 @endif
@@ -307,6 +307,8 @@
         </div>
 
     </main>
+
+    <x-public-footer />
 
     <x-mobile-bottom-nav />
 

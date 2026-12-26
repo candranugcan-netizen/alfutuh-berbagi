@@ -9,12 +9,12 @@
                 @if($questions->count() > 0)
                     <a href="{{ route('events.quiz', $event->slug) }}" target="_blank"
                        class="inline-flex items-center gap-1.5 text-xs font-bold bg-[#EAF5EE] hover:bg-[#DCEEE5] text-[#155E4B] border border-[#D2E6DC] px-4 py-2 rounded-full transition">
-                        <span>Lihat Halaman Quiz →</span>
+                        <span>Lihat Halaman Quiz</span>
                     </a>
                 @endif
                 <a href="{{ route('admin.events.index') }}"
                    class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-full transition">
-                    <span>← Kembali ke Event</span>
+                    <span>Kembali ke Event</span>
                 </a>
             </div>
         </div>

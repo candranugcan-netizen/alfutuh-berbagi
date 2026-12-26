@@ -220,13 +220,11 @@
             </button>
             <button type="button" @click="changePage(page + 1)" :disabled="rangeEnd >= totalFiltered"
                     class="flex-1 bg-white hover:bg-[#F0F6FA] disabled:opacity-40 border border-[#E2EEF6] rounded-2xl py-3 px-4 text-xs font-extrabold text-[#2B5B84] transition">
-                Halaman Berikutnya →
+                Halaman Berikutnya
             </button>
         </div>
 
     </main>
-
-    <x-islami-bottom-nav />
 
     <script>
         function haditsShowApp(bookInfo) {
@@ -445,6 +443,8 @@
             };
         }
     </script>
+
+    <x-public-footer />
 
     <x-islami-bottom-nav />
 </body>

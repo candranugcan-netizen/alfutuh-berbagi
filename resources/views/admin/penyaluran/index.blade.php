@@ -3,10 +3,9 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <h2 class="font-extrabold text-xl text-slate-800 leading-tight">Ambil Donasi &amp; Laporan Penyaluran</h2>
-                <p class="text-xs text-slate-500">Catat penarikan dana untuk disalurkan ke penerima manfaat beserta bukti dokumentasi</p>
             </div>
             <a href="{{ route('transparansi') }}" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-[#155E4B] bg-[#EAF5EE] border border-[#D2E6DC] px-4 py-2 rounded-full font-bold hover:bg-[#DCEEE5] transition">
-                <span>Lihat Laporan Publik →</span>
+                <span>Lihat Laporan Publik</span>
             </a>
         </div>
     </x-slot>
