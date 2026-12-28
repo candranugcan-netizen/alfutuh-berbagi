@@ -413,4 +413,36 @@ Route::get('/migrasi-aman-12345', function () {
     }
 });
 
+// Rute Migrasi Khusus Tanya Ustadz & Buletin (tanpa mengubah /migrasi-aman-12345)
+Route::get('/migrasi-tanya-buletin-12345', function () {
+    try {
+        $targets = [
+            'database/migrations/2026_12_28_000001_create_tanya_ustadz_tables.php',
+            'database/migrations/2026_12_28_000002_add_user_read_at_to_tanya_ustadz_questions_table.php',
+            'database/migrations/2026_12_28_000003_create_buletins_table.php',
+        ];
+
+        $output = "=== MIGRASI TANYA USTADZ & BULETIN ===\n\n";
+
+        foreach ($targets as $relativePath) {
+            if (!file_exists(base_path($relativePath))) {
+                $output .= "[SKIP] File tidak ditemukan: {$relativePath}\n\n";
+                continue;
+            }
+
+            Artisan::call('migrate', [
+                '--path' => $relativePath,
+            ]);
+
+            $output .= "--- {$relativePath} ---\n" . trim(Artisan::output()) . "\n\n";
+        }
+
+        $output .= "[SELESAI] Tidak ada tabel lama yang ditimpa/dihapus.";
+
+        return '<pre style="background:#0f172a; color:#10b981; padding:20px; font-family:monospace; border-radius:12px; line-height:1.6;">' . e($output) . '<br><br><a href="/" style="color:#f59e0b; font-weight:bold; text-decoration:underline;">← Kembali ke Beranda Al Futuh</a></pre>';
+    } catch (\Throwable $e) {
+        return '<pre style="background:#0f172a; color:#ef4444; padding:20px; font-family:monospace; border-radius:12px;">ERROR: ' . e($e->getMessage()) . '</pre>';
+    }
+});
+
 require __DIR__.'/auth.php';
