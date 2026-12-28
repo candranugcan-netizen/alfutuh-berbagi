@@ -34,7 +34,7 @@
                 <h1 class="text-xl md:text-2xl font-black text-slate-800 leading-snug">
                     {{ $kabar->judul }}
                 </h1>
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-2 pt-0.5">
                     <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-slate-400">
                         <span>Dipublikasikan {{ $kabar->tanggal->translatedFormat('d M Y') }}</span>
                         <span>•</span>
@@ -51,9 +51,12 @@
 
                     <button type="button"
                             @click="shareArticle()"
-                            class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#2B5B84] bg-[#F0F6FA] hover:bg-[#E2EEF6] border border-[#D6E6F2] px-3 py-1.5 rounded-full transition shrink-0">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-xs sm:text-[11px] font-bold text-[#2B5B84] bg-[#F0F6FA] hover:bg-[#E2EEF6] border border-[#D6E6F2] px-4 sm:px-3 py-2.5 sm:py-1.5 rounded-xl sm:rounded-full transition active:scale-[0.99] shrink-0">
+                        <svg x-show="!copied" class="w-4 h-4 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                        </svg>
+                        <svg x-show="copied" x-cloak class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7"/>
                         </svg>
                         <span x-text="copied ? 'Tautan Tersalin' : 'Bagikan'">Bagikan</span>
                     </button>

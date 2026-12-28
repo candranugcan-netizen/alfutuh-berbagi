@@ -471,11 +471,15 @@ Gunakan baris kosong untuk memisahkan paragraf.
                         </div>
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Ganti Cover (Opsional)</label>
-                            <input type="file" name="cover_image" accept="image/jpeg,image/png,image/webp" class="w-full text-xs rounded-xl border border-slate-200">
+                            <input type="file" name="cover_image" accept="image/jpeg,image/png,image/webp"
+                                   class="w-full text-xs text-slate-600 rounded-xl border border-slate-200 bg-white overflow-hidden file:mr-3 file:py-2 file:px-3.5 file:border-0 file:bg-[#F0F6FA] hover:file:bg-[#E2EEF6] file:text-[#2B5B84] file:font-bold file:cursor-pointer file:transition">
+                            <p class="text-[10px] text-slate-400">JPG, PNG, atau WEBP (maks. 5 MB)</p>
                         </div>
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Ganti PDF (Opsional)</label>
-                            <input type="file" name="file_pdf" accept="application/pdf" class="w-full text-xs rounded-xl border border-slate-200">
+                            <input type="file" name="file_pdf" accept="application/pdf"
+                                   class="w-full text-xs text-slate-600 rounded-xl border border-slate-200 bg-white overflow-hidden file:mr-3 file:py-2 file:px-3.5 file:border-0 file:bg-[#2B5B84] hover:file:bg-[#1E4363] file:text-white file:font-bold file:cursor-pointer file:transition">
+                            <p class="text-[10px] text-slate-400">Format PDF (maks. 20 MB)</p>
                         </div>
                         <div class="sm:col-span-2 space-y-1">
                             <label class="text-xs font-bold text-slate-700">Ringkasan</label>

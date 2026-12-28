@@ -136,11 +136,17 @@
                     Salurkan donasi terbaik melalui Al Futuh untuk kemaslahatan bersama, dakwah, pendidikan santri, dan perawatan fasilitas ibadah.
                 </p>
                 <div class="pt-2 flex items-center gap-3">
-                    <a href="{{ $heroDonateUrl }}" class="inline-flex items-center gap-2 bg-[#155E4B] hover:bg-[#0E4436] text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-[#155E4B]/20 transition active:scale-95">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        <span>Donasi Sekarang</span>
+                    <a href="{{ $heroDonateUrl }}"
+                       class="group inline-flex items-center gap-2.5 bg-[#155E4B] hover:bg-[#104C3C] text-white font-extrabold text-sm px-6 py-3 rounded-2xl border border-[#0F493A] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_6px_18px_rgba(21,94,75,0.24)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_rgba(21,94,75,0.3)] transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155E4B] focus-visible:ring-offset-2">
+                        <span class="w-7 h-7 rounded-xl bg-white/15 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </span>
+                        <span class="tracking-tight">Donasi Sekarang</span>
                     </a>
-                    <a href="{{ $heroUrl }}" class="text-xs font-bold text-slate-600 hover:text-[#155E4B] px-5 py-3.5 rounded-full hover:bg-slate-50 transition border border-transparent hover:border-slate-200">
+                    <a href="{{ $heroUrl }}"
+                       class="text-sm font-bold text-slate-700 hover:text-[#155E4B] px-5 py-3.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 transition">
                         Detail Program
                     </a>
                 </div>
@@ -181,9 +187,14 @@
                 </p>
 
                 <div class="pt-2">
-                    <a href="{{ $heroDonateUrl }}" class="inline-flex items-center justify-center gap-2 w-full bg-[#155E4B] hover:bg-[#0E4436] text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-lg shadow-[#155E4B]/20 active:scale-95 transition">
-                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        <span>Donasi Sekarang</span>
+                    <a href="{{ $heroDonateUrl }}"
+                       class="group inline-flex items-center justify-center gap-2.5 w-full bg-[#155E4B] hover:bg-[#104C3C] text-white font-extrabold text-sm px-5 py-3 rounded-2xl border border-[#0F493A] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_6px_18px_rgba(21,94,75,0.24)] active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155E4B] focus-visible:ring-offset-2">
+                        <span class="w-7 h-7 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </span>
+                        <span class="tracking-tight">Donasi Sekarang</span>
                     </a>
                 </div>
             </div>
