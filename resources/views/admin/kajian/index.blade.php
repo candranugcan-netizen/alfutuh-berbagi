@@ -244,7 +244,9 @@
                     </button>
                 </div>
 
-                <form x-show="showGalleryForm" x-cloak action="{{ route('admin.kajian.gallery.store') }}" method="POST" enctype="multipart/form-data" class="space-y-3 pt-3 border-t border-slate-100">
+                <form x-show="showGalleryForm" x-cloak action="{{ route('admin.kajian.gallery.store') }}" method="POST" enctype="multipart/form-data"
+                      data-upload-progress="true" data-max-file-mb="10" data-max-files="20"
+                      class="space-y-3 pt-3 border-t border-slate-100">
                     @csrf
                     <div class="bg-[#F8FAF8] border border-slate-200 rounded-2xl p-3.5 space-y-2">
                         <label class="block text-[11px] font-bold text-slate-700 uppercase">
@@ -257,8 +259,8 @@
                                accept="image/jpeg,image/png,image/jpg,image/webp"
                                @change="selectedFilesCount = $event.target.files ? $event.target.files.length : 0"
                                class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#EAF5EE] file:text-[#155E4B] hover:file:bg-[#DCEEE5]">
-                        <p x-show="selectedFilesCount > 0" class="text-[11px] font-bold text-[#155E4B]">
-                            <span x-text="selectedFilesCount"></span> foto dipilih (maksimal 20 foto per unggah, maks 5 MB/foto).
+                        <p class="text-[11px] text-slate-500">
+                            Maksimal 20 foto per unggah, maks 10 MB/foto (otomatis mengikuti batas server jika lebih kecil).
                         </p>
                     </div>
 
@@ -438,7 +440,9 @@
                     <button type="button" @click="editGalleryModal = false" class="text-slate-400 hover:text-slate-600">✕</button>
                 </div>
 
-                <form :action="editGalleryUrl" method="POST" enctype="multipart/form-data" class="space-y-3">
+                <form :action="editGalleryUrl" method="POST" enctype="multipart/form-data"
+                      data-upload-progress="true" data-max-file-mb="10" data-max-files="20"
+                      class="space-y-3">
                     @csrf
                     @method('PUT')
 

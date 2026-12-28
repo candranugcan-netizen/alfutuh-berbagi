@@ -366,7 +366,7 @@
              @click="closeModal()"
              class="fixed inset-0 bg-slate-950/80"></div>
 
-        <!-- Modal Container -->
+        <!-- Modal Container (Vertical 3:4 ala Instagram) -->
         <div x-show="activeIndex !== null"
              x-transition:enter="ease-out duration-200"
              x-transition:enter-start="opacity-0 scale-95"
@@ -374,10 +374,10 @@
              x-transition:leave="ease-in duration-150"
              x-transition:leave-start="opacity-100 scale-100"
              x-transition:leave-end="opacity-0 scale-95"
-             class="relative z-10 bg-white rounded-2xl max-w-2xl w-full overflow-hidden border border-slate-200 shadow-2xl">
+             class="relative z-10 bg-white rounded-2xl max-w-[420px] w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200 shadow-2xl">
 
             <!-- Top Bar Modal -->
-            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-3">
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0 bg-white">
                 <div class="min-w-0">
                     <p class="text-xs font-extrabold text-slate-900 truncate" x-text="activePhoto?.lokasi || 'Dokumentasi Kajian Al Futuh'"></p>
                     <p class="text-[11px] font-semibold text-slate-500" x-text="activePhoto?.tanggal || ''"></p>
@@ -391,40 +391,43 @@
                 </button>
             </div>
 
-            <!-- Image Viewport with Carousel Prev/Next -->
-            <div class="relative bg-slate-950 flex items-center justify-center">
+            <!-- Image Viewport 3:4 Vertical with Carousel Prev/Next -->
+            <div class="relative w-full aspect-[3/4] bg-slate-950 overflow-hidden shrink-0">
                 <img :src="activeSlideUrl"
                      :alt="activePhoto?.caption || 'Foto Galeri Kajian'"
-                     class="max-h-[65vh] w-full object-contain">
+                     class="w-full h-full object-cover object-center select-none">
 
                 <!-- Counter 1 / N untuk Postingan Multi-Foto -->
                 <div x-show="activeSlides.length > 1"
-                     class="absolute top-3 right-3 bg-slate-900/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">
+                     class="absolute top-3 right-3 z-10 bg-slate-950/70 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-full tabular-nums leading-none">
                     <span x-text="(slideIndex + 1) + ' / ' + activeSlides.length"></span>
                 </div>
 
+                <!-- Tombol Slide Sebelumnya -->
                 <button type="button"
                         x-show="activeSlides.length > 1 && slideIndex > 0"
                         @click="prevPhoto()"
-                        class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/65 hover:bg-slate-900/90 text-white flex items-center justify-center transition"
+                        class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-md flex items-center justify-center transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B5B84]"
                         aria-label="Foto sebelumnya">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg class="w-4 h-4 -translate-x-px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
 
+                <!-- Tombol Slide Berikutnya -->
                 <button type="button"
                         x-show="activeSlides.length > 1 && slideIndex < activeSlides.length - 1"
                         @click="nextPhoto()"
-                        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/65 hover:bg-slate-900/90 text-white flex items-center justify-center transition"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-md flex items-center justify-center transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B5B84]"
                         aria-label="Foto berikutnya">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg class="w-4 h-4 translate-x-px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
 
                 <!-- Dots Indikator Carousel -->
-                <div x-show="activeSlides.length > 1" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5">
+                <div x-show="activeSlides.length > 1"
+                     class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-slate-950/45 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
                     <template x-for="(slideUrl, sIdx) in activeSlides" :key="'modal-dot-' + sIdx">
                         <button type="button"
                                 @click="slideIndex = sIdx"
-                                :class="slideIndex === sIdx ? 'w-4 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'"
+                                :class="slideIndex === sIdx ? 'w-3.5 bg-white' : 'w-1.5 bg-white/55 hover:bg-white/85'"
                                 class="h-1.5 rounded-full transition-all"
                                 :aria-label="'Slide ' + (sIdx + 1)"></button>
                     </template>
@@ -432,7 +435,7 @@
             </div>
 
             <!-- Caption -->
-            <div class="p-4 space-y-1.5 max-h-40 overflow-y-auto bg-white">
+            <div class="p-4 space-y-1.5 flex-1 min-h-0 overflow-y-auto bg-white">
                 <p x-show="activePhoto?.caption" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line" x-text="activePhoto?.caption"></p>
                 <p x-show="!activePhoto?.caption" class="text-xs text-slate-400 italic">Tidak ada keterangan tambahan.</p>
             </div>

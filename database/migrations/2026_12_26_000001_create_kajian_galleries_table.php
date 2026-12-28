@@ -19,9 +19,26 @@ return new class extends Migration
                 $table->boolean('is_published')->default(true);
                 $table->timestamps();
             });
-        } elseif (!Schema::hasColumn('kajian_galleries', 'fotos')) {
+        } else {
             Schema::table('kajian_galleries', function (Blueprint $table) {
-                $table->json('fotos')->nullable()->after('foto');
+                if (!Schema::hasColumn('kajian_galleries', 'foto')) {
+                    $table->string('foto', 500)->nullable()->after('id');
+                }
+                if (!Schema::hasColumn('kajian_galleries', 'fotos')) {
+                    $table->json('fotos')->nullable();
+                }
+                if (!Schema::hasColumn('kajian_galleries', 'tanggal')) {
+                    $table->date('tanggal')->nullable();
+                }
+                if (!Schema::hasColumn('kajian_galleries', 'lokasi')) {
+                    $table->string('lokasi', 200)->nullable();
+                }
+                if (!Schema::hasColumn('kajian_galleries', 'caption')) {
+                    $table->text('caption')->nullable();
+                }
+                if (!Schema::hasColumn('kajian_galleries', 'is_published')) {
+                    $table->boolean('is_published')->default(true);
+                }
             });
         }
     }

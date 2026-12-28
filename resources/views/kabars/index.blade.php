@@ -37,8 +37,15 @@
                         </div>
                     </div>
 
-                    <div class="p-4 pt-0 text-xs font-bold text-[#155E4B] inline-flex items-center gap-1">
-                        <span>Baca Selengkapnya</span>
+                    <div class="p-4 pt-0 flex items-center justify-between gap-2 text-xs">
+                        <span class="font-bold text-[#155E4B]">Baca Selengkapnya</span>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                <circle cx="12" cy="12" r="3" stroke-width="1.8"/>
+                            </svg>
+                            <span>{{ number_format($kabar->views_count ?? 0, 0, ',', '.') }}</span>
+                        </span>
                     </div>
                 </a>
             @empty

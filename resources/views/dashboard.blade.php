@@ -200,49 +200,45 @@
             <div class="grid grid-cols-4 gap-x-2 gap-y-4 bg-white p-3.5 sm:p-4 rounded-3xl border border-slate-200/75 shadow-[0_6px_20px_rgba(15,23,42,0.05)]">
                 <!-- 1. Kelola Kajian -->
                 <a href="{{ route('admin.kajian.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EAF5EE] group-hover:bg-[#DCEEE5] border border-[#D2E6DC] flex items-center justify-center text-[#155E4B] group-hover:scale-105 transition">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EFF6FB] group-hover:bg-[#E2EEF6] border border-[#DCEAF5] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="3" y="5" width="18" height="14" rx="2.5" stroke-width="1.8"/>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 9.5l5 2.5-5 2.5v-5z"/>
                         </svg>
                     </div>
-                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Kajian</span>
+                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Kajian</span>
                 </a>
 
                 <!-- 2. Kelola Buletin -->
-                <button type="button"
-                        @click="devTitle = 'Kelola Buletin'; devDesc = 'Fitur pengelolaan buletin dakwah & artikel Islami untuk jamaah sedang dalam tahap pengembangan.'; devModal = true"
-                        class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+                <a href="{{ route('admin.buletin.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
                     <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EFF6FB] group-hover:bg-[#E2EEF6] border border-[#DCEAF5] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
                         </svg>
                     </div>
                     <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Buletin</span>
-                </button>
+                </a>
 
                 <!-- 3. Kelola Tanya Ustadz -->
-                <button type="button"
-                        @click="devTitle = 'Kelola Tanya Ustadz'; devDesc = 'Fitur pengelolaan pertanyaan jamaah dan jawaban asatidz sedang dalam tahap pengembangan.'; devModal = true"
-                        class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+                <a href="{{ route('admin.tanya-ustadz.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
                     <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EFF6FB] group-hover:bg-[#E2EEF6] border border-[#DCEAF5] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                         </svg>
                     </div>
                     <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Tanya Ustadz</span>
-                </button>
+                </a>
 
                 <!-- 4. Kelola Event -->
                 <a href="{{ route('admin.events.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EAF5EE] group-hover:bg-[#DCEEE5] border border-[#D2E6DC] flex items-center justify-center text-[#155E4B] group-hover:scale-105 transition">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EFF6FB] group-hover:bg-[#E2EEF6] border border-[#DCEAF5] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="3" y="4" width="18" height="17" rx="2.5" stroke-width="1.8"/>
                             <path stroke-linecap="round" stroke-width="1.8" d="M8 2.5V5.5M16 2.5V5.5M3 9.5h18"/>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.5 14.5l1.8 1.8 3.5-3.5"/>
                         </svg>
                     </div>
-                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Event</span>
+                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Event</span>
                 </a>
             </div>
 

@@ -1,8 +1,31 @@
 <x-app-layout>
-    <div class="max-w-2xl mx-auto space-y-6">
+    <div class="max-w-2xl mx-auto space-y-6"
+         x-data="{
+             copied: false,
+             async shareArticle() {
+                 const shareData = {
+                     title: @js($kabar->judul),
+                     text: @js($kabar->ringkasan ?: \Illuminate\Support\Str::limit(strip_tags((string) $kabar->konten), 120)),
+                     url: window.location.href
+                 };
+                 if (navigator.share) {
+                     try {
+                         await navigator.share(shareData);
+                         return;
+                     } catch (e) {
+                         if (e && e.name === 'AbortError') return;
+                     }
+                 }
+                 if (navigator.clipboard && navigator.clipboard.writeText) {
+                     await navigator.clipboard.writeText(window.location.href);
+                     this.copied = true;
+                     setTimeout(() => { this.copied = false; }, 2200);
+                 }
+             }
+         }">
         <div class="bg-white p-5 md:p-6 rounded-3xl border border-slate-100 shadow-sm space-y-4">
             <!-- Header Artikel -->
-            <div class="space-y-2">
+            <div class="space-y-2.5">
                 @if($kabar->program)
                     <a href="{{ route('programs.show', $kabar->program->slug) }}" class="inline-block text-[10px] font-bold bg-[#EAF5EE] text-[#155E4B] px-3 py-1 rounded-full border border-[#D2E6DC]">
                         Program: {{ $kabar->program->nama }}
@@ -11,9 +34,30 @@
                 <h1 class="text-xl md:text-2xl font-black text-slate-800 leading-snug">
                     {{ $kabar->judul }}
                 </h1>
-                <p class="text-[11px] text-slate-400">
-                    Dipublikasikan pada {{ $kabar->tanggal->format('d M Y') }} • Oleh <strong class="text-slate-600">{{ $kabar->penulis }}</strong>
-                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-slate-400">
+                        <span>Dipublikasikan {{ $kabar->tanggal->translatedFormat('d M Y') }}</span>
+                        <span>•</span>
+                        <span>Oleh <strong class="text-slate-600">{{ $kabar->penulis }}</strong></span>
+                        <span>•</span>
+                        <span class="inline-flex items-center gap-1 font-semibold text-slate-500">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                <circle cx="12" cy="12" r="3" stroke-width="1.8"/>
+                            </svg>
+                            <span>{{ number_format($kabar->views_count ?? 0, 0, ',', '.') }} dibaca</span>
+                        </span>
+                    </div>
+
+                    <button type="button"
+                            @click="shareArticle()"
+                            class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#2B5B84] bg-[#F0F6FA] hover:bg-[#E2EEF6] border border-[#D6E6F2] px-3 py-1.5 rounded-full transition shrink-0">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                        </svg>
+                        <span x-text="copied ? 'Tautan Tersalin' : 'Bagikan'">Bagikan</span>
+                    </button>
+                </div>
             </div>
 
             <!-- Foto Utama -->

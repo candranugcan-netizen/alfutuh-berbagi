@@ -58,6 +58,7 @@
                 </a>
 
                 @auth
+                    <x-tanya-ustadz-notif-bell />
                     @if(Auth::user()->isAdmin())
                         <a href="{{ route('dashboard') }}" class="text-xs font-bold bg-[#EAF5EE] text-[#155E4B] px-3.5 py-2 rounded-full border border-[#D2E6DC] hover:bg-[#DCEEE5] transition">
                             Admin
@@ -74,13 +75,16 @@
                 @endauth
             </div>
 
-            <!-- Mobile Hamburger Menu Button -->
-            <button @click="mobileMenu = !mobileMenu" class="md:hidden p-2 text-slate-700 hover:text-[#155E4B] rounded-xl focus:outline-none" aria-label="Menu">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path x-show="!mobileMenu" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                    <path x-show="mobileMenu" style="display: none;" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
-            </button>
+            <!-- Mobile Right Actions: Notif Tanya Ustadz + Hamburger Menu -->
+            <div class="md:hidden flex items-center gap-1.5">
+                <x-tanya-ustadz-notif-bell />
+                <button @click="mobileMenu = !mobileMenu" class="p-2 text-slate-700 hover:text-[#155E4B] rounded-xl focus:outline-none" aria-label="Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path x-show="!mobileMenu" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        <path x-show="mobileMenu" style="display: none;" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
         </div>
 
         <!-- Mobile Drawer Navigation Dropdown -->
@@ -92,6 +96,7 @@
             <a href="{{ route('kabars.index') }}" class="block px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-50">Kabar Terbaru</a>
             <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
                 @auth
+                    <x-tanya-ustadz-notif-bell />
                     @if(Auth::user()->isAdmin())
                         <a href="{{ route('dashboard') }}" class="text-xs font-bold bg-[#155E4B] text-white px-4 py-2 rounded-full">Dashboard Admin</a>
                     @else
@@ -188,32 +193,32 @@
         <div class="grid grid-cols-4 gap-x-2 gap-y-4 sm:gap-4 bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/75 shadow-[0_6px_20px_rgba(15,23,42,0.05)]">
             <!-- 1. Berbagi (Logo Al Futuh Berbagi SVG -> Menu Program) -->
             <a href="{{ route('programs.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EAF5EE] group-hover:bg-[#DCEEE5] border border-[#D2E6DC] flex items-center justify-center group-hover:scale-105 transition p-2">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EFF6FB] group-hover:bg-[#E2EEF6] border border-[#DCEAF5] flex items-center justify-center group-hover:scale-105 transition p-2">
                     <img src="{{ asset('images/Al_Futuh_Berbagi.svg') }}" alt="Al Futuh Berbagi" class="w-full h-full object-contain">
                 </div>
-                <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Berbagi</span>
+                <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Berbagi</span>
             </a>
 
             <!-- 2. Event (-> Halaman Event) -->
             <a href="{{ route('events.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EAF5EE] group-hover:bg-[#DCEEE5] border border-[#D2E6DC] flex items-center justify-center text-[#155E4B] group-hover:scale-105 transition">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EFF6FB] group-hover:bg-[#E2EEF6] border border-[#DCEAF5] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition">
                     <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="3" y="4" width="18" height="17" rx="2.5" stroke-width="1.8"/>
                         <path stroke-linecap="round" stroke-width="1.8" d="M8 2.5V5.5M16 2.5V5.5M3 9.5h18"/>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.5 14.5l1.8 1.8 3.5-3.5"/>
                     </svg>
                 </div>
-                <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Event</span>
+                <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Event</span>
             </a>
 
             <!-- 3. Kabar (-> Halaman Kabar Berita) -->
             <a href="{{ route('kabars.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EAF5EE] group-hover:bg-[#DCEEE5] border border-[#D2E6DC] flex items-center justify-center text-[#155E4B] group-hover:scale-105 transition">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EFF6FB] group-hover:bg-[#E2EEF6] border border-[#DCEAF5] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition">
                     <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
                     </svg>
                 </div>
-                <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#155E4B] leading-tight">Kabar</span>
+                <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Kabar</span>
             </a>
 
             <!-- 4. Kajian -->
@@ -248,24 +253,24 @@
             </a>
 
             <!-- 7. Buletin -->
-            <button type="button" @click="selectedFeature = 'Buletin'; comingSoonModal = true" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+            <a href="{{ route('islami.buletin.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
                 <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EFF6FB] group-hover:bg-[#E2EEF6] border border-[#DCEAF5] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition">
                     <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
                     </svg>
                 </div>
                 <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Buletin</span>
-            </button>
+            </a>
 
             <!-- 8. Tanya Ustadz -->
-            <button type="button" @click="selectedFeature = 'Tanya Ustadz'; comingSoonModal = true" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
+            <a href="{{ route('islami.tanya-ustadz.index') }}" class="group flex flex-col items-center text-center gap-1.5 transition active:scale-95">
                 <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EFF6FB] group-hover:bg-[#E2EEF6] border border-[#DCEAF5] flex items-center justify-center text-[#2B5B84] group-hover:scale-105 transition">
                     <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                     </svg>
                 </div>
                 <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 group-hover:text-[#2B5B84] leading-tight">Tanya Ustadz</span>
-            </button>
+            </a>
         </div>
 
         <!-- NOTIFIKASI KHUSUS: SISA DONASI OPERASIONAL UMUM MENIPIS -->
@@ -468,7 +473,7 @@
                     </a>
                 </div>
 
-                <div class="relative rounded-3xl overflow-hidden border border-slate-100 shadow-sm bg-slate-900 aspect-[16/9] sm:aspect-[21/9]">
+                <div class="relative rounded-3xl overflow-hidden border border-slate-100 shadow-sm bg-slate-900 aspect-[4/3] sm:aspect-[16/9]">
                     <template x-for="(slide, idx) in slides" :key="idx">
                         <a :href="'{{ url('/kabar') }}/' + slide.slug"
                            x-show="active === idx"
@@ -724,8 +729,12 @@
                     @endif
                 </div>
             @else
-                <div class="bg-white rounded-3xl border border-slate-100 p-6 text-center">
-                    <p class="text-xs text-slate-500">Belum ada event yang dipublikasikan.</p>
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 text-center space-y-3">
+                    <p class="text-xs sm:text-sm font-bold text-slate-600">Belum ada event yang akan datang saat ini.</p>
+                    <a href="{{ route('events.index') }}"
+                       class="inline-flex items-center justify-center bg-[#155E4B] hover:bg-[#0E4436] text-white font-bold text-xs px-5 py-2.5 rounded-full transition active:scale-95">
+                        Tampilkan Semua Event
+                    </a>
                 </div>
             @endif
         </div>

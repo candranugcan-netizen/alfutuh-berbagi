@@ -12,7 +12,9 @@
 
     <div class="max-w-2xl mx-auto">
         <div class="bg-white p-6 sm:p-7 rounded-3xl border border-slate-100 shadow-sm space-y-4">
-            <form action="{{ route('admin.kabar.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+            <form action="{{ route('admin.kabar.store') }}" method="POST" enctype="multipart/form-data"
+                  data-upload-progress="true" data-max-file-mb="3" data-max-files="3"
+                  class="space-y-4">
                 @csrf
 
                 <div>

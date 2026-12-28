@@ -41,7 +41,7 @@ class LandingController extends Controller
             ->take(3)
             ->get();
 
-        // 3. Event terbaru untuk slideshow beranda (maksimal 3 mendatang dan 3 selesai)
+        // 3. Event yang akan datang saja untuk slideshow beranda
         $homeEvents = collect();
         if (Schema::hasTable('events')) {
             $today = now()->toDateString();
@@ -53,15 +53,7 @@ class LandingController extends Controller
                 ->orderByRaw('CASE WHEN tanggal IS NULL THEN 1 ELSE 0 END')
                 ->orderBy('tanggal')
                 ->latest('id')
-                ->take(3)
-                ->get();
-
-            $pastEvents = Event::where('is_published', true)
-                ->whereNotNull('tanggal')
-                ->whereDate('tanggal', '<', $today)
-                ->orderByDesc('tanggal')
-                ->latest('id')
-                ->take(3)
+                ->take(5)
                 ->get();
 
             $homeEvents = $upcomingEvents->map(function (Event $event) {
@@ -74,17 +66,7 @@ class LandingController extends Controller
                     'lokasi' => $event->lokasi ?: ($event->pemateri ?: 'Yayasan Al Futuh'),
                     'status' => 'Akan Datang',
                 ];
-            })->concat($pastEvents->map(function (Event $event) {
-                return [
-                    'slug' => $event->slug,
-                    'url' => route('events.show', $event->slug),
-                    'judul' => $event->judul,
-                    'poster' => $event->poster_url,
-                    'tanggal' => $event->tanggal->translatedFormat('d M Y'),
-                    'lokasi' => $event->lokasi ?: ($event->pemateri ?: 'Yayasan Al Futuh'),
-                    'status' => 'Sudah Selesai',
-                ];
-            }))->values();
+            })->values();
         }
 
         // 2. Semua Program untuk Grid Menu & List Program
@@ -114,20 +96,19 @@ class LandingController extends Controller
 
         $kabars = $latestFiveKabars->take(4);
 
-        $kabarPhotos = $latestFiveKabars->flatMap(function ($kabar) {
-            $photos = [];
-            foreach (['foto', 'foto_2', 'foto_3'] as $col) {
-                if (!empty($kabar->{$col})) {
-                    $photos[] = [
-                        'url' => asset('storage/' . $kabar->{$col}),
-                        'judul' => $kabar->judul,
-                        'slug' => $kabar->slug,
-                        'tanggal' => $kabar->tanggal ? $kabar->tanggal->format('d M Y') : '',
-                    ];
-                }
+        $kabarPhotos = $latestFiveKabars->map(function ($kabar) {
+            $cover = $kabar->foto ?: ($kabar->foto_2 ?: $kabar->foto_3);
+            if (empty($cover)) {
+                return null;
             }
-            return $photos;
-        })->values();
+
+            return [
+                'url' => asset('storage/' . $cover),
+                'judul' => $kabar->judul,
+                'slug' => $kabar->slug,
+                'tanggal' => $kabar->tanggal ? $kabar->tanggal->translatedFormat('d M Y') : '',
+            ];
+        })->filter()->values();
 
         // 4. Ringkasan Transparansi Donasi & Kas
         $totalDonasiMasuk = Donation::where('status', 'verified')->sum('nominal');
@@ -273,9 +254,18 @@ class LandingController extends Controller
     /**
      * Detail Kabar Berita
      */
-    public function kabarDetail($slug)
+    public function kabarDetail(Request $request, $slug)
     {
         $kabar = Kabar::with('program')->where('slug', $slug)->firstOrFail();
+
+        if (Schema::hasColumn('kabars', 'views_count')) {
+            $sessionKey = 'kabar_viewed_' . $kabar->id;
+            if (!$request->session()->has($sessionKey)) {
+                $kabar->increment('views_count');
+                $request->session()->put($sessionKey, true);
+            }
+        }
+
         $otherKabars = Kabar::where('id', '!=', $kabar->id)
             ->where('is_published', true)
             ->latest('tanggal')
