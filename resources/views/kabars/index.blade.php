@@ -2,7 +2,6 @@
     <div class="space-y-6">
         <div>
             <h1 class="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">Kabar Terbaru &amp; Penyaluran</h1>
-            <p class="text-xs text-slate-500">Berita kegiatan, dokumentasi, dan bukti nyata dampak donasi Anda</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

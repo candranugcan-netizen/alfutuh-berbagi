@@ -3,24 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kajian;
+use App\Models\KajianGallery;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
 
 class KajianController extends Controller
 {
     /**
-     * Halaman Publik Kajian (Jadwal, Rekaman, & Rangkuman Kajian)
+     * Halaman Publik Kajian (Jadwal Kajian & Galeri Kajian)
      */
     public function index(Request $request)
     {
-        $activeTab = in_array($request->query('tab'), ['jadwal', 'rekaman', 'rangkuman'], true)
+        $activeTab = in_array($request->query('tab'), ['jadwal', 'galeri'], true)
             ? $request->query('tab')
             : 'jadwal';
 
         if (!Schema::hasTable('kajians')) {
             $jadwalKajians = collect();
-            $rekamanKajians = collect();
-            $rangkumanKajians = collect();
         } else {
             $jadwalKajians = Kajian::where('is_published', true)
                 ->where('jenis', 'jadwal')
@@ -28,16 +27,16 @@ class KajianController extends Controller
                 ->orderBy('tanggal')
                 ->latest('id')
                 ->get();
+        }
 
-            $rekamanKajians = Kajian::where('is_published', true)
-                ->where('jenis', 'rekaman')
-                ->orderByDesc('tanggal')
-                ->latest('id')
-                ->get();
-
-            $rangkumanKajians = Kajian::where('is_published', true)
-                ->where('jenis', 'rangkuman')
-                ->orderByDesc('tanggal')
+        if (!Schema::hasTable('kajian_galleries') || !Schema::hasTable('kajian_gallery_photos')) {
+            $galeriKajians = collect();
+        } else {
+            $galeriKajians = KajianGallery::with('photos')
+                ->where('is_published', true)
+                ->has('photos')
+                ->orderByRaw('CASE WHEN foto_at IS NULL THEN 1 ELSE 0 END')
+                ->orderByDesc('foto_at')
                 ->latest('id')
                 ->get();
         }
@@ -45,8 +44,7 @@ class KajianController extends Controller
         return view('islami.kajian', compact(
             'activeTab',
             'jadwalKajians',
-            'rekamanKajians',
-            'rangkumanKajians'
+            'galeriKajians'
         ));
     }
 }

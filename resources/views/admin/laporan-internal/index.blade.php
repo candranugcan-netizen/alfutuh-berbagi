@@ -8,7 +8,6 @@
                     </span>
                     <h2 class="font-extrabold text-lg sm:text-xl text-slate-800 leading-tight">Laporan Keuangan Internal Operasional</h2>
                 </div>
-                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Lacak alokasi donasi operasional umum untuk program &amp; dakwah yayasan</p>
             </div>
 
             <!-- Tombol Ekspor PDF & Excel (Responsive Mobile & Desktop) -->

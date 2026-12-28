@@ -40,7 +40,6 @@
                 </a>
                 <div class="min-w-0">
                     <h1 class="font-extrabold text-base sm:text-lg text-[#2B5B84] leading-none truncate">Generator Khutbah Jumat</h1>
-                    <p class="text-[10px] font-bold text-slate-400 mt-0.5 truncate">Al-Qur'an, Hadits Shahih &amp; Manhaj Salaf</p>
                 </div>
             </div>
 

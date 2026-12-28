@@ -51,7 +51,6 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <h2 class="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">Event &amp; Kegiatan</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Ikuti berbagai agenda dakwah, kajian akbar, dan kegiatan sosial Yayasan Al Futuh</p>
             </div>
             <form action="{{ route('events.index') }}" method="GET" class="w-full sm:w-72">
                 <div class="relative">

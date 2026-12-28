@@ -31,7 +31,6 @@
                 </a>
                 <div class="min-w-0">
                     <h1 class="font-extrabold text-base sm:text-lg text-[#2B5B84] leading-none truncate">Kalkulator Zakat</h1>
-                    <p class="text-[10px] font-bold text-slate-400 mt-0.5 truncate">Standar Nishab 85g Emas / 595g Perak</p>
                 </div>
             </div>
 

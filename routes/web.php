@@ -175,11 +175,14 @@ Route::middleware('auth')->group(function () {
         // Kelola Pengguna, Klasemen Donatur, Riwayat Donasi & Edit/Hapus
         Route::resource('users', AdminUserController::class)->except(['create', 'store']);
 
-        // Kelola Kajian (Jadwal, Rekaman, & Rangkuman Kajian)
+        // Kelola Kajian (Jadwal & Galeri Kajian)
         Route::get('/kajian', [AdminKajianController::class, 'index'])->name('kajian.index');
         Route::post('/kajian', [AdminKajianController::class, 'store'])->name('kajian.store');
         Route::put('/kajian/{id}', [AdminKajianController::class, 'update'])->name('kajian.update');
         Route::delete('/kajian/{id}', [AdminKajianController::class, 'destroy'])->name('kajian.destroy');
+        Route::post('/kajian/galeri', [AdminKajianController::class, 'storeGallery'])->name('kajian.galeri.store');
+        Route::put('/kajian/galeri/{id}', [AdminKajianController::class, 'updateGallery'])->name('kajian.galeri.update');
+        Route::delete('/kajian/galeri/{id}', [AdminKajianController::class, 'destroyGallery'])->name('kajian.galeri.destroy');
 
         // Kelola Event & Pendaftaran
         Route::get('/events', [AdminEventController::class, 'index'])->name('events.index');

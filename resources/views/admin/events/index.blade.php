@@ -3,7 +3,6 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <h2 class="font-extrabold text-xl text-slate-800 leading-tight">Kelola Event &amp; Pendaftaran</h2>
-                <p class="text-xs text-slate-500">Tambah event beserta poster, sponsor kajian, dan atur tombol pendaftaran peserta</p>
             </div>
             <a href="{{ route('events.index') }}" target="_blank"
                class="inline-flex items-center gap-1.5 text-xs font-bold bg-[#EAF5EE] hover:bg-[#DCEEE5] text-[#155E4B] border border-[#D2E6DC] px-4 py-2 rounded-full transition self-start sm:self-auto">
