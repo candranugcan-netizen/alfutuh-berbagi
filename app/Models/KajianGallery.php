@@ -16,12 +16,16 @@ class KajianGallery extends Model
         'lokasi',
         'caption',
         'is_published',
+        'likes_count',
+        'views_count',
     ];
 
     protected $casts = [
         'fotos' => 'array',
         'tanggal' => 'date',
         'is_published' => 'boolean',
+        'likes_count' => 'integer',
+        'views_count' => 'integer',
     ];
 
     public function getFotoUrlAttribute(): string

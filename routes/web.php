@@ -14,6 +14,7 @@ use App\Http\Controllers\KajianController;
 use App\Http\Controllers\BuletinController;
 use App\Http\Controllers\TanyaUstadzController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Admin\AdminEventController;
 use App\Http\Controllers\Admin\AdminEventQuizController;
 use App\Http\Controllers\DonationController;
@@ -40,6 +41,9 @@ use Illuminate\Support\Facades\Route;
 | Public Routes (Donatur & Tamu / Guest)
 |--------------------------------------------------------------------------
 */
+// Sitemap XML Dinamis (https://alfutuh.my.id/sitemap.xml)
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+
 // Welcome Screen (Halaman Awalan Masuk Website -> Redirect ke /beranda)
 Route::view('/', 'welcome-screen')->name('welcome');
 
@@ -86,6 +90,8 @@ Route::post('/islami/kultum/generate', [KultumController::class, 'generate'])->m
 Route::get('/islami/kajian', [KajianController::class, 'index'])->name('islami.kajian.index');
 Route::get('/islami/kajian/jadwal', [KajianController::class, 'jadwal'])->name('islami.kajian.jadwal');
 Route::get('/islami/kajian/galeri', [KajianController::class, 'galleryFeed'])->name('islami.kajian.gallery');
+Route::post('/islami/kajian/galeri/{id}/view', [KajianController::class, 'incrementGalleryView'])->whereNumber('id')->middleware('throttle:60,1')->name('islami.kajian.gallery.view');
+Route::post('/islami/kajian/galeri/{id}/like', [KajianController::class, 'toggleGalleryLike'])->whereNumber('id')->middleware('throttle:60,1')->name('islami.kajian.gallery.like');
 
 // Tanya Ustadz (Publik: lihat & cari; Terdaftar: ajukan pertanyaan & pantau status)
 Route::get('/islami/tanya-ustadz', [TanyaUstadzController::class, 'index'])->name('islami.tanya-ustadz.index');

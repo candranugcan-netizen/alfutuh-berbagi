@@ -107,9 +107,73 @@ class KajianController extends Controller
         ]);
     }
 
+    /**
+     * Catat penambahan jumlah tayangan (view) pada satu postingan galeri (1x per sesi).
+     */
+    public function incrementGalleryView(Request $request, int $id)
+    {
+        if (!Schema::hasTable('kajian_galleries') || !Schema::hasColumn('kajian_galleries', 'views_count')) {
+            return response()->json(['views_count' => 0]);
+        }
+
+        $item = KajianGallery::where('is_published', true)->findOrFail($id);
+
+        $viewedIds = $request->session()->get('kajian_gallery_views', []);
+        if (!in_array($item->id, $viewedIds, true)) {
+            $item->increment('views_count');
+            $viewedIds[] = $item->id;
+            $request->session()->put('kajian_gallery_views', $viewedIds);
+            $item->refresh();
+        }
+
+        return response()->json([
+            'id' => $item->id,
+            'views_count' => (int) $item->views_count,
+        ]);
+    }
+
+    /**
+     * Toggle suka (love/like) pada satu postingan galeri.
+     */
+    public function toggleGalleryLike(Request $request, int $id)
+    {
+        if (!Schema::hasTable('kajian_galleries') || !Schema::hasColumn('kajian_galleries', 'likes_count')) {
+            return response()->json(['liked' => false, 'likes_count' => 0]);
+        }
+
+        $item = KajianGallery::where('is_published', true)->findOrFail($id);
+
+        $likedIds = $request->session()->get('kajian_gallery_likes', []);
+        $isLiked = in_array($item->id, $likedIds, true);
+
+        if ($isLiked) {
+            if ((int) $item->likes_count > 0) {
+                $item->decrement('likes_count');
+            }
+            $likedIds = array_values(array_diff($likedIds, [$item->id]));
+            $newLiked = false;
+        } else {
+            $item->increment('likes_count');
+            $likedIds[] = $item->id;
+            $newLiked = true;
+        }
+
+        $request->session()->put('kajian_gallery_likes', $likedIds);
+        $item->refresh();
+
+        return response()->json([
+            'id' => $item->id,
+            'liked' => $newLiked,
+            'likes_count' => (int) $item->likes_count,
+        ]);
+    }
+
     private function formatGalleryItem(KajianGallery $item): array
     {
         $fotos = $item->all_foto_urls;
+        $hasLikesCol = Schema::hasColumn('kajian_galleries', 'likes_count');
+        $hasViewsCol = Schema::hasColumn('kajian_galleries', 'views_count');
+        $likedIds = session()->get('kajian_gallery_likes', []);
 
         return [
             'id' => $item->id,
@@ -117,8 +181,12 @@ class KajianController extends Controller
             'fotos' => $fotos,
             'photo_count' => count($fotos),
             'tanggal' => $item->tanggal ? $item->tanggal->translatedFormat('d M Y') : '',
+            'tahun' => $item->tanggal ? (string) $item->tanggal->year : 'Lainnya',
             'lokasi' => $item->lokasi ?: '',
             'caption' => $item->caption ?: '',
+            'likes_count' => $hasLikesCol ? (int) $item->likes_count : 0,
+            'views_count' => $hasViewsCol ? (int) $item->views_count : 0,
+            'liked' => in_array($item->id, $likedIds, true),
         ];
     }
 }
