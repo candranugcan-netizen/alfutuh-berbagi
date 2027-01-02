@@ -11,7 +11,10 @@ use App\Http\Controllers\ZakatController;
 use App\Http\Controllers\KhutbahController;
 use App\Http\Controllers\KultumController;
 use App\Http\Controllers\KajianController;
+use App\Http\Controllers\BuletinController;
+use App\Http\Controllers\TanyaUstadzController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Admin\AdminEventController;
 use App\Http\Controllers\Admin\AdminEventQuizController;
 use App\Http\Controllers\DonationController;
@@ -21,6 +24,8 @@ use App\Http\Controllers\Admin\AdminProgramController;
 use App\Http\Controllers\Admin\AdminKabarController;
 use App\Http\Controllers\Admin\AdminBankController;
 use App\Http\Controllers\Admin\AdminKajianController;
+use App\Http\Controllers\Admin\AdminBuletinController;
+use App\Http\Controllers\Admin\AdminTanyaUstadzController;
 use App\Http\Controllers\Admin\LaporanInternalController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Models\Keuangan;
@@ -36,6 +41,9 @@ use Illuminate\Support\Facades\Route;
 | Public Routes (Donatur & Tamu / Guest)
 |--------------------------------------------------------------------------
 */
+// Sitemap XML Dinamis (https://alfutuh.my.id/sitemap.xml)
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+
 // Welcome Screen (Halaman Awalan Masuk Website -> Redirect ke /beranda)
 Route::view('/', 'welcome-screen')->name('welcome');
 
@@ -82,6 +90,24 @@ Route::post('/islami/kultum/generate', [KultumController::class, 'generate'])->m
 Route::get('/islami/kajian', [KajianController::class, 'index'])->name('islami.kajian.index');
 Route::get('/islami/kajian/jadwal', [KajianController::class, 'jadwal'])->name('islami.kajian.jadwal');
 Route::get('/islami/kajian/galeri', [KajianController::class, 'galleryFeed'])->name('islami.kajian.gallery');
+Route::post('/islami/kajian/galeri/{id}/view', [KajianController::class, 'incrementGalleryView'])->whereNumber('id')->middleware('throttle:60,1')->name('islami.kajian.gallery.view');
+Route::post('/islami/kajian/galeri/{id}/like', [KajianController::class, 'toggleGalleryLike'])->whereNumber('id')->middleware('throttle:60,1')->name('islami.kajian.gallery.like');
+
+// Tanya Ustadz (Publik: lihat & cari; Terdaftar: ajukan pertanyaan & pantau status)
+Route::get('/islami/tanya-ustadz', [TanyaUstadzController::class, 'index'])->name('islami.tanya-ustadz.index');
+Route::get('/islami/tanya-ustadz/ajukan', [TanyaUstadzController::class, 'create'])->name('islami.tanya-ustadz.create');
+Route::get('/islami/tanya-ustadz/serupa', [TanyaUstadzController::class, 'similar'])->middleware('throttle:60,1')->name('islami.tanya-ustadz.similar');
+Route::middleware('auth')->group(function () {
+    Route::post('/islami/tanya-ustadz', [TanyaUstadzController::class, 'store'])->middleware('throttle:10,1')->name('islami.tanya-ustadz.store');
+    Route::get('/islami/tanya-ustadz/pertanyaan-saya', [TanyaUstadzController::class, 'myQuestions'])->name('islami.tanya-ustadz.my-questions');
+    Route::post('/islami/tanya-ustadz/notifikasi/baca', [TanyaUstadzController::class, 'markNotificationsRead'])->name('islami.tanya-ustadz.notifications.read');
+});
+Route::get('/islami/tanya-ustadz/{slug}', [TanyaUstadzController::class, 'show'])->name('islami.tanya-ustadz.show');
+
+// Buletin Al Futuh (Rak Biblio Pekanan/Bulanan, Mode Baca & Download PDF Langsung)
+Route::get('/islami/buletin', [BuletinController::class, 'index'])->name('islami.buletin.index');
+Route::get('/islami/buletin/{slug}/download', [BuletinController::class, 'download'])->name('islami.buletin.download');
+Route::get('/islami/buletin/{slug}', [BuletinController::class, 'show'])->name('islami.buletin.show');
 
 // Halaman Event Publik & Pendaftaran
 Route::get('/event', [EventController::class, 'index'])->name('events.index');
@@ -185,6 +211,23 @@ Route::middleware('auth')->group(function () {
         Route::post('/kajian/galeri', [AdminKajianController::class, 'storeGallery'])->name('kajian.gallery.store');
         Route::put('/kajian/galeri/{id}', [AdminKajianController::class, 'updateGallery'])->name('kajian.gallery.update');
         Route::delete('/kajian/galeri/{id}', [AdminKajianController::class, 'destroyGallery'])->name('kajian.gallery.destroy');
+
+        // Kelola Tanya Ustadz (Kurasi, Jawaban Ustadz & Kategori)
+        Route::get('/tanya-ustadz', [AdminTanyaUstadzController::class, 'index'])->name('tanya-ustadz.index');
+        Route::put('/tanya-ustadz/{id}', [AdminTanyaUstadzController::class, 'update'])->name('tanya-ustadz.update');
+        Route::delete('/tanya-ustadz/{id}', [AdminTanyaUstadzController::class, 'destroy'])->name('tanya-ustadz.destroy');
+        Route::post('/tanya-ustadz/kategori', [AdminTanyaUstadzController::class, 'storeCategory'])->name('tanya-ustadz.categories.store');
+        Route::delete('/tanya-ustadz/kategori/{id}', [AdminTanyaUstadzController::class, 'destroyCategory'])->name('tanya-ustadz.categories.destroy');
+
+        // Kelola Buletin (Upload PDF Manual & Generate Template PDF)
+        Route::get('/buletin', [AdminBuletinController::class, 'index'])->name('buletin.index');
+        Route::get('/buletin/preview-edisi', [AdminBuletinController::class, 'previewEdition'])->name('buletin.preview-edition');
+        Route::post('/buletin/upload', [AdminBuletinController::class, 'storeUpload'])->name('buletin.upload.store');
+        Route::post('/buletin/template', [AdminBuletinController::class, 'storeTemplate'])->name('buletin.template.store');
+        Route::post('/buletin/template/download', [AdminBuletinController::class, 'downloadTemplatePreview'])->name('buletin.template.download');
+        Route::get('/buletin/{id}/download', [AdminBuletinController::class, 'download'])->name('buletin.download');
+        Route::put('/buletin/{id}', [AdminBuletinController::class, 'update'])->name('buletin.update');
+        Route::delete('/buletin/{id}', [AdminBuletinController::class, 'destroy'])->name('buletin.destroy');
 
         // Kelola Event & Pendaftaran
         Route::get('/events', [AdminEventController::class, 'index'])->name('events.index');
@@ -371,6 +414,38 @@ Route::get('/migrasi-aman-12345', function () {
         }
 
         return '<pre style="background:#0f172a; color:#10b981; padding:20px; font-family:monospace; border-radius:12px;">' . e($output) . '<br><a href="/" style="color:#f59e0b; font-weight:bold; text-decoration:underline;">← Kembali ke Beranda Donasi Al Futuh</a></pre>';
+    } catch (\Throwable $e) {
+        return '<pre style="background:#0f172a; color:#ef4444; padding:20px; font-family:monospace; border-radius:12px;">ERROR: ' . e($e->getMessage()) . '</pre>';
+    }
+});
+
+// Rute Migrasi Khusus Tanya Ustadz & Buletin (tanpa mengubah /migrasi-aman-12345)
+Route::get('/migrasi-tanya-buletin-12345', function () {
+    try {
+        $targets = [
+            'database/migrations/2026_12_28_000001_create_tanya_ustadz_tables.php',
+            'database/migrations/2026_12_28_000002_add_user_read_at_to_tanya_ustadz_questions_table.php',
+            'database/migrations/2026_12_28_000003_create_buletins_table.php',
+        ];
+
+        $output = "=== MIGRASI TANYA USTADZ & BULETIN ===\n\n";
+
+        foreach ($targets as $relativePath) {
+            if (!file_exists(base_path($relativePath))) {
+                $output .= "[SKIP] File tidak ditemukan: {$relativePath}\n\n";
+                continue;
+            }
+
+            Artisan::call('migrate', [
+                '--path' => $relativePath,
+            ]);
+
+            $output .= "--- {$relativePath} ---\n" . trim(Artisan::output()) . "\n\n";
+        }
+
+        $output .= "[SELESAI] Tidak ada tabel lama yang ditimpa/dihapus.";
+
+        return '<pre style="background:#0f172a; color:#10b981; padding:20px; font-family:monospace; border-radius:12px; line-height:1.6;">' . e($output) . '<br><br><a href="/" style="color:#f59e0b; font-weight:bold; text-decoration:underline;">← Kembali ke Beranda Al Futuh</a></pre>';
     } catch (\Throwable $e) {
         return '<pre style="background:#0f172a; color:#ef4444; padding:20px; font-family:monospace; border-radius:12px;">ERROR: ' . e($e->getMessage()) . '</pre>';
     }

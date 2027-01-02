@@ -280,6 +280,287 @@
             });
         </script>
 
+        @php
+            $parseIniMb = function (string $val): float {
+                $val = trim($val);
+                if ($val === '' || $val === '-1') return 1024.0;
+                $unit = strtolower(substr($val, -1));
+                $num = (float) $val;
+                return match ($unit) {
+                    'g' => round($num * 1024, 1),
+                    'm' => round($num, 1),
+                    'k' => round($num / 1024, 2),
+                    default => round($num / 1048576, 2),
+                };
+            };
+            $serverUploadMaxMb = $parseIniMb((string) ini_get('upload_max_filesize'));
+            $serverPostMaxMb = $parseIniMb((string) ini_get('post_max_size'));
+            $serverMaxFiles = max(1, (int) ini_get('max_file_uploads'));
+        @endphp
+
+        <!-- Global Upload Progress Modal -->
+        <div id="global-upload-overlay" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+            <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-[#EAF5EE] text-[#155E4B] flex items-center justify-center mx-auto">
+                    <svg class="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                    </svg>
+                </div>
+                <div class="space-y-1">
+                    <h4 id="global-upload-title" class="text-sm sm:text-base font-extrabold text-slate-800">Mengunggah File...</h4>
+                    <p id="global-upload-subtitle" class="text-xs text-slate-500">Mohon jangan tutup halaman sampai selesai.</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                        <span id="global-upload-bytes" class="text-slate-500">0 MB / 0 MB</span>
+                        <span id="global-upload-percent" class="text-[#155E4B] font-black text-sm">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                        <div id="global-upload-bar" class="h-full bg-[#155E4B] rounded-full transition-all duration-150 ease-out" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <button id="global-upload-cancel" type="button" class="text-xs font-bold text-slate-500 hover:text-rose-600 px-4 py-1.5 rounded-full hover:bg-slate-100 transition">
+                    Batalkan Upload
+                </button>
+            </div>
+        </div>
+
+        <script>
+            window.SERVER_UPLOAD_LIMITS = {
+                maxFileMb: {{ $serverUploadMaxMb }},
+                maxPostMb: {{ $serverPostMaxMb }},
+                maxFiles: {{ $serverMaxFiles }}
+            };
+
+            (function () {
+                const overlay = document.getElementById('global-upload-overlay');
+                const titleEl = document.getElementById('global-upload-title');
+                const subtitleEl = document.getElementById('global-upload-subtitle');
+                const bytesEl = document.getElementById('global-upload-bytes');
+                const percentEl = document.getElementById('global-upload-percent');
+                const barEl = document.getElementById('global-upload-bar');
+                const cancelBtn = document.getElementById('global-upload-cancel');
+
+                let activeXhr = null;
+
+                function formatMb(bytes) {
+                    return (bytes / (1024 * 1024)).toFixed(2).replace('.', ',') + ' MB';
+                }
+
+                function showOverlay(totalBytes) {
+                    if (!overlay) return;
+                    titleEl.textContent = 'Mengunggah File...';
+                    subtitleEl.textContent = 'Mohon jangan tutup halaman sampai selesai.';
+                    bytesEl.textContent = '0,00 MB / ' + formatMb(totalBytes);
+                    percentEl.textContent = '0%';
+                    barEl.style.width = '0%';
+                    cancelBtn.classList.remove('hidden');
+                    overlay.classList.remove('hidden');
+                    overlay.classList.add('flex');
+                }
+
+                function hideOverlay() {
+                    if (!overlay) return;
+                    overlay.classList.add('hidden');
+                    overlay.classList.remove('flex');
+                }
+
+                if (cancelBtn) {
+                    cancelBtn.addEventListener('click', function () {
+                        if (activeXhr) {
+                            activeXhr.abort();
+                            activeXhr = null;
+                        }
+                        hideOverlay();
+                    });
+                }
+
+                function validateFormFiles(form) {
+                    const maxFileMbAttr = parseFloat(form.getAttribute('data-max-file-mb') || '10');
+                    const maxFilesAttr = parseInt(form.getAttribute('data-max-files') || '20', 10);
+                    const limits = window.SERVER_UPLOAD_LIMITS || { maxFileMb: 10, maxPostMb: 32, maxFiles: 20 };
+
+                    const effectiveMaxFileMb = Math.min(maxFileMbAttr, limits.maxFileMb);
+                    const effectiveMaxPostMb = Math.max(1, Number((limits.maxPostMb * 0.92).toFixed(1)));
+                    const effectiveMaxFiles = Math.min(maxFilesAttr, limits.maxFiles);
+
+                    const fileInputs = form.querySelectorAll('input[type="file"]');
+                    const errors = [];
+                    const warnings = [];
+                    let totalBytes = 0;
+                    let totalFiles = 0;
+
+                    fileInputs.forEach(input => {
+                        const files = Array.from(input.files || []);
+                        files.forEach(file => {
+                            totalFiles++;
+                            totalBytes += file.size;
+                            const fileMb = file.size / (1024 * 1024);
+
+                            if (fileMb > effectiveMaxFileMb) {
+                                errors.push(`"${file.name}" (${formatMb(file.size)}) melebihi batas per file (${effectiveMaxFileMb} MB).`);
+                            } else if (fileMb > effectiveMaxFileMb * 0.8) {
+                                warnings.push(`"${file.name}" (${formatMb(file.size)}) mendekati batas maksimal (${effectiveMaxFileMb} MB).`);
+                            }
+                        });
+                    });
+
+                    const totalMb = totalBytes / (1024 * 1024);
+                    if (totalFiles > effectiveMaxFiles) {
+                        errors.push(`Jumlah file dipilih (${totalFiles}) melebihi batas maksimal sekali unggah (${effectiveMaxFiles} file).`);
+                    }
+                    if (totalMb > effectiveMaxPostMb) {
+                        errors.push(`Total ukuran semua file (${formatMb(totalBytes)}) melebihi batas server (~${effectiveMaxPostMb} MB). Kurangi jumlah atau ukuran file.`);
+                    }
+
+                    // Render inline warning box if present
+                    let box = form.querySelector('.js-upload-warning-box');
+                    if (!box) {
+                        box = document.createElement('div');
+                        box.className = 'js-upload-warning-box hidden rounded-2xl p-3 text-xs space-y-1 border';
+                        const firstFile = form.querySelector('input[type="file"]');
+                        if (firstFile && firstFile.parentElement) {
+                            firstFile.parentElement.appendChild(box);
+                        }
+                    }
+
+                    if (totalFiles === 0) {
+                        box.className = 'js-upload-warning-box hidden rounded-2xl p-3 text-xs space-y-1 border';
+                        box.innerHTML = '';
+                    } else if (errors.length > 0) {
+                        box.className = 'js-upload-warning-box rounded-2xl p-3 text-xs space-y-1 border bg-rose-50 border-rose-200 text-rose-700 font-semibold';
+                        box.innerHTML =
+                            `<p class="font-extrabold">Peringatan Batas Upload (${totalFiles} file • Total ${formatMb(totalBytes)}):</p>` +
+                            errors.map(e => `<p>• ${e}</p>`).join('') +
+                            `<p class="text-[11px] font-normal text-rose-600 pt-0.5">Batas server saat ini: maks ${limits.maxFileMb} MB/file, total ~${effectiveMaxPostMb} MB, maks ${limits.maxFiles} file/unggah.</p>`;
+                    } else if (warnings.length > 0) {
+                        box.className = 'js-upload-warning-box rounded-2xl p-3 text-xs space-y-1 border bg-amber-50 border-amber-200 text-amber-800 font-semibold';
+                        box.innerHTML =
+                            `<p class="font-extrabold">Info Upload (${totalFiles} file • Total ${formatMb(totalBytes)}):</p>` +
+                            warnings.map(w => `<p>• ${w}</p>`).join('');
+                    } else {
+                        box.className = 'js-upload-warning-box rounded-2xl p-2.5 text-[11px] border bg-[#EAF5EE] border-[#D2E6DC] text-[#155E4B] font-bold';
+                        box.innerHTML = `${totalFiles} file siap diunggah • Total ${formatMb(totalBytes)} (Batas server: maks ${limits.maxFileMb} MB/file, total ~${effectiveMaxPostMb} MB).`;
+                    }
+
+                    return { errors, totalBytes, totalFiles };
+                }
+
+                document.addEventListener('change', function (e) {
+                    if (e.target && e.target.type === 'file') {
+                        const form = e.target.closest('form[data-upload-progress="true"]');
+                        if (form) {
+                            validateFormFiles(form);
+                        }
+                    }
+                });
+
+                document.addEventListener('submit', function (e) {
+                    const form = e.target;
+                    if (!form || !form.matches || !form.matches('form[data-upload-progress="true"]')) return;
+                    if (e.defaultPrevented) return;
+
+                    const check = validateFormFiles(form);
+                    if (check.errors.length > 0) {
+                        e.preventDefault();
+                        if (typeof Swal !== 'undefined') {
+                            Swal.fire({
+                                icon: 'warning',
+                                title: 'Ukuran Upload Melebihi Batas',
+                                html: check.errors.map(err => `<div class="text-xs text-left mb-1">• ${err}</div>`).join(''),
+                                confirmButtonColor: '#155E4B',
+                                confirmButtonText: 'Perbaiki File',
+                                customClass: { popup: 'rounded-3xl' }
+                            });
+                        }
+                        return;
+                    }
+
+                    // Hanya gunakan XHR progress bar jika benar-benar ada file yang diunggah
+                    if (check.totalFiles === 0) return;
+
+                    e.preventDefault();
+                    const formData = new FormData(form);
+                    const xhr = new XMLHttpRequest();
+                    activeXhr = xhr;
+
+                    showOverlay(check.totalBytes);
+
+                    xhr.upload.addEventListener('progress', function (evt) {
+                        if (!evt.lengthComputable) return;
+                        const pct = Math.min(100, Math.round((evt.loaded / evt.total) * 100));
+                        percentEl.textContent = pct + '%';
+                        barEl.style.width = pct + '%';
+                        bytesEl.textContent = formatMb(evt.loaded) + ' / ' + formatMb(evt.total);
+
+                        if (pct >= 100) {
+                            titleEl.textContent = 'Memproses & Mengompres...';
+                            subtitleEl.textContent = 'Server sedang menyimpan dan mengoptimalkan file Anda.';
+                            cancelBtn.classList.add('hidden');
+                        }
+                    });
+
+                    xhr.addEventListener('load', function () {
+                        activeXhr = null;
+                        if (xhr.status === 413) {
+                            hideOverlay();
+                            if (typeof Swal !== 'undefined') {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Ukuran File Terlalu Besar (413)',
+                                    text: 'Total ukuran file yang diunggah melebihi batas server hosting. Kurangi jumlah foto atau perkecil ukurannya.',
+                                    confirmButtonColor: '#155E4B',
+                                    customClass: { popup: 'rounded-3xl' }
+                                });
+                            }
+                            return;
+                        }
+
+                        if (xhr.status >= 200 && xhr.status < 400) {
+                            if (xhr.responseURL) {
+                                try {
+                                    window.history.replaceState(null, '', xhr.responseURL);
+                                } catch (err) {}
+                            }
+                            document.open();
+                            document.write(xhr.responseText);
+                            document.close();
+                            return;
+                        }
+
+                        hideOverlay();
+                        if (typeof Swal !== 'undefined') {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Upload Gagal (' + xhr.status + ')',
+                                text: 'Terjadi kendala saat mengunggah file. Silakan coba lagi dengan ukuran file lebih kecil.',
+                                confirmButtonColor: '#155E4B',
+                                customClass: { popup: 'rounded-3xl' }
+                            });
+                        }
+                    });
+
+                    xhr.addEventListener('error', function () {
+                        activeXhr = null;
+                        hideOverlay();
+                        if (typeof Swal !== 'undefined') {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Koneksi Terputus',
+                                text: 'Gagal mengunggah file karena koneksi internet terputus. Silakan coba lagi.',
+                                confirmButtonColor: '#155E4B',
+                                customClass: { popup: 'rounded-3xl' }
+                            });
+                        }
+                    });
+
+                    xhr.open((form.getAttribute('method') || 'POST').toUpperCase(), form.getAttribute('action') || window.location.href, true);
+                    xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+                    xhr.send(formData);
+                });
+            })();
+        </script>
+
         <!-- PWA Service Worker Registration -->
         <script>
             if ('serviceWorker' in navigator) {

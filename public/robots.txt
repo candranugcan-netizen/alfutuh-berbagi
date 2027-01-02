@@ -1,2 +1,9 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /migrasi-aman-12345
+Disallow: /migrasi-tanya-buletin-12345
+Disallow: /storage-link-12345
+Disallow: /diagnosa-program-12345
+
+Sitemap: https://alfutuh.my.id/sitemap.xml

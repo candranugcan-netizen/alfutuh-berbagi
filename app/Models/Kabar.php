@@ -21,11 +21,13 @@ class Kabar extends Model
         'penulis',
         'tanggal',
         'is_published',
+        'views_count',
     ];
 
     protected $casts = [
         'tanggal' => 'date',
         'is_published' => 'boolean',
+        'views_count' => 'integer',
     ];
 
     public function program()

@@ -121,7 +121,9 @@
                     Sudah Transfer? Unggah Bukti Pembayaran
                 </h3>
 
-                <form action="{{ route('donations.upload-proof', $donation->kode_donasi) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                <form action="{{ route('donations.upload-proof', $donation->kode_donasi) }}" method="POST" enctype="multipart/form-data"
+                      data-upload-progress="true" data-max-file-mb="5" data-max-files="1"
+                      class="space-y-4">
                     @csrf
 
                     <div>

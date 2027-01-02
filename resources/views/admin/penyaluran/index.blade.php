@@ -19,7 +19,9 @@
                 <p class="text-xs text-slate-400">Pengambilan dana akan otomatis tercatat di laporan transparansi publik dan buku kas yayasan.</p>
             </div>
 
-            <form action="{{ route('admin.penyaluran.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4"
+            <form action="{{ route('admin.penyaluran.store') }}" method="POST" enctype="multipart/form-data"
+                data-upload-progress="true" data-max-file-mb="3" data-max-files="1"
+                class="space-y-4"
                 x-data="{
                     selectedProgram: '{{ old('program_id', '') }}',
                     nominal: '{{ old('nominal', '') }}',

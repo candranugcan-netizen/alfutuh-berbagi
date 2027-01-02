@@ -186,7 +186,7 @@ class AdminKajianController extends Controller
 
         $validated = $request->validate([
             'fotos' => 'required|array|min:1|max:20',
-            'fotos.*' => 'required|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'fotos.*' => 'required|image|mimes:jpeg,png,jpg,webp|max:10240',
             'tanggal' => 'required|date',
             'lokasi' => 'nullable|string|max:200',
             'caption' => 'nullable|string|max:2000',
@@ -195,7 +195,8 @@ class AdminKajianController extends Controller
             'fotos.required' => 'Pilih minimal 1 foto untuk diunggah.',
             'fotos.max' => 'Maksimal 20 foto dalam satu kali unggah.',
             'fotos.*.image' => 'Semua file harus berupa gambar yang valid.',
-            'fotos.*.max' => 'Ukuran setiap foto maksimal 5 MB.',
+            'fotos.*.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
+            'fotos.*.max' => 'Ukuran setiap foto maksimal 10 MB.',
             'tanggal.required' => 'Tanggal foto wajib diisi.',
         ]);
 
@@ -229,13 +230,19 @@ class AdminKajianController extends Controller
 
         $validated = $request->validate([
             'fotos' => 'nullable|array|max:20',
-            'fotos.*' => 'image|mimes:jpeg,png,jpg,webp|max:5120',
+            'fotos.*' => 'image|mimes:jpeg,png,jpg,webp|max:10240',
             'remove_fotos' => 'nullable|array',
             'remove_fotos.*' => 'string',
             'tanggal' => 'required|date',
             'lokasi' => 'nullable|string|max:200',
             'caption' => 'nullable|string|max:2000',
             'is_published' => 'nullable|boolean',
+        ], [
+            'fotos.max' => 'Maksimal 20 foto dalam satu kali unggah.',
+            'fotos.*.image' => 'Semua file harus berupa gambar yang valid.',
+            'fotos.*.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
+            'fotos.*.max' => 'Ukuran setiap foto maksimal 10 MB.',
+            'tanggal.required' => 'Tanggal foto wajib diisi.',
         ]);
 
         $currentPaths = $gallery->all_foto_paths;

@@ -82,7 +82,9 @@
                 </button>
             </div>
 
-            <form x-show="showForm" x-cloak action="{{ route('admin.events.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4 pt-3 border-t border-slate-100">
+            <form x-show="showForm" x-cloak action="{{ route('admin.events.store') }}" method="POST" enctype="multipart/form-data"
+                  data-upload-progress="true" data-max-file-mb="5" data-max-files="15"
+                  class="space-y-4 pt-3 border-t border-slate-100">
                 @csrf
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -312,7 +314,9 @@
                     <button type="button" @click="editModal = false" class="text-slate-400 hover:text-slate-600">✕</button>
                 </div>
 
-                <form :action="editUrl" method="POST" enctype="multipart/form-data" class="space-y-3">
+                <form :action="editUrl" method="POST" enctype="multipart/form-data"
+                      data-upload-progress="true" data-max-file-mb="5" data-max-files="15"
+                      class="space-y-3">
                     @csrf
                     @method('PUT')
 

@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Kajian Islam - Al Futuh</title>
 
     <link rel="icon" type="image/png" href="{{ asset('images/icon-192.png') }}">
@@ -20,7 +21,10 @@
       x-data="kajianGalleryPage({
           initialItems: @js($galleryItems),
           hasMore: @js($hasMoreGalleries),
-          feedUrl: @js(route('islami.kajian.gallery'))
+          feedUrl: @js(route('islami.kajian.gallery')),
+          viewUrlTemplate: @js(url('/islami/kajian/galeri/__ID__/view')),
+          likeUrlTemplate: @js(url('/islami/kajian/galeri/__ID__/like')),
+          csrfToken: @js(csrf_token())
       })"
       x-init="init()"
       @keydown.escape.window="closeModal()"
@@ -293,33 +297,66 @@
                 </div>
             </template>
 
-            <!-- Grid 1:1 (3 Kolom ala Instagram, 1 Foto Utama per Postingan) -->
-            <div x-show="items.length > 0" class="grid grid-cols-3 gap-1 sm:gap-2">
-                <template x-for="(photo, index) in items" :key="photo.id">
-                    <button type="button"
-                            @click="openModal(index)"
-                            class="group relative aspect-square w-full overflow-hidden rounded-lg sm:rounded-xl bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B5B84]"
-                            :aria-label="'Lihat foto galeri ' + (photo.tanggal || '')">
-                        <img :src="photo.cover_url"
-                             :alt="photo.caption || 'Dokumentasi Kajian Al Futuh'"
-                             loading="lazy"
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-
-                        <!-- Indikator Multi-Foto (Ala Instagram Carousel) -->
-                        <div x-show="photo.photo_count > 1"
-                             class="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 bg-slate-950/65 text-white rounded-md px-1.5 py-1 flex items-center gap-1">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <rect x="7" y="7" width="13" height="13" rx="2" stroke-width="2" fill="currentColor" fill-opacity="0.2"/>
-                                <path d="M4 16V6a2 2 0 0 1 2-2h10" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
-                            <span class="text-[10px] font-extrabold leading-none" x-text="photo.photo_count"></span>
+            <!-- Grid 1:1 per Tahun (3 Kolom ala Instagram, dengan Tanda Batas Tahun) -->
+            <div x-show="items.length > 0" class="space-y-5">
+                <template x-for="group in groupedItems" :key="'year-' + group.tahun">
+                    <div class="space-y-2.5">
+                        <!-- Pembatas Tahun -->
+                        <div class="flex items-center gap-3">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#2B5B84] bg-[#F0F6FA] border border-[#D6E6F2] px-3 py-1 rounded-full shrink-0 tabular-nums">
+                                <span x-text="group.tahun"></span>
+                            </span>
+                            <div class="h-px flex-1 bg-[#E2EEF6]"></div>
+                            <span class="text-[11px] font-semibold text-slate-400 shrink-0 tabular-nums"
+                                  x-text="group.photos.length + ' foto'"></span>
                         </div>
 
-                        <div class="hidden sm:flex absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/30 transition-colors items-end p-2.5">
-                            <span class="text-[11px] font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity truncate"
-                                  x-text="photo.tanggal"></span>
+                        <div class="grid grid-cols-3 gap-1 sm:gap-2">
+                            <template x-for="photo in group.photos" :key="photo.id">
+                                <button type="button"
+                                        @click="openModal(photo._index)"
+                                        class="group relative aspect-square w-full overflow-hidden rounded-lg sm:rounded-xl bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B5B84]"
+                                        :aria-label="'Lihat foto galeri ' + (photo.tanggal || '')">
+                                    <img :src="photo.cover_url"
+                                         :alt="photo.caption || 'Dokumentasi Kajian Al Futuh'"
+                                         loading="lazy"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+
+                                    <!-- Indikator Multi-Foto (Ala Instagram Carousel) -->
+                                    <div x-show="photo.photo_count > 1"
+                                         class="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 bg-slate-950/65 text-white rounded-md px-1.5 py-1 flex items-center gap-1">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <rect x="7" y="7" width="13" height="13" rx="2" stroke-width="2" fill="currentColor" fill-opacity="0.2"/>
+                                            <path d="M4 16V6a2 2 0 0 1 2-2h10" stroke-width="2" stroke-linecap="round"/>
+                                        </svg>
+                                        <span class="text-[10px] font-extrabold leading-none" x-text="photo.photo_count"></span>
+                                    </div>
+
+                                    <!-- Overlay Info Hover (Desktop) -->
+                                    <div class="hidden sm:flex absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/45 transition-colors flex-col justify-end p-2.5">
+                                        <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <span class="truncate" x-text="photo.tanggal"></span>
+                                            <div class="flex items-center gap-2 shrink-0 tabular-nums">
+                                                <span class="inline-flex items-center gap-0.5">
+                                                    <svg class="w-3.5 h-3.5" :class="photo.liked ? 'text-rose-400 fill-current' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                                    </svg>
+                                                    <span x-text="photo.likes_count || 0"></span>
+                                                </span>
+                                                <span class="inline-flex items-center gap-0.5">
+                                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                                        <circle cx="12" cy="12" r="3" stroke-width="2"/>
+                                                    </svg>
+                                                    <span x-text="photo.views_count || 0"></span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </button>
+                            </template>
                         </div>
-                    </button>
+                    </div>
                 </template>
             </div>
 
@@ -366,7 +403,7 @@
              @click="closeModal()"
              class="fixed inset-0 bg-slate-950/80"></div>
 
-        <!-- Modal Container -->
+        <!-- Modal Container (Otomatis 3:4 Vertikal / 4:3 Horizontal / 1:1 Kotak) -->
         <div x-show="activeIndex !== null"
              x-transition:enter="ease-out duration-200"
              x-transition:enter-start="opacity-0 scale-95"
@@ -374,10 +411,11 @@
              x-transition:leave="ease-in duration-150"
              x-transition:leave-start="opacity-100 scale-100"
              x-transition:leave-end="opacity-0 scale-95"
-             class="relative z-10 bg-white rounded-2xl max-w-2xl w-full overflow-hidden border border-slate-200 shadow-2xl">
+             :class="modalMaxWidthClass"
+             class="relative z-10 bg-white rounded-2xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200 shadow-2xl transition-[max-width] duration-200">
 
             <!-- Top Bar Modal -->
-            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-3">
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0 bg-white">
                 <div class="min-w-0">
                     <p class="text-xs font-extrabold text-slate-900 truncate" x-text="activePhoto?.lokasi || 'Dokumentasi Kajian Al Futuh'"></p>
                     <p class="text-[11px] font-semibold text-slate-500" x-text="activePhoto?.tanggal || ''"></p>
@@ -391,48 +429,77 @@
                 </button>
             </div>
 
-            <!-- Image Viewport with Carousel Prev/Next -->
-            <div class="relative bg-slate-950 flex items-center justify-center">
+            <!-- Image Viewport (3:4 untuk vertikal, 4:3 untuk horizontal, 1:1 untuk kotak) -->
+            <div :class="imageAspectClass"
+                 class="relative w-full max-h-[65vh] bg-slate-950 overflow-hidden shrink-0">
                 <img :src="activeSlideUrl"
                      :alt="activePhoto?.caption || 'Foto Galeri Kajian'"
-                     class="max-h-[65vh] w-full object-contain">
+                     @load="detectOrientation($event.target)"
+                     @dblclick="toggleLike()"
+                     class="w-full h-full object-cover object-center select-none cursor-pointer">
 
                 <!-- Counter 1 / N untuk Postingan Multi-Foto -->
                 <div x-show="activeSlides.length > 1"
-                     class="absolute top-3 right-3 bg-slate-900/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">
+                     class="absolute top-3 right-3 z-10 bg-slate-950/70 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-full tabular-nums leading-none">
                     <span x-text="(slideIndex + 1) + ' / ' + activeSlides.length"></span>
                 </div>
 
+                <!-- Tombol Slide Sebelumnya -->
                 <button type="button"
                         x-show="activeSlides.length > 1 && slideIndex > 0"
                         @click="prevPhoto()"
-                        class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/65 hover:bg-slate-900/90 text-white flex items-center justify-center transition"
+                        class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-md flex items-center justify-center transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B5B84]"
                         aria-label="Foto sebelumnya">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg class="w-4 h-4 -translate-x-px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
 
+                <!-- Tombol Slide Berikutnya -->
                 <button type="button"
                         x-show="activeSlides.length > 1 && slideIndex < activeSlides.length - 1"
                         @click="nextPhoto()"
-                        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/65 hover:bg-slate-900/90 text-white flex items-center justify-center transition"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-md flex items-center justify-center transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B5B84]"
                         aria-label="Foto berikutnya">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg class="w-4 h-4 translate-x-px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
 
                 <!-- Dots Indikator Carousel -->
-                <div x-show="activeSlides.length > 1" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5">
+                <div x-show="activeSlides.length > 1"
+                     class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-slate-950/45 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
                     <template x-for="(slideUrl, sIdx) in activeSlides" :key="'modal-dot-' + sIdx">
                         <button type="button"
                                 @click="slideIndex = sIdx"
-                                :class="slideIndex === sIdx ? 'w-4 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'"
+                                :class="slideIndex === sIdx ? 'w-3.5 bg-white' : 'w-1.5 bg-white/55 hover:bg-white/85'"
                                 class="h-1.5 rounded-full transition-all"
                                 :aria-label="'Slide ' + (sIdx + 1)"></button>
                     </template>
                 </div>
             </div>
 
+            <!-- Bar Aksi: Love/Like & Jumlah Tayangan -->
+            <div class="px-4 py-2.5 border-b border-slate-100 bg-white flex items-center justify-between gap-3 shrink-0">
+                <button type="button"
+                        @click="toggleLike()"
+                        :disabled="liking"
+                        class="inline-flex items-center gap-1.5 text-xs font-bold transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-lg px-1.5 py-1 -ml-1.5"
+                        :class="activePhoto?.liked ? 'text-rose-600' : 'text-slate-700 hover:text-rose-600'"
+                        :aria-label="activePhoto?.liked ? 'Batal suka' : 'Sukai foto'">
+                    <svg class="w-5 h-5" :class="activePhoto?.liked ? 'fill-rose-600 text-rose-600' : 'fill-none'" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                    <span class="tabular-nums" x-text="(activePhoto?.likes_count ?? 0) + ' suka'"></span>
+                </button>
+
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 tabular-nums">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        <circle cx="12" cy="12" r="3" stroke-width="1.9"/>
+                    </svg>
+                    <span x-text="(activePhoto?.views_count ?? 0) + ' tayangan'"></span>
+                </span>
+            </div>
+
             <!-- Caption -->
-            <div class="p-4 space-y-1.5 max-h-40 overflow-y-auto bg-white">
+            <div class="p-4 pt-3 space-y-1.5 flex-1 min-h-0 overflow-y-auto bg-white">
                 <p x-show="activePhoto?.caption" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line" x-text="activePhoto?.caption"></p>
                 <p x-show="!activePhoto?.caption" class="text-xs text-slate-400 italic">Tidak ada keterangan tambahan.</p>
             </div>
@@ -450,9 +517,27 @@
                 hasMore: Boolean(config.hasMore),
                 nextPage: 2,
                 loading: false,
+                liking: false,
                 activeIndex: null,
                 slideIndex: 0,
+                orientationMap: {},
+                currentOrientation: 'portrait',
                 observer: null,
+
+                get groupedItems() {
+                    const groups = [];
+                    const map = new Map();
+                    this.items.forEach((item, idx) => {
+                        const tahun = item.tahun || 'Lainnya';
+                        if (!map.has(tahun)) {
+                            const group = { tahun, photos: [] };
+                            map.set(tahun, group);
+                            groups.push(group);
+                        }
+                        map.get(tahun).photos.push({ ...item, _index: idx });
+                    });
+                    return groups;
+                },
 
                 get activePhoto() {
                     if (this.activeIndex === null) return null;
@@ -469,6 +554,34 @@
 
                 get activeSlideUrl() {
                     return this.activeSlides[this.slideIndex] || this.activePhoto?.cover_url || '';
+                },
+
+                get imageAspectClass() {
+                    const o = this.orientationMap[this.activeSlideUrl] || this.currentOrientation;
+                    if (o === 'landscape') return 'aspect-[4/3]';
+                    if (o === 'square') return 'aspect-square';
+                    return 'aspect-[3/4]';
+                },
+
+                get modalMaxWidthClass() {
+                    const o = this.orientationMap[this.activeSlideUrl] || this.currentOrientation;
+                    if (o === 'landscape') return 'max-w-[640px]';
+                    if (o === 'square') return 'max-w-[460px]';
+                    return 'max-w-[420px]';
+                },
+
+                detectOrientation(imgEl) {
+                    if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+                    let o = 'square';
+                    if (imgEl.naturalHeight > imgEl.naturalWidth) {
+                        o = 'portrait';
+                    } else if (imgEl.naturalWidth > imgEl.naturalHeight) {
+                        o = 'landscape';
+                    }
+                    this.currentOrientation = o;
+                    if (this.activeSlideUrl) {
+                        this.orientationMap[this.activeSlideUrl] = o;
+                    }
                 },
 
                 init() {
@@ -510,6 +623,60 @@
                 openModal(index) {
                     this.activeIndex = index;
                     this.slideIndex = 0;
+                    const photo = this.items[index];
+                    if (photo) {
+                        const url = (Array.isArray(photo.fotos) && photo.fotos[0]) ? photo.fotos[0] : photo.cover_url;
+                        if (url && this.orientationMap[url]) {
+                            this.currentOrientation = this.orientationMap[url];
+                        }
+                        this.recordView(photo);
+                    }
+                },
+
+                async recordView(photo) {
+                    if (!photo || !photo.id || !config.viewUrlTemplate) return;
+                    try {
+                        const url = config.viewUrlTemplate.replace('__ID__', photo.id);
+                        const res = await fetch(url, {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRF-TOKEN': config.csrfToken || document.querySelector('meta[name=csrf-token]')?.content || '',
+                                'Accept': 'application/json'
+                            }
+                        });
+                        if (!res.ok) return;
+                        const data = await res.json();
+                        if (typeof data.views_count === 'number') {
+                            photo.views_count = data.views_count;
+                        }
+                    } catch (e) {}
+                },
+
+                async toggleLike() {
+                    const photo = this.activePhoto;
+                    if (!photo || !photo.id || this.liking || !config.likeUrlTemplate) return;
+                    this.liking = true;
+                    try {
+                        const url = config.likeUrlTemplate.replace('__ID__', photo.id);
+                        const res = await fetch(url, {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRF-TOKEN': config.csrfToken || document.querySelector('meta[name=csrf-token]')?.content || '',
+                                'Accept': 'application/json'
+                            }
+                        });
+                        if (!res.ok) return;
+                        const data = await res.json();
+                        if (typeof data.liked === 'boolean') {
+                            photo.liked = data.liked;
+                        }
+                        if (typeof data.likes_count === 'number') {
+                            photo.likes_count = data.likes_count;
+                        }
+                    } catch (e) {
+                    } finally {
+                        this.liking = false;
+                    }
                 },
 
                 closeModal() {

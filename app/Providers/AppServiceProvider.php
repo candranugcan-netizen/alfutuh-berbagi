@@ -25,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useTailwind();
+        Paginator::defaultView('vendor.pagination.tailwind');
         Carbon::setLocale('id');
         date_default_timezone_set(config('app.timezone', 'Asia/Jakarta'));
     }
