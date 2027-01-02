@@ -186,16 +186,16 @@
             line-height: 1.45;
         }
 
-        /* Layout 3 Kolom Buletin (Table-based agar 100% stabil di DomPDF) */
+        /* Layout 2 Kolom Buletin (Table-based agar 100% stabil di DomPDF) */
         .cols-table {
             width: 100%;
             border-collapse: collapse;
             table-layout: fixed;
         }
         .col-cell {
-            width: 33.33%;
+            width: 50%;
             vertical-align: top;
-            padding: 0 7px;
+            padding: 0 9px;
         }
         .col-first {
             padding-left: 0;
@@ -357,7 +357,7 @@
             $shortEdisi = $rawEdisi;
         }
 
-        // Pecah blok konten menjadi potongan yang mudah diseimbangkan ke 3 kolom
+        // Pecah blok konten menjadi potongan yang mudah diseimbangkan ke 2 kolom
         $preparedBlocks = [];
         foreach ($blocks as $block) {
             $preparedBlocks[] = [
@@ -382,21 +382,21 @@
             }
         }
 
-        // Helper seimbangkan array blok ke 3 kolom
-        $distributeToThreeCols = function (array $items): array {
-            $cols = [[], [], []];
+        // Helper seimbangkan array blok ke 2 kolom
+        $distributeToTwoCols = function (array $items): array {
+            $cols = [[], []];
             if (empty($items)) {
                 return $cols;
             }
             $totalWeight = array_sum(array_column($items, 'weight'));
-            $targetPerCol = max(1, $totalWeight / 3);
+            $targetPerCol = max(1, $totalWeight / 2);
             $colIdx = 0;
             $running = 0;
 
             foreach ($items as $item) {
                 $cols[$colIdx][] = $item;
                 $running += $item['weight'];
-                if ($colIdx < 2 && $running >= $targetPerCol) {
+                if ($colIdx < 1 && $running >= $targetPerCol) {
                     $colIdx++;
                     $running = 0;
                 }
@@ -405,14 +405,14 @@
             return $cols;
         };
 
-        $pageOneCols = $distributeToThreeCols($firstPageBlocks);
+        $pageOneCols = $distributeToTwoCols($firstPageBlocks);
         $restPages = [];
         if (!empty($restBlocks)) {
             $chunk = [];
             $chunkW = 0;
             foreach ($restBlocks as $rb) {
                 if (!empty($chunk) && $chunkW + $rb['weight'] > 3200) {
-                    $restPages[] = $distributeToThreeCols($chunk);
+                    $restPages[] = $distributeToTwoCols($chunk);
                     $chunk = [];
                     $chunkW = 0;
                 }
@@ -420,7 +420,7 @@
                 $chunkW += $rb['weight'];
             }
             if (!empty($chunk)) {
-                $restPages[] = $distributeToThreeCols($chunk);
+                $restPages[] = $distributeToTwoCols($chunk);
             }
         }
 
@@ -501,11 +501,11 @@
         </div>
     @endif
 
-    <!-- ISI HALAMAN 1 (3 KOLOM) -->
+    <!-- ISI HALAMAN 1 (2 KOLOM) -->
     <table class="cols-table">
         <tr>
             @foreach($pageOneCols as $cIdx => $colItems)
-                <td class="col-cell {{ $cIdx === 0 ? 'col-first' : ($cIdx === 2 ? 'col-last' : '') }}">
+                <td class="col-cell {{ $cIdx === 0 ? 'col-first' : ($cIdx === 1 ? 'col-last' : '') }}">
                     @foreach($colItems as $b)
                         @if($b['type'] === 'heading')
                             <p class="col-h">{{ $b['text'] }}</p>
@@ -544,7 +544,7 @@
         <table class="cols-table">
             <tr>
                 @foreach($pCols as $cIdx => $colItems)
-                    <td class="col-cell {{ $cIdx === 0 ? 'col-first' : ($cIdx === 2 ? 'col-last' : '') }}">
+                    <td class="col-cell {{ $cIdx === 0 ? 'col-first' : ($cIdx === 1 ? 'col-last' : '') }}">
                         @foreach($colItems as $b)
                             @if($b['type'] === 'heading')
                                 <p class="col-h">{{ $b['text'] }}</p>
