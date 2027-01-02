@@ -43,7 +43,7 @@
                  this.editData = {
                      judul: item.judul || '',
                      pemateri: item.pemateri || '',
-                     tanggal: item.tanggal ? item.tanggal.slice(0, 10) : '',
+                     tanggal: item.tanggal || '',
                      waktu: item.waktu || '',
                      lokasi: item.lokasi || '',
                      link_media: item.link_media || '',
@@ -56,7 +56,7 @@
                  this.editGalleryUrl = url;
                  this.editGalleryData = {
                      photos: photos || [],
-                     tanggal: item.tanggal ? item.tanggal.slice(0, 10) : '',
+                     tanggal: item.tanggal || '',
                      lokasi: item.lokasi || '',
                      caption: item.caption || '',
                      is_published: Boolean(item.is_published)
@@ -183,9 +183,21 @@
                                 @endif
                             </div>
 
+                            @php
+                                $kajianEditPayload = [
+                                    'judul' => $item->judul,
+                                    'pemateri' => $item->pemateri,
+                                    'tanggal' => $item->tanggal ? $item->tanggal->format('Y-m-d') : '',
+                                    'waktu' => $item->waktu,
+                                    'lokasi' => $item->lokasi,
+                                    'link_media' => $item->link_media,
+                                    'rangkuman' => $item->rangkuman,
+                                    'is_published' => (bool) $item->is_published,
+                                ];
+                            @endphp
                             <div class="flex items-center gap-2">
                                 <button type="button"
-                                        @click="openEdit(@js($item), '{{ route('admin.kajian.update', $item->id) }}')"
+                                        @click="openEdit(@js($kajianEditPayload), '{{ route('admin.kajian.update', $item->id) }}')"
                                         class="text-xs font-bold text-[#2B5B84] bg-[#F0F6FA] hover:bg-[#E2EEF6] px-3 py-1.5 rounded-full transition">
                                     Edit
                                 </button>
@@ -339,9 +351,17 @@
                                 </div>
                             </div>
 
+                            @php
+                                $galEditPayload = [
+                                    'tanggal' => $gal->tanggal ? $gal->tanggal->format('Y-m-d') : '',
+                                    'lokasi' => $gal->lokasi,
+                                    'caption' => $gal->caption,
+                                    'is_published' => (bool) $gal->is_published,
+                                ];
+                            @endphp
                             <div class="px-3 pb-3 flex items-center gap-1.5">
                                 <button type="button"
-                                        @click="openEditGallery(@js($gal), '{{ route('admin.kajian.gallery.update', $gal->id) }}', @js($galPhotosPayload))"
+                                        @click="openEditGallery(@js($galEditPayload), '{{ route('admin.kajian.gallery.update', $gal->id) }}', @js($galPhotosPayload))"
                                         class="flex-1 text-[11px] font-bold text-[#2B5B84] bg-[#F0F6FA] hover:bg-[#E2EEF6] py-1.5 rounded-lg transition">
                                     Edit
                                 </button>
@@ -369,8 +389,8 @@
         </div>
 
         <!-- Modal Edit Jadwal Kajian -->
-        <div x-show="editModal" x-cloak class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60" style="display: none;">
-            <div @click.away="editModal = false" class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4">
+        <div x-show="editModal" x-cloak class="fixed inset-0 z-[60] overflow-y-auto flex items-start sm:items-center justify-center p-4 pb-24 sm:pb-4 bg-slate-900/60" style="display: none;">
+            <div @click.away="editModal = false" class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4 max-h-[84vh] sm:max-h-[90vh] overflow-y-auto my-auto">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h4 class="font-extrabold text-sm text-slate-800">Edit Jadwal Kajian</h4>
                     <button type="button" @click="editModal = false" class="text-slate-400 hover:text-slate-600">✕</button>
@@ -431,8 +451,8 @@
         </div>
 
         <!-- Modal Edit Foto Galeri -->
-        <div x-show="editGalleryModal" x-cloak class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60" style="display: none;">
-            <div @click.away="editGalleryModal = false" class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4">
+        <div x-show="editGalleryModal" x-cloak class="fixed inset-0 z-[60] overflow-y-auto flex items-start sm:items-center justify-center p-4 pb-24 sm:pb-4 bg-slate-900/60" style="display: none;">
+            <div @click.away="editGalleryModal = false" class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4 max-h-[84vh] sm:max-h-[90vh] overflow-y-auto my-auto">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h4 class="font-extrabold text-sm text-slate-800">Edit Foto Galeri</h4>
                     <button type="button" @click="editGalleryModal = false" class="text-slate-400 hover:text-slate-600">✕</button>

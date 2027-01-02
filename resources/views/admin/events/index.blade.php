@@ -52,7 +52,7 @@
                  this.editData = {
                      judul: item.judul || '',
                      pemateri: item.pemateri || '',
-                     tanggal: item.tanggal ? item.tanggal.slice(0, 10) : '',
+                     tanggal: item.tanggal || '',
                      waktu: item.waktu || '',
                      lokasi: item.lokasi || '',
                      kuota: item.kuota || '',
@@ -60,7 +60,7 @@
                      poster: item.poster || '',
                      is_registration_open: Boolean(item.is_registration_open),
                      has_quiz: Boolean(item.has_quiz),
-                     registration_closed_at: item.registration_closed_at ? item.registration_closed_at.slice(0, 16) : '',
+                     registration_closed_at: item.registration_closed_at || '',
                      is_published: Boolean(item.is_published),
                      sponsors: item.sponsors || [],
                      delete_sponsors: []
@@ -256,8 +256,29 @@
                             </a>
                         @endif
 
+                        @php
+                            $eventEditPayload = [
+                                'judul' => $item->judul,
+                                'pemateri' => $item->pemateri,
+                                'tanggal' => $item->tanggal ? $item->tanggal->format('Y-m-d') : '',
+                                'waktu' => $item->waktu,
+                                'lokasi' => $item->lokasi,
+                                'kuota' => $item->kuota,
+                                'deskripsi' => $item->deskripsi,
+                                'poster' => $item->poster,
+                                'is_registration_open' => (bool) $item->is_registration_open,
+                                'has_quiz' => (bool) $item->has_quiz,
+                                'registration_closed_at' => $item->registration_closed_at ? $item->registration_closed_at->format('Y-m-d\TH:i') : '',
+                                'is_published' => (bool) $item->is_published,
+                                'sponsors' => $item->sponsors->map(fn ($s) => [
+                                    'id' => $s->id,
+                                    'nama' => $s->nama,
+                                    'logo' => $s->logo,
+                                ])->values()->all(),
+                            ];
+                        @endphp
                         <button type="button"
-                                @click='openEdit(@json($item), "{{ route('admin.events.update', $item->id) }}")'
+                                @click='openEdit(@json($eventEditPayload), "{{ route('admin.events.update', $item->id) }}")'
                                 class="text-[11px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-full transition">
                             Edit
                         </button>

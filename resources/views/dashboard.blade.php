@@ -247,8 +247,8 @@
             </div>
 
             <!-- Modal Info Pengembangan Menu Admin Islami -->
-            <div x-show="devModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50" style="display: none;">
-                <div @click.away="devModal = false" class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-xl border border-slate-100">
+            <div x-show="devModal" x-cloak class="fixed inset-0 z-[60] overflow-y-auto flex items-center justify-center p-4 pb-24 sm:pb-4 bg-slate-900/50" style="display: none;">
+                <div @click.away="devModal = false" class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-xl border border-slate-100 max-h-[84vh] sm:max-h-[90vh] overflow-y-auto">
                     <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
